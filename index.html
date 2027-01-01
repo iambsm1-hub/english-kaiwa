@@ -122,6 +122,8 @@ body{zoom:var(--z,1)}.z3 .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.z3
 .gear{white-space:nowrap;flex:none}.flash .vx small{color:inherit}
 .vcard.phr{background:#d6dcff;color:#141c52}.vcard.phr em{background:#1a2fb8}.vcard.phr i{background:linear-gradient(90deg,#1a2fb8 var(--p),#1a2fb82e 0)}.vcs{display:grid;gap:10px;margin-top:16px}.vcs .vcard{margin:0}
 #toast{max-width:min(90vw,480px);border-radius:16px;line-height:1.45;box-shadow:0 6px 24px #0003}
+/* 긴 단어는 중간에서 끊지 않는다. 칸보다 길면 fit()이 글자를 줄인다 */
+.opts button,.tiles button,.qz .ask,.wc>div,.wc>b,.fe{overflow-wrap:normal;word-break:keep-all}.opts button{padding-inline:8px}.slot.lt{flex-wrap:nowrap;gap:.2em}.slot.lt span{font-size:inherit;min-width:.72em;padding:4px 0}.slot.lt{font-size:30px}.opts.one{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important}.opts.one button{min-height:66px}
 /* 태블릿과 컴퓨터: 큰 파란 면, 메뉴, 본문의 왼쪽 끝과 오른쪽 끝을 맞춘다. 배우는 화면은 읽기 좋게 좁게 둔다 */
 @media(min-width:820px){.top .w,body:not(.focus) .w:not(.xh){max-width:1000px;width:calc(100% - 48px);padding-inline:0}.now,.plat{padding-inline:24px}.vcs{grid-template-columns:1fr 1fr}#wr .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}.gg{grid-template-columns:1fr 1fr}.gg:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}.note{max-width:70ch}}
 </style></head><body>
@@ -132,7 +134,7 @@ body{zoom:var(--z,1)}.z3 .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.z3
 {
 /* ---------- 공통 도구 ---------- */
 // 내용을 고치면 둘 다 올린다. BUILD가 커져야 설치형 앱이 새 내용으로 본다
-const VER="4.7", BUILD=19;
+const VER="4.8", BUILD=20;
 const APP=!!window.KaiwaApp; // 설치형 앱으로 열렸는지
 document.documentElement.classList.toggle("app",APP);
 const PERM=APP?"휴대전화 설정의 앱 권한에서":"아티팩트의 권한(Permissions) 메뉴에서";
@@ -144,6 +146,12 @@ const eng=(s,ck)=>`<span lang="en">${esc(s).replace(/\*((?:[\w-]|&#39;(?=\w))+)/
 const jn=(a,b)=>a&&b&&!/\s$/.test(a)&&!/^[\s.,!?]/.test(b)?a+" "+b:a+b; // 영어는 이어 붙일 때 띄어 쓴다
 const dayKey=(add=0)=>{const d=new Date();d.setDate(d.getDate()+add);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 let tt;const toast=m=>{const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3800)};
+
+/* 기기에 없는 그림 문자는 네모나 두 그림으로 깨져 보인다. 새 그림(유니코드 12 이후)과 이어 붙인 그림만 그려 보고, 없으면 뺀다. 글자 색을 바꿔도 똑같이 그려지면 그림이 있는 것이다 */
+{const c=document.createElement("canvas").getContext("2d",{willReadFrequently:true}),F="24px sans-serif";if(c){c.canvas.width=c.canvas.height=36;
+  const px=(t,k)=>{c.clearRect(0,0,36,36);c.font=F;c.fillStyle=k;c.textBaseline="top";c.fillText(t,2,4);return c.getImageData(0,0,36,36).data.join()},wd=t=>{c.font=F;return c.measureText(t).width},has=t=>{const a=px(t,"#f00");return a===px(t,"#00f")&&/[1-9]/.test(a)},one=wd("😀"),seen=new Map();
+  const ok=p=>{if(!seen.has(p)){const j=p.includes("\u200d"),nw=/[\u{1FA70}-\u{1FAFF}\u{1F6D5}-\u{1F6DF}\u{1F6FA}-\u{1F6FF}\u{1F7E0}-\u{1F7FF}\u{1F90C}-\u{1F90F}\u{1F93F}\u{1F971}-\u{1F979}\u{1F9A3}-\u{1F9AF}\u{1F9BA}-\u{1F9BF}\u{1F9C3}-\u{1F9CF}]/u.test(p);seen.set(p,!(j&&wd(p)>one*1.5)&&(!nw||has(p)))}return seen.get(p)};
+  try{for(const l of [...LESSONS,...XSTEP])for(const w of l.words)if(w.pic&&!ok(w.pic))w.pic=""}catch{}window.picOk=ok}}
 
 /* ---------- 저장 ---------- */
 const KEY="english-v1", blank=()=>({days:{},done:{},steps:{},cards:{},words:{},game:{},ex:{},last:"",opt:{stress:true,ko:true,chunk:false,auto:true,hands:true,rate:.9,mode:"follow",size:1,lv:1,cat:"",track:"",road:true,xk:"t",flash:{src:"c",n:20,sp:"mid",snd:true}}});
@@ -465,7 +473,7 @@ const vRange=(a,n)=>`${(a+1).toLocaleString()}~${(a+n).toLocaleString()}번`, CO
 const VSRC=[...VOC,...PHRASE.w], crs=l=>COURSE.find(c=>l.v>c.a&&l.v<=c.z), CIDS=COURSE.map(c=>c.id);
 const VAPP=new Map();for(const w of AW){const k=plain(w.en).toLowerCase();VAPP.has(k)?VAPP.get(k).push(w):VAPP.set(k,[w])}
 const VPIC={lot:"",store:"🏪",volume:"🔊",suit:"🤵",resolution:"",resist:"",developer:"🧑‍💻",development:"",process:"",formula:"🧮",uniform:"👮",capacity:"",log:"🪵",light:"💡",position:"",held:"",minutes:"🕐",remain:"",noise:"🔊",block:"🏘️",mostly:"",single:""};
-const VL=[...Array(VSRC.length/10)].map((_,k)=>{const c=crs({v:k+1}),n=k-c.a;return {id:"v"+(k+1),v:k+1,no:n+1,ko:c.t?c.t[n]:vRange(n*10,10),words:VSRC.slice(k*10,k*10+10).map(x=>({en:x.w,ko:x.ko,ex:x.en,ek:x.ek,pic:VPIC[x.w]??VAPP.get(x.w.toLowerCase())?.find(w=>w.pic)?.pic}))}});
+const VL=[...Array(VSRC.length/10)].map((_,k)=>{const c=crs({v:k+1}),n=k-c.a;return {id:"v"+(k+1),v:k+1,no:n+1,ko:c.t?c.t[n]:vRange(n*10,10),words:VSRC.slice(k*10,k*10+10).map(x=>({en:x.w,ko:x.ko,ex:x.en,ek:x.ek,pic:(VPIC[x.w]&&!window.picOk?.(VPIC[x.w])?"":VPIC[x.w])??VAPP.get(x.w.toLowerCase())?.find(w=>w.pic)?.pic}))}});
 const vSecName=s=>{const c=crs({v:s*10+1});return c.t?`${c.lv.find(x=>s*10<x[2])[0]} 표현`:vRange(s*100-c.a*10,100)};
 const VW=VL.flatMap(l=>l.words.map((w,n)=>({...w,id:l.id+":w"+n,l})));
 // 이미 아는 단어: 직접 표시했거나, 챕터에서 같은 단어를 외운 것. 문제에서 뺀다
@@ -508,7 +516,7 @@ const fStop=()=>{if(S.F)S.F.run=0};
 const fGo=k=>{hush();S.F={k,r:0,i:0,side:0,ph:"run",run:0,no:[],all:S.F?.ph==="end"?S.F.all:k};draw();scrollTo(0,0);fRun()};
 // 돌아가는 동안에는 카드와 진행 표시만 바꿔, 버튼을 누르는 순간 화면이 바뀌지 않게 한다
 const fFace=()=>{const F=S.F,w=F.k[F.i],front=F.ph==="chk"?"en":FR[F.r][0],en=`<div class="fe">${eng(w.en)}</div>`,ko=`<b>${esc(w.ko)}</b>`;return (front==="en"?en+(F.side?pcOf(w)+ko:""):pcOf(w)+ko+(F.side?en:""))+(F.side&&F.ph==="chk"?vEx(w):"")};
-const fPaint=()=>{const F=S.F,c=$("#fc");if(!c)return draw();c.innerHTML=fFace();$("#fn").textContent=`${F.r+1}회전 ${FR[F.r][1]} · ${F.i+1} / ${F.k.length}`;$("#fb").style.width=100*(F.r*F.k.length+F.i)/(FR.length*F.k.length)+"%"};
+const fPaint=()=>{const F=S.F,c=$("#fc");if(!c)return draw();c.innerHTML=fFace();fit();$("#fn").textContent=`${F.r+1}회전 ${FR[F.r][1]} · ${F.i+1} / ${F.k.length}`;$("#fb").style.width=100*(F.r*F.k.length+F.i)/(FR.length*F.k.length)+"%"};
 const fRun=async()=>{const F=S.F,my=F.run=Date.now()+Math.random(),ok=()=>S.F===F&&F.run===my&&S.view==="flash",o=st.opt.flash;draw();
   while(ok()){const w=F.k[F.i],R=FR[F.r],ms=FS[o.sp][1]*R[2],say=on=>on&&o.snd?Promise.race([speak(wsay(w.en),true),nap(5000)]):0;
     F.side=0;fPaint();await Promise.all([say(R[0]==="en"),nap(ms)]);if(!ok())return;
@@ -624,12 +632,21 @@ if(APP){window.__note=m=>{if(m.startsWith("마이크를 쓸 수")){dOff=false;mi
   window.__file=(t,k)=>{if(k==="text")take(t);else{toast(k==="saved"?"백업했습니다.":"파일을 읽거나 쓰지 못했습니다.");if(S.view==="more")draw()}}}
 G=GAME({vSec:s=>VW.slice(s*100,s*100+100),vSecs:k=>COURSE.map(c=>[c.name,[...new Set([...(c.a?c.lv.map(x=>x[1]/10):[vNow()/10|0]),...(k>=c.a/10&&k<c.z/10?[k]:[])])].map(s=>[s,vSecName(s)])]),met,noteS,esc,plain,eng,mix,clash,note,pcOf,wsay,speak,hush,sayBtn,dayKey,toast,tabs,part,today,save,S,st:()=>st,draw:()=>draw()});
 
+// 칸보다 긴 단어가 있으면 들어갈 때까지 글자를 줄인다. 보기끼리는 크기를 맞추고, 너무 작아지면 보기를 한 줄에 하나씩 놓는다
+const over=b=>{const r=document.createRange();r.selectNodeContents(b);const c=getComputedStyle(b),w=b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),z=b.getBoundingClientRect().width/b.offsetWidth||1,rs=[...r.getClientRects()];
+  return rs.length?(Math.max(...rs.map(x=>x.right))-Math.min(...rs.map(x=>x.left)))/z/w:0};
+const fit=()=>{const gs=[...app.querySelectorAll(".opts,.tiles")].map(g=>[g,[...g.children]]).concat([...app.querySelectorAll(".qz .ask,.slot.lt,.wc>div,.wc>b,.fe")].map(e=>[e,[e]]));
+  for(const[g,bs]of gs){const els=bs.flatMap(b=>[b,...b.querySelectorAll("[lang]")]),base=()=>els.map(e=>{e.style.fontSize=e.style.overflowWrap="";return e}).map(e=>parseFloat(getComputedStyle(e).fontSize));
+    const run=()=>{const z=base();let q=1;for(let k=0;k<4;k++){const m=Math.max(...bs.map(over));if(!(m>1.004))break;q/=m*1.02;els.forEach((e,i)=>e.style.fontSize=z[i]*q+"px")}return Math.min(...z)*q};
+    g.classList.remove("one");let m=run();if(m<15&&g.matches(".opts")){g.classList.add("one");m=run()}
+    if(m<12)els.forEach((e,i)=>{e.style.fontSize="13px";e.style.overflowWrap="anywhere"})}};
+document.fonts?.ready.then(()=>fit());addEventListener("resize",()=>fit());
 const draw=()=>{const f=document.activeElement?.id==="say";
   document.body.classList.toggle("nostress",!st.opt.stress);const z=SIZE[st.opt.size-1]?.[2]||1;document.body.style.setProperty("--z",z);document.body.classList.toggle("z3",z>1.2);document.body.classList.toggle("focus",S.view==="talk"||S.view==="learn"||S.view==="play"&&G.on()||S.view==="flash"||S.view==="vt"||S.view==="exam"&&!!X);
   if(S.view==="talk"&&S.mode==="pick")choices();
   app.innerHTML={today:viewToday,learn:viewLearn,talk:viewTalk,review:viewReview,words:viewWords,vt:viewVt,flash:viewFlash,exam:viewX,play:G.view,more:viewMore,...Object.fromEntries(CIDS.map(c=>[c,viewVoc]))}[S.view]();
   document.querySelectorAll(".top nav a,.gear").forEach(a=>!a.closest(".steps")&&a.hash==="#"+({learn:by(S.id)?.v?"words":"today",talk:"today",flash:"words",vt:"words"}[S.view]||(CIDS.includes(S.view)?"words":S.view))?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  if(f||S.kbv&&!engine())$("#say")?.focus();paint()};
+  if(f||S.kbv&&!engine())$("#say")?.focus();fit();paint()};
 const choices=()=>{const l=lesson(),k=l.lines[S.i]?S.i:-1;if(k<0||S.pickFor===l.id+k)return;S.pickFor=l.id+k;
   const o=l.lines.map((x,j)=>j).filter(j=>l.lines[j].me&&j!==k).sort(()=>Math.random()-.5).slice(0,2);S.pick=[k,...o].sort(()=>Math.random()-.5)};
 const down=()=>requestAnimationFrame(()=>scrollTo({top:document.body.scrollHeight,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}));
