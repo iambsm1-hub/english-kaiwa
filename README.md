@@ -1,1 +1,24 @@
-# english-kaiwa
+# 영어 매일 회화
+
+기초부터 쌓는 영어 학습 화면과, 그것을 담은 안드로이드 앱입니다.
+
+**앱 설치:** 휴대전화에서 [english-kaiwa.apk](https://github.com/iambsm1-hub/english-kaiwa/raw/main/release/english-kaiwa.apk)를 받아 엽니다. 한 번 설치하면 새 내용은 앱을 열 때 자동으로 받습니다.
+
+- `index.html`: 학습 화면. `dialogs.js` 회화, `chapters.js` 챕터 순서와 단어·문법, `exam.js` 말하기 시험, `game.js` 게임
+- `android/`: 앱 소스
+- `release/`: 앱이 내려받는 파일. `update.json`(번호와 검사값), `app.html`(학습 화면), `english-kaiwa.apk`(설치 파일)
+
+## 내용만 고칠 때 (앱에 자동 반영)
+
+1. 고친 뒤 `index.html`의 `VER`와 `BUILD`를 올립니다. `BUILD`가 커져야 앱이 새 내용으로 봅니다.
+2. `bash android/release.sh`를 실행합니다. 서명 열쇠는 필요 없습니다.
+3. `main`에 올립니다.
+
+챕터 id와 단어 순서는 학습 기록이 쓰므로 바꾸지 않습니다. 새 단어는 끝에 더합니다.
+
+## 앱 기능을 고칠 때 (다시 설치 필요)
+
+1. `android/AndroidManifest.xml`의 `versionCode`와 `versionName`도 올립니다. 새 내용이 새 앱 기능을 꼭 필요로 하면 `android/min.txt`를 새 `versionCode`로 바꿉니다.
+2. `android/key/`에 서명 열쇠(`kaiwa.jks`, `password.txt`)를 넣고 `bash android/build.sh`, `bash android/release.sh`를 실행합니다. 같은 열쇠로 서명해야 기존 앱 위에 설치됩니다. **열쇠는 저장소에 올리지 않습니다.**
+
+빌드에 필요한 것(우분투): JDK, `apt-get install aapt apksigner zipalign dalvik-exchange android-sdk-platform-23`. 처음 빌드할 때 컴파일용 파일(약 140MB)을 Maven Central에서 받습니다.

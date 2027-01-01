@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>영어 매일 회화</title>
+<meta name="claude:search" content="한국어 사용자를 위한 기초부터 쌓는 영어 회화 코스. 다섯 단계 62개 챕터와 7살 어린이 코스 9개가 있고, 챕터마다 기본 단어, 문법, 상황 회화, 확인 문제를 차례로 공부한다. Claude와 자유 대화, 단어·문법·회화 게임 6가지, 틀린 단어와 문장 복습, 단어장, TOEIC Speaking 형식 모의시험이 있다. 흰 바탕의 단순한 목차 화면. Beginner English course with chapters, vocabulary, grammar, conversation practice, flashcards.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;800&family=Gothic+A1:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161b);--ink:light-dark(#17191f,#eceef3);--soft:light-dark(#626875,#a4aab8);--line:light-dark(#e4e6eb,#30343e);--zone:light-dark(#f4f6fa,#1e222b);--or:light-dark(#2456e6,#7fa2ff);--bluet:light-dark(#2456e6,#8fb0ff);--blue:light-dark(#2456e6,#2b50bd);--yl:#ffd23f;--no:light-dark(#b3261e,#ff9a92);--on:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,:before,:after{box-sizing:border-box}*{min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+[lang=en]{font-family:Figtree,"Segoe UI",system-ui,sans-serif;font-weight:500;word-break:normal;line-height:1.45}
+[lang=en] b{font-weight:800;text-decoration:underline 2px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent)}.nostress [lang=en] b{font-weight:inherit;text-decoration:none}.ck{font-style:normal;opacity:.5;padding-inline:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:6px;padding:8px 16px;cursor:pointer;font-weight:600}
+button:hover{border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--bluet);outline-offset:2px}
+.main{background:var(--blue);color:#fff;border-color:var(--blue)}
+.w{max-width:760px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.2;font-weight:800}
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding-block:10px}
+.top h1{font-size:20px;font-weight:800;margin-right:auto}
+nav{display:flex;gap:4px}nav a{color:var(--on);text-decoration:none;font-weight:600;padding:9px 12px;border-radius:6px}nav a{color:var(--soft)}nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--blue);border-radius:0}
+/* 목차 */
+.now{padding-block:36px 32px}.now h2{font-size:clamp(30px,6vw,40px);line-height:1.15;margin-top:4px}.now [lang=en]{font-size:19px;color:var(--soft)}.now .main{font-size:18px;padding:12px 32px;margin-top:20px}.now .stat{margin-top:16px;font-size:15px;color:var(--soft)}.stat a{color:var(--bluet)}
+.dotsv{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:15px;color:var(--soft)}.dotsv span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--soft);margin-right:7px}.dotsv .on{color:var(--ink)}.dotsv .on:before{background:var(--blue);border-color:var(--blue)}
+.tabs [data-part="5"]{order:-1}.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--line);margin-bottom:20px}.tabs button{border:0;border-radius:0;background:none;color:var(--soft);padding:8px 2px}.tabs [aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -3px var(--blue)}
+.hd{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.toc{list-style:none;margin:12px 0 0;padding:0}.toc button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:0 8px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:13px 0;background:none}.toc i{font-style:normal;color:var(--soft);font-size:15px}.toc b{font-size:17px;font-weight:600}.toc small{display:block;font-size:14px;font-weight:400;color:var(--soft)}.toc em{font-style:normal;font-size:14px;color:var(--soft);font-weight:400}.toc .full em{color:var(--bluet);font-weight:600}.toc button:hover b{text-decoration:underline}
+/* 챕터 */
+.ch{padding-top:18px}.ch .back{color:var(--soft);text-decoration:none;font-size:15px;display:inline-block;padding:8px 0}.ch h2 [lang=en]{display:block;font-size:17px;font-weight:500;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}.steps a{padding:10px 4px;text-align:center;border-top:4px solid var(--line);color:var(--soft);border-radius:0;box-shadow:none!important}.steps .ok{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}.steps a[aria-current]{border-color:var(--blue);color:var(--ink)}
+.body{padding-block:24px 56px}.body h3{font-size:22px;line-height:1.3}.body h3:not(:first-child){margin-top:34px;font-size:18px}.body>p{margin-top:8px}
+.form{background:var(--zone);border-radius:8px;padding:14px 18px;margin-top:16px;font-size:18px;font-weight:600}.xo{margin-top:16px;display:grid;gap:4px;font-size:18px}.xo p>span:first-child{font-size:14px;font-weight:600;margin-right:8px}.xo .x{color:var(--no)}.xo .x [lang=en]{text-decoration:line-through}.xo .o{color:var(--bluet)}
+.end{margin-top:32px}.end .main{font-size:17px;padding:12px 26px}
+.voc.hide .k:not(.see){color:transparent;background:var(--zone);border-radius:4px;cursor:pointer}
+.qz{border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:14px}.qz .ask{font-size:22px;font-weight:600;margin-top:4px}.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.opts .r{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.opts .w{color:var(--no);border-color:var(--no)}.opts button:disabled{opacity:1}
+.slot{min-height:58px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding-block:6px;margin-block:14px}.bank{display:flex;flex-wrap:wrap;gap:6px;min-height:50px}.slot button,.bank button{padding:6px 12px;font-size:18px}.bank button:disabled{opacity:.2}
+.set{border-bottom:1px solid var(--line)}.set summary{cursor:pointer;padding:12px 0;font-size:15px;color:var(--soft)}.set .opt{border:0;padding-top:0}
+.sec{padding-block:34px}.sec+.sec{border-top:1px solid var(--line)}
+/* 게임과 설정 */
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--blue)}.gh{margin-top:28px}.gh+.toc{margin-top:4px}.gh+.toc button{grid-template-columns:0 minmax(0,1fr) auto}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.tiles button{min-height:60px;font-size:17px}.tiles .r{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.tiles .off{visibility:hidden}.qz .no{border-color:var(--no);color:var(--no)}.pick .r{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.pick button:disabled{opacity:1}
+.slot span{font-size:20px;font-weight:600;padding:4px 2px}.slot:not(.lt) span:not(.em){padding-right:6px}.slot.lt span{font-size:30px;min-width:22px;text-align:center}.slot .em{color:var(--soft)}.bank button{min-width:46px}.pc{font-size:1.7em;line-height:1.2}.kd .opts button,.kd .tiles button{min-height:84px;font-size:22px}.kd .ask{font-size:28px}.kd .bank button{min-width:56px;min-height:56px;font-size:26px}.big{font-size:64px;font-weight:800;line-height:1.1;color:var(--bluet)}
+.trk+.toc{margin-top:0}.trk{grid-template-columns:repeat(4,minmax(0,1fr));margin-block:0 20px}.trk small{display:block;font-weight:400;color:var(--soft)}.top .gear{color:var(--soft);text-decoration:none;padding:9px 4px;font-size:15px}
+.app .web,.app [data-x=fb],.app [data-new],.app [data-m=free],.app [data-a=ai]{display:none!important}.app .talk>.seg{grid-template-columns:repeat(3,minmax(0,1fr))}html:not(.app) .apponly{display:none!important}
+/* 대화 */
+.dh{border-bottom:1px solid var(--line)}.dh .w{padding-block:14px 16px}.dh h2 [lang=en]{font-size:28px;font-weight:800}.dh .r{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.opt{display:flex;flex-wrap:wrap;gap:4px 16px;padding-block:8px;border-bottom:1px solid var(--line);font-size:15px}.opt label{display:flex;align-items:center;gap:6px;min-height:44px}.opt input{width:19px;height:19px;accent-color:var(--blue)}
+select,input[type=text],textarea{background:var(--bg);border:1.5px solid var(--soft);border-radius:6px;padding:8px 12px;min-height:44px;font-size:16px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-block:16px 6px}.seg button{border-radius:0;padding:8px 4px;margin-right:-1.5px;font-size:15px}.seg [aria-pressed=true]{background:var(--zone);box-shadow:inset 0 -3px var(--blue)}
+.msg{display:flex;flex-direction:column;align-items:flex-start;margin-block:14px;max-width:88%}.msg>small{font-size:13px;color:var(--soft)}
+.bub{background:var(--zone);padding:10px 14px;border-radius:4px 16px 16px 16px;font-size:16px}.bub [lang=en]{font-size:20px}.me{margin-left:auto;align-items:flex-end}.me .bub{background:var(--blue);color:#fff;border-radius:16px 4px 16px 16px}
+.pr{font-size:14px;opacity:.85}.say{min-height:44px;padding:4px 10px;border:0;background:none;color:var(--bluet);font-size:14px}
+.fix{font-size:15px;border:1.5px solid var(--yl);border-radius:6px;padding:8px 12px;margin-top:6px}
+.turn{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:14px 0 18px;margin-top:20px;max-height:75vh;overflow:auto}.turn .cue{font-size:19px;font-weight:800}.turn .ans{font-size:23px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row input[type=text],.row textarea{flex:1 1 220px}
+.pick{display:grid;gap:8px;margin-top:10px}.pick button{text-align:left;font-size:18px}.pick .bad{opacity:.45;text-decoration:line-through}
+[data-a=mic]{width:64px;height:64px;min-height:64px;flex:none;border-radius:50%;padding:0;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.note{color:var(--soft);font-size:15px;margin-top:6px}.row:has([data-a=mic]){align-items:center}.hear{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;overflow:hidden}.hear.on{position:static;opacity:1;pointer-events:auto;width:auto;height:auto;margin-top:10px;font-size:14px;color:var(--soft)}.hear input{display:block;width:100%;border:0;border-bottom:3px solid var(--yl);border-radius:0;padding:4px 0;font-size:21px;font-weight:700;color:var(--ink);outline:0}.rec{background:var(--yl);color:#121726;border-color:var(--yl)}#live:empty{display:none}.res{font-weight:800;margin-top:8px}
+.list{list-style:none;margin:0;padding:0}.list li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.list [lang=en]{font-size:19px}.info{background:var(--zone);border-radius:6px;padding:14px 16px;margin-top:14px}.info table{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}.info td{overflow-wrap:normal;padding:6px 10px 6px 0;border-top:1px solid var(--line);vertical-align:top}
+.flash{background:var(--zone);border-radius:6px;padding:clamp(20px,5vw,44px);text-align:center;min-height:270px;display:grid;align-content:center;gap:12px;margin-top:18px}.flash b{font-size:25px;line-height:1.4}.flash [lang=en]{font-size:27px}
+.xh{padding-block:26px 28px}.sec h3:has(+.note,+.xp){margin-top:30px}.dh .r button{white-space:nowrap;flex:none}.xh p{max-width:60ch;margin-top:8px}.xp li{grid-template-columns:minmax(0,1fr) auto!important}.xp .row{margin:0;justify-content:flex-end}.xp p{margin-top:2px}.xb{padding-block:18px 48px}.xb .q{font-size:23px;margin-top:12px}.xb .cue{font-size:20px;font-weight:800}.xb .ans{font-size:20px}.xb h3{margin-top:28px;font-size:19px}.xb details{border-bottom:1px solid var(--line);padding-block:10px}.xb summary{cursor:pointer;font-size:18px}
+.pic{margin-top:14px;max-width:460px}.pic svg{display:block;width:100%;border-radius:6px}.pic:has(.p4){max-width:none}.p4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tm{padding:12px 16px;border-radius:6px;background:var(--zone);font-size:18px}.tm .r{display:flex;justify-content:space-between}.tm.ans{background:var(--yl);color:#121726}.tb{height:8px;margin-top:8px;background:#0002;border-radius:4px;overflow:hidden}.tb i{display:block;height:100%;width:100%;background:currentColor}
+#toast{width:max-content;position:fixed;left:50%;top:14px;translate:-50%;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:6px;max-width:90vw;z-index:9}
+@media(max-width:680px){.xp li{grid-template-columns:minmax(0,1fr)!important}.xp .row{justify-content:flex-start}nav a{padding-inline:10px}.list li{grid-template-columns:minmax(0,1fr) auto}.list li span:nth-child(2){grid-row:2}.top nav{margin-left:-10px;width:100%}.seg button{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.main{transition:opacity .2s}}
+</style></head><body>
+<header class="top"><div class="w"><h1>영어 매일 회화</h1><a class="gear" href="#more">설정</a><nav><a href="#today">배우기</a><a href="#play">게임</a><a href="#review">복습</a><a href="#words">단어장</a><a href="#exam">시험</a></nav></div></header>
+<main id="app"></main><div id="toast" role="status" hidden></div>
+<script src="dialogs.js"></script><script src="chapters.js"></script><script src="exam.js"></script><script src="game.js"></script>
+<script>
+{
+/* ---------- 공통 도구 ---------- */
+// 내용을 고치면 둘 다 올린다. BUILD가 커져야 설치형 앱이 새 내용으로 본다
+const VER="2.0", BUILD=1;
+const APP=!!window.KaiwaApp; // 설치형 앱으로 열렸는지
+document.documentElement.classList.toggle("app",APP);
+const PERM=APP?"휴대전화 설정의 앱 권한에서":"아티팩트의 권한(Permissions) 메뉴에서";
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const plain=s=>s.replace(/\*/g,"").replace(/ \/ /g," ");          // 화면·음성용 글자
+// *단어 → 강세 표시, " / " → 끊어 읽기 표시(켰을 때만)
+const eng=(s,ck)=>`<span lang="en">${esc(s).replace(/\*((?:[\w-]|&#39;(?=\w))+)/g,"<b>$1</b>").replace(/\*/g,"").replace(/ \/ /g,ck?' <i class="ck">/</i> ':" ")}</span>`;
+const jn=(a,b)=>a&&b&&!/\s$/.test(a)&&!/^[\s.,!?]/.test(b)?a+" "+b:a+b; // 영어는 이어 붙일 때 띄어 쓴다
+const dayKey=(add=0)=>{const d=new Date();d.setDate(d.getDate()+add);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+let tt;const toast=m=>{const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3800)};
+
+/* ---------- 저장 ---------- */
+const KEY="english-v1", blank=()=>({days:{},done:{},steps:{},cards:{},words:{},game:{},ex:{},last:"",opt:{stress:true,ko:true,chunk:false,auto:true,hands:true,rate:.9,mode:"follow",lv:1,cat:"",track:""}});
+let st=blank();
+const merge=(a,b)=>{const r=blank();if(!b)return a;
+  Object.assign(r.opt,b.opt,a.opt);r.opt.hands=false;
+  for(const s of [b,a]){
+    for(const[k,v]of Object.entries(s.days||{})){const o=r.days[k]||={n:0,s:0,r:0,f:0};for(const p in o)o[p]=Math.max(o[p],v[p]||0)}
+    for(const[k,v]of Object.entries(s.done||{}))if(!r.done[k]||v.t>=r.done[k].t)r.done[k]={...v};
+    for(const[k,v]of Object.entries(s.steps||{})){const o=r.steps[k]||={};for(const p in v)o[p]=Math.max(o[p]||0,v[p]||0)}
+    for(const[k,v]of Object.entries(s.cards||{}))if(!r.cards[k]||v.t>=r.cards[k].t)r.cards[k]={...v};
+    for(const[k,v]of Object.entries(s.words||{}))if(!r.words[k]||v.t>=r.words[k].t)r.words[k]={...v};
+    for(const[k,v]of Object.entries(s.game||{})){const o=r.game[k]||={b:0,n:0};o.b=Math.max(o.b,+v.b||0);o.n=Math.max(o.n,+v.n||0)}
+    for(const[k,v]of Object.entries(s.ex||{}))if(!r.ex[k]||v.t>=r.ex[k].t)r.ex[k]={...v}}
+  r.last=Object.entries(r.done).filter(x=>!x[0].startsWith("x:")).sort((x,y)=>y[1].t-x[1].t)[0]?.[0]||"";return r};
+try{st=merge(JSON.parse(localStorage.getItem(KEY))||st,null)}catch{}
+st=merge(st,blank());
+let ref=null,busy=false,again=false;
+const push=async()=>{if(!ref)return;if(busy){again=true;return}busy=true;
+  try{await ref.set(JSON.parse(JSON.stringify(st)))}catch(e){console.warn("save",e)}
+  busy=false;if(again){again=false;push()}};
+let pt;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}clearTimeout(pt);pt=setTimeout(push,900)};
+const today=()=>st.days[dayKey()]||={n:0,s:0,r:0,f:0};
+const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+const aiP=use("sample");let tts=null,ttsOff=false;
+use("tts").then(t=>{tts=t;t?.onSound?.(({drawn,on})=>{if(drawn&&!on)toast("화면에 나온 소리 버튼을 한 번 눌러 주세요.")})});
+(async()=>{const[db,user]=await Promise.all([use("db"),use("user")]);if(!db||!user)return;
+  try{const id=await user.id();if(!id)return;const d=db.doc("data/users/"+id+"/progress"),s=await d.get();
+    if(!s.exists&&s.metadata?.fromCache)return;
+    if(s.exists)st=merge(st,s.data());ref=d;save();if(["today","words"].includes(S.view)||S.view==="exam"&&!X)draw()}catch(e){console.warn("load",e)}})();
+
+/* ---------- 음성 ---------- */
+window.speechSynthesis?.getVoices(); // 목록은 늦게 채워지므로 미리 불러 둔다
+// 기기 음성: 끝까지 읽으면 "", 실패하면 이유를 돌려준다
+const synth=t=>new Promise(ok=>{const y=window.speechSynthesis;if(!y)return ok("이 화면은 음성 재생을 지원하지 않습니다.");
+  const vs=y.getVoices(),v=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(vs.length&&!v)return ok("기기에 영어 음성이 없습니다. 기기 설정의 음성(TTS)에서 영어를 추가하세요.");
+  y.cancel();const u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.lang="en-US";u.rate=st.opt.rate;
+  const w=setTimeout(()=>{y.cancel();ok("기기 음성이 시작되지 않았습니다. 무음 모드와 음량을 확인하세요.")},4000);
+  u.onstart=()=>clearTimeout(w);u.onend=()=>{clearTimeout(w);ok("")};u.onerror=e=>{clearTimeout(w);ok(/cancel|interrupt|not-allowed/.test(e.error)?"stop":"기기 음성 재생에 실패했습니다 ("+e.error+").")};y.speak(u)});
+// 돌려주는 값: "" 완료, "stop" 중단, 그 밖은 실패 이유
+const speak=async(src,quiet)=>{const t=plain(src);let why="";
+  if(tts&&!ttsOff){try{await tts.speak(t,{language:"en",rate:st.opt.rate});return ""}catch(e){const c=e?.code;
+    if(c==="not_granted"){ttsOff=true;why="읽어 주기가 꺼져 있습니다. "+PERM+" 켜 주세요."}
+    else if(c==="rate_limited")why="음성 요청이 많습니다. 잠시 후 다시 눌러 주세요.";
+    else if(c==="stopped"||c==="busy")return "stop"}}
+  else if(ttsOff)why="읽어 주기가 꺼져 있습니다. "+PERM+" 켜 주세요.";
+  if(!why)why=await synth(t);
+  if(why&&why!=="stop"&&!quiet)toast(why);return why};
+const hush=()=>{try{tts?.stop()?.catch?.(()=>{})}catch{}window.speechSynthesis?.cancel()};
+
+/* 마이크: 브라우저 인식(SR)과 Claude 받아쓰기(dict) 두 방식 중 되는 쪽을 쓴다 */
+const GAP=4000; // 말이 이만큼 멈춰야 녹음을 끝낸다
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let srOff=!SR,dict=null,dOff=false,rec=null,micWhy="";
+const engine=()=>dict&&!dOff&&(srOff||/Electron|Claude\//.test(navigator.userAgent))?"dict":!srOff?"sr":dict&&!dOff?"dict":"";
+const NOMIC="이 화면에서는 마이크를 바로 쓸 수 없어 키보드 마이크로 말합니다. 마이크 버튼을 누르세요.";
+const KB="키보드의 마이크를 누르고 영어로 말하세요. 말을 멈추면 자동으로 확인합니다.";
+// 키보드 음성 입력: 글자가 5초 동안 늘지 않으면 말이 끝난 것으로 본다
+let kt;const kbTalk=()=>{S.kbv=true;S.voice=true;hush();const e=$("#say");if(e){e.value=S.draft="";e.focus()}paint()};
+const kbInput=()=>{clearTimeout(kt);if(!S.kbv||engine())return;const at=spot();kt=setTimeout(()=>{const t=$("#say")?.value.trim();if(t&&S.kbv&&!S.wait&&at===spot()){S.draft="";heard(t)}},5000)};
+const MIC='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const paint=()=>{document.querySelectorAll("[data-a=mic]").forEach(b=>{const lab=rec?"듣는 중… 손을 떼면 끝":engine()?"누르고 있는 동안 말하기":"키보드로 말하기";b.innerHTML=MIC;b.setAttribute("aria-label",lab);b.title=lab;b.classList.toggle("rec",!!rec)});$("#ft")?.classList.toggle("on",S.kbv&&!engine());const l=$("#live");if(l)l.textContent=rec?rec.live||"영어로 말하세요.":S.kbv&&!engine()&&$("#say")?KB:engine()&&$("[data-a=mic]:not(:disabled)")?"마이크 버튼을 누르고 있는 동안 말하세요.":!engine()&&$("#say")?"마이크 버튼을 누르면 키보드가 열립니다. 키보드의 마이크로 말하세요.":""};
+const finish=r=>{if(rec!==r)return;clearTimeout(r.t);rec=null;paint();const g=(r.got||r.live).trim();if(r.dead)return;if(g)r.cb(g);else{S.voice=false;if(!r.auto&&!r.why)toast("소리가 들리지 않았습니다. 다시 눌러 말해 보세요.")}if(r.why)toast(r.why);if($("#vs")||!engine())draw();r.end?.()};
+const stopMic=dead=>{const r=rec;if(!r)return;if(dead){r.dead=true;rec=null;paint()}try{r.stop()}catch{}};
+const listen=(cb,auto,hold)=>{if(rec)return stopMic();hush();const k=engine();if(!k){toast(NOMIC);return}
+  const r=rec={cb,auto,hold,got:"",live:"",why:"",kind:k};
+  if(k==="sr"){const x=new SR();x.lang="en-US";x.interimResults=true;x.continuous=true;r.stop=()=>x.stop();
+    x.onresult=e=>{let g="",p="";for(const v of e.results){const t=v[0].transcript.trim();if(!t)continue;if(v.isFinal){if(g&&t.startsWith(g))g=t;else if(!g.endsWith(t))g=jn(g,t)}else p=t}
+      r.got=g;r.live=p.startsWith(g)?p:jn(g,p);clearTimeout(r.t);if(!r.hold)r.t=setTimeout(()=>{if(rec===r)r.stop()},GAP);paint()};
+    x.onerror=e=>{const c=e.error;if(/not-allowed|service-not/.test(c)){srOff=true;micWhy="브라우저가 마이크를 막았습니다 ("+c+").";r.why=engine()?"다른 마이크 방식으로 바꿨습니다. ‘말하기’를 다시 눌러 주세요.":NOMIC}
+      else if(c==="audio-capture")r.why=micWhy="연결된 마이크를 찾지 못했습니다.";else if(c==="network")r.why=micWhy="브라우저의 음성 인식 서버에 연결하지 못했습니다. 회사망이 막고 있을 수 있습니다.";
+      else if(c==="language-not-supported"){srOff=true;r.why=micWhy="이 브라우저는 영어 인식을 지원하지 않습니다."}};
+    x.onend=()=>finish(r);try{x.start()}catch(e){r.why="마이크를 시작하지 못했습니다.";finish(r)}}
+  else{r.stop=()=>dict.stop().then(()=>finish(r),()=>finish(r));
+    dict.start({language:"en"}).catch(e=>{const c=e?.code;if(c==="unavailable"||c==="not_granted"){dOff=true;r.why=c==="unavailable"?"받아쓰기가 이 계정이나 영어를 지원하지 않습니다. "+(engine()?"‘말하기’를 다시 눌러 주세요.":NOMIC):"마이크 사용이 거절되어 있습니다. "+PERM+" 허용해 주세요.";micWhy=r.why}
+      else if(c!=="stopped"&&c!=="dismissed")r.why="마이크를 시작하지 못했습니다 ("+c+"). 잠시 후 다시 눌러 주세요.";finish(r)})}
+  paint()};
+use("dictation").then(d=>{if(!d)return;dict=d;
+  const quiet=r=>{clearTimeout(r.t);if(!r.hold)r.t=setTimeout(()=>{if(rec===r)r.stop()},GAP)}; // 말이 4초 멈추면 끝낸다
+  d.onPartial(({text})=>{const r=rec;if(r?.kind!=="dict")return;r.live=jn(r.got,text);if(text)quiet(r);paint()});
+  d.onFinal(({text})=>{const r=rec;if(r?.kind!=="dict")return;r.got=jn(r.got,text);r.live=r.got;quiet(r);paint()});
+  d.onState(({state})=>{const r=rec;if(state==="idle"&&r?.kind==="dict")setTimeout(()=>finish(r),60)});
+  if(S.view==="talk")draw()});
+// 상대 대사를 읽은 뒤, 음성으로 대화 중이면 이어서 듣기 시작한다(브라우저 방식만 자동 가능)
+const spot=()=>[S.view,S.id,S.mode,S.i,S.chat.length].join();
+// 스스로 말하기·자유 대화에서는 내 차례가 되면 버튼 없이 바로 듣는다
+const live=at=>setTimeout(()=>live0(at),400),live0=at=>{if(at===spot()&&!rec&&st.opt.hands&&S.view==="talk"&&S.mode!=="pick"&&engine()&&(S.mode==="free"?!S.wait&&!S.err:lesson()?.lines[S.i]&&!S.res))listen(heard,true)};
+let warned=false; // 소리가 안 난다는 안내는 한 번만
+const partner=async en=>{const at=spot();const w=st.opt.auto?await speak(en,warned):"";if(w&&w!=="stop")warned=true;
+  if(w!=="stop")live(at)};
+const heard=t=>{if(S.view!=="talk")return;S.voice=true;
+  if(S.mode==="free")return send(t);
+  const c=lesson().lines[S.i];if(!c)return;const r=S.res={t,s:score(t,c.en)};draw();down();
+  if(r.s>=100)setTimeout(()=>{if(S.view==="talk"&&S.res===r)next()},1600);else judge()};
+
+/* ---------- 채점: 단어 단위 편집 거리 ---------- */
+const ONE="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" "),TEN=",,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety".split(",");
+const num=n=>n<20?ONE[n]:n<100?TEN[n/10|0]+(n%10?" "+ONE[n%10]:""):n<1000?ONE[n/100|0]+(n%100?n%100<10?" oh "+ONE[n%10]:" "+num(n%100):" hundred"):n<10000&&n%100===0&&n%1000?num(n/100)+" hundred":n<10000&&n%1000===0?ONE[n/1000]+" thousand":n<10000?num(n/100|0)+" "+num(n%100):String(n).split("").map(d=>ONE[d]).join(" ");
+const ORD={"1st":"first","2nd":"second","3rd":"third","5th":"fifth","8th":"eighth","9th":"ninth","12th":"twelfth","20th":"twentieth","30th":"thirtieth"};
+// 받아쓰기가 27 / 7:30 / I'm / 10% 처럼 다르게 적어도 같은 말로 본다
+const norm=s=>plain(s.normalize("NFKC")).toLowerCase().replace(/[‘’]/g,"'").replace(/([ap])\.\s?m\b\.?/g,"$1m").replace(/%/g," percent").replace(/(\d+)(?:st|nd|rd|th)\b/g,(m,d)=>ORD[m]||num(+d)+"th").replace(/(\d+):00/g,"$1").replace(/(\d+)-(\d+)|\b(\d{3}) (\d{4})\b/g,m=>[...m.replace(/\D/g,"")].map(d=>ONE[d]).join(" "))
+  .replace(/\$(\d+)\.(\d\d)/g,"$1 $2").replace(/(\d+)\.(\d+)/g,"$1 point $2").replace(/\d+/g,d=>" "+num(+d)+" ").replace(/\bcannot\b/g,"can not").replace(/\bwon't\b/g,"will not").replace(/\bcan't\b/g,"can not").replace(/\blet's\b/g,"let us").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/'ve\b/g," have").replace(/'ll\b/g," will").replace(/'d\b/g," would").replace(/'s\b/g," is")
+  .replace(/\bok\b/g,"okay").replace(/\bwi[- ]?fi\b/g,"wifi").replace(/\be-?mails?\b/g,"email").replace(/[^a-z\s]/g," ").trim().split(/\s+/).filter(Boolean);
+const score=(t,src)=>{const a=norm(t),b=norm(src);if(!a.length||!b.length)return 0;let p=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(q[j-1]+1,p[j]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}
+  return Math.round(100*(1-p[b.length]/Math.max(a.length,b.length)))};
+const find=s=>plain(s).toLowerCase().replace(/\s/g,"");
+
+/* ---------- 확인 문제: 뜻 고르기(c), 문장 만들기(o) ---------- */
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const order=x=>{const t=plain(x.en).split(" ");let b=mix(t);for(let k=0;k<5&&b.join(" ")===t.join(" ");k++)b=mix(t);return {k:"o",en:x.en,ko:x.ko,bank:b}};
+const start0=items=>({items,i:0,ans:[],ok:null,hit:0,miss:[]});
+const drill=l=>start0(l.g.ex.map(order));
+const quiz=l=>{const all=PARTS5[l.part].list.flatMap(x=>x.words),ws=mix(l.words.map((w,n)=>({...w,n}))).slice(0,5).map((w,i)=>{const f=i%2?"en":"ko";
+    const o=[];for(const x of mix(all))if(o.length<3&&x.en!==w.en&&x.ko!==w.ko&&!o.includes(x[f]))o.push(x[f]);
+    return {k:"c",f,en:w.en,ko:w.ko,n:w.n,opts:mix([w[f],...o])}});
+  const mine=l.lines.filter(x=>x.me&&/^\S+( \S+){2,8}$/.test(plain(x.en)));
+  return start0([...ws,...mix(mine).slice(0,2).map(order),order(mix(l.g.ex)[0])])};
+const zDone=ok=>{const z=S.z,it=z.items[z.i];z.ok=ok;if(ok)z.hit++;else{z.miss.push(it);
+    if(it.k==="c"&&S.step==="q"){const k=S.id+":w"+it.n;st.cards[k]={b:0,d:dayKey(1),t:Date.now()};save()}}
+  if(it.k==="o"||it.f==="ko")speak(it.en,true);draw()};
+const zNext=()=>{const z=S.z;z.i++;z.ans=[];z.ok=null;z.pick=null;if(z.i>=z.items.length&&S.step==="q")mark(S.id,"q",Math.max(1,Math.round(100*z.hit/z.items.length)));draw()};
+const zBox=()=>{const z=S.z,it=z.items[z.i],d=z.ok!=null;if(!it)return "";
+  const head=`<p class="note">${z.i+1} / ${z.items.length} · ${it.k==="o"?"단어를 눌러 문장을 만드세요":it.f==="ko"?"뜻을 고르세요":"영어를 고르세요"}</p><p class="ask">${it.k==="c"&&it.f==="ko"?eng(it.en):esc(it.ko)}</p>`;
+  const main=it.k==="c"?`<div class="opts">${it.opts.map((o,i)=>`<button data-c="${i}" ${d?"disabled":""} class="${d&&o===it[it.f]?"r":d&&z.pick===i?"w":""}" ${it.f==="en"?'lang="en"':""}>${esc(o)}</button>`).join("")}</div>`:
+    `<div class="slot" lang="en" aria-label="만든 문장">${z.ans.map((b,i)=>`<button data-u="${i}" ${d?"disabled":""}>${esc(it.bank[b])}</button>`).join("")}</div><div class="bank" lang="en">${it.bank.map((w,i)=>`<button data-t="${i}" ${d||z.ans.includes(i)?"disabled":""}>${esc(w)}</button>`).join("")}</div>`;
+  return `<div class="qz">${head}${main}<div role="status">${d?`<p class="res">${z.ok?"맞았습니다":"다시 볼 문제입니다"}</p>${z.ok&&it.k==="c"?"":`<p>${eng(it.en)} ${it.k==="c"?esc(it.ko):""}</p>`}`:""}</div>${d?`<div class="row"><button class="main" data-a="znext">다음</button>${sayBtn(it.en)}</div>`:""}</div>`};
+
+let G=null; // 게임. 아래에서 도구를 넘겨 만든다
+let X=null; // 진행 중인 TOEIC Speaking 연습
+/* ---------- 상태와 이동 ---------- */
+const S={voice:false,kbv:false,vs:false,view:"today",id:"",i:0,mode:"follow",draft:"",res:null,bad:[],chat:[],wait:false,err:"",topic:null,show:false,q:"",again:[]};
+const by=id=>LESSONS.find(l=>l.id===id);
+const STEP=[["w","단어"],["g","문법"],["s","회화"],["q","확인"]];
+const did=(id,k)=>k==="s"?!!st.done[id]:!!st.steps[id]?.[k], cnt=id=>STEP.filter(x=>did(id,x[0])).length;
+const mark=(id,k,v=1)=>{const o=st.steps[id]||={};o[k]=Math.max(o[k]||0,v);o.t=Date.now();today().n++;save()};
+const step=id=>(STEP.find(x=>!did(id,x[0]))||STEP[0])[0];
+// 마지막으로 공부한 챕터가 남았으면 그 챕터, 끝났으면 뒤쪽의 첫 미완료 챕터
+// 어린이 코스: 단어를 한 장씩 크게 보고, 대화에서 배운 단어를 다시 보여 준다
+const kid=l=>l?.st===4&&!!l.words?.length, group=l=>LESSONS.filter(x=>(x.st===4)===(l.st===4));
+const wordSay=()=>{const w=by(S.id)?.words[S.wi];if(w&&st.opt.auto)speak(w.en,true)};
+const nextL=()=>{const t=l=>Math.max(st.steps[l.id]?.t||0,st.done[l.id]?.t||0),last=LESSONS.reduce((a,b)=>t(b)>t(a)?b:a,LESSONS[0]),G=group(last),i=G.indexOf(last);
+  return [...G.slice(i),...G.slice(0,i)].find(l=>cnt(l.id)<4)||last};
+const on=l=>step(l.id)+"-"+l.id;
+const cardOf=id=>{const[a,b]=id.split(":"),l=by(a),c=b[0]==="w"?l?.words[b.slice(1)]:l?.lines[b];return c&&{...c,l}}; // "id:3" 회화 문장, "id:w3" 단어
+const due=()=>Object.keys(st.cards).filter(k=>st.cards[k].d<=dayKey()&&cardOf(k));
+const reset=()=>{stopMic(true);return Object.assign(S,{wi:0,voice:false,kbv:false,i:0,draft:"",res:null,bad:[],chat:[],wait:false,err:"",show:false})};
+const route=()=>{const h=location.hash.slice(1);xStop();X=null;G.stop();hush();stopMic(true);
+  if(updNew&&["","today","more","words"].includes(h)){location.reload();return}
+  if(h.startsWith("s-")&&by(h.slice(2))){const id=h.slice(2);if(S.view!=="talk"||S.id!==id||S.topic){reset();S.topic=null;S.id=id;S.mode=st.opt.mode;S.view="talk";begin()}}
+  else if(/^[wgq]-/.test(h)&&by(h.slice(2))){if(S.view!=="learn"||S.id!==h.slice(2)||S.step!==h[0]){S.topic=null;S.id=h.slice(2);S.step=h[0];S.hide=false;S.wi=0;if(S.step==="w"&&kid(by(S.id)))setTimeout(wordSay,50);S.z=h[0]==="g"?drill(by(S.id)):h[0]==="q"?quiz(by(S.id)):null}S.view="learn"}
+  else if(h==="free"&&S.topic){S.view="talk"}
+  else{S.view=["review","words","exam","play","more"].includes(h)?h:"today";S.show=false}
+  draw();scrollTo(0,0)};
+const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
+const lesson=()=>S.topic||by(S.id);
+const begin=()=>{const l=lesson();
+  if(S.mode==="free")ask();
+  else{let a="";while(l.lines[S.i]&&!l.lines[S.i].me)a=l.lines[S.i++].en;if(a)partner(a);else live(spot())}};
+
+/* ---------- 화면 ---------- */
+const sayBtn=s=>`<button class="say" data-say="${esc(s)}">듣기</button>`;
+const enBlock=s=>eng(s,st.opt.chunk);
+const toc=ls=>`<ol class="toc">${ls.map(l=>{const k=st.opt.track,n=k?did(l.id,k)?4:0:cnt(l.id);return `<li><button data-go="${k?k+"-"+l.id:on(l)}" class="${n===4?"full":""}"><i>${l.no}</i><span><b>${esc(l.ko)}</b><small>${st.opt.cat&&kid(l)?"어린이 · ":""}${esc(l.g.title)}</small></span><em>${n===4?"완료":n?n+" / 4":""}</em></button></li>`}).join("")}</ol>`;
+const tabs=()=>`<div class="tabs" role="group" aria-label="단계">${PARTS5.map((p,i)=>`<button data-part="${i}" aria-pressed="${i===part()}">${p.no}</button>`).join("")}</div>`;
+const part=()=>S.part??nextL().part;
+// 배울 것 고르기: 전체 과정, 단어만, 문법만, 회화만
+const trk=ls=>`<div class="seg trk" role="group" aria-label="배울 것">${[["","전체"],...STEP.slice(0,3)].map(([k,t])=>`<button data-track="${k}" aria-pressed="${st.opt.track===k}">${t}<small>${ls.filter(l=>k?did(l.id,k):cnt(l.id)===4).length} / ${ls.length}</small></button>`).join("")}</div>`;
+const nextIn=l=>{const g=group(l);return g[g.indexOf(l)+1]};
+const viewToday=()=>{const l=nextL(),d=due().length,p=PARTS5[part()],c=st.opt.cat,n=cnt(l.id),G=group(l),all=G.filter(x=>cnt(x.id)===4).length;
+  let streak=0;for(let k=act(dayKey())?0:-1;act(dayKey(k));k--)streak++;
+  const ls=c?LESSONS.filter(x=>x.cat===c):p.list;
+  return `<section class="now"><div class="w"><p class="note">${PARTS5[l.part].no}${kid(l)?" 코스":""} · 챕터 ${l.no}</p><h2>${esc(l.ko)}</h2><p>${eng(l.en)}</p>
+  <div class="dotsv">${STEP.map(([k,t])=>`<span class="${did(l.id,k)?"on":""}">${t}</span>`).join("")}</div>
+  <button class="main" data-go="${on(l)}">${n===4?"다시 보기":n?"이어서 하기":"시작하기"}</button>
+  <p class="stat">${G.length}개 챕터 중 ${all}개 완료${streak?` · ${streak}일째 공부 중`:""}${d?` · <a href="#review">복습할 카드 ${d}개</a>`:""}</p></div></section>
+  <section class="sec"><div class="w"><div class="hd"><h2>목차</h2><select id="cat" aria-label="주제로 찾기"><option value="">단계별로 보기</option>${CATS.map(x=>`<option ${x===c?"selected":""}>${x}</option>`).join("")}</select></div>
+  ${c?`<p class="note">${c} 주제의 챕터 ${ls.length}개입니다.</p>`:`${tabs()}<h3>${p.name}</h3><p class="note">${p.desc}</p>`}${trk(ls)}${toc(ls)}${c?"":`<div class="end row"><button data-go="play">이 단계 단어로 게임하기</button></div>`}</div></section>
+  <section class="sec web"><div class="w"><h2>내 상황으로 연습하기</h2><p class="note">필요한 상황을 적으면 Claude가 상대역을 맡습니다. 회사 기밀은 적지 마세요.</p>
+  <form id="own" class="row"><input type="text" id="topic" maxlength="300" required placeholder="예: 호텔에 수건을 더 달라고 부탁하기" aria-label="연습할 상황"><select id="lv" aria-label="난이도">${STAGES.map((s,k)=>`<option value="${k+1}" ${st.opt.lv===k+1?"selected":""}>${s[0]}</option>`).join("")}</select><button class="main">대화 시작</button></form></div></section>`};
+const chHead=(l,cur)=>`<section class="ch"><div class="w"><a class="back" href="#today">← 목차</a><h2>${l.no}. ${esc(l.ko)}${eng(l.en)}</h2><nav class="steps" aria-label="챕터 순서">${STEP.map(([k,t])=>`<a href="#${k}-${l.id}" class="${did(l.id,k)?"ok":""}" ${k===cur?'aria-current="step"':""}>${t}</a>`).join("")}</nav></div></section>`;
+const viewLearn=()=>{const l=by(S.id),z=S.z,k=S.step,nx=(t,d)=>st.opt.track===t&&nextIn(l)?"다음 챕터: "+esc(nextIn(l).ko):d;let b="";
+  if(k==="w"&&kid(l)){const w=l.words[S.wi],n=l.words.length;b=`<p class="note">오늘 쓸 단어부터 익혀요. ${S.wi+1} / ${n}</p><div class="flash"><div>${eng(w.en)}</div><b>${esc(w.ko)}</b><div>${sayBtn(w.en)}</div></div><div class="end row">${S.wi?`<button data-a="wprev">이전 단어</button>`:""}<button class="main" ${S.wi<n-1?`data-a="wnext">다음 단어`:`data-done="w">${nx("w","단어 완료, 문법으로")}`}</button></div>`}
+  else if(k==="w")b=`<div class="hd"><h3>이 챕터의 단어 ${l.words.length}개</h3><button data-a="hide" aria-pressed="${!!S.hide}">${S.hide?"뜻 모두 보기":"뜻 가리기"}</button></div><p class="note">듣고 소리 내어 따라 하세요. 그다음 뜻을 가리고 떠올려 보세요. 가린 뜻은 누르면 보입니다.</p>
+    <ul class="list voc ${S.hide?"hide":""}">${l.words.map(w=>`<li>${eng(w.en)}<span class="k">${esc(w.ko)}</span>${sayBtn(w.en)}</li>`).join("")}</ul><div class="end"><button class="main" data-done="w">${nx("w","단어 완료, 문법으로")}</button></div>`;
+  else if(k==="g"){const g=l.g;b=`<h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p><div class="form">${esc(g.form)}</div>
+    <div class="xo"><p class="x"><span>틀림</span>${eng(g.bad)}</p><p class="o"><span>맞음</span>${eng(g.good)}</p></div>
+    <h3>예문</h3><ul class="list">${g.ex.map(x=>`<li>${eng(x.en)}<span>${esc(x.ko)}</span>${sayBtn(x.en)}</li>`).join("")}</ul>
+    <h3>문장 만들기</h3>${zBox()||`<p class="note">${z.items.length}문장 중 ${z.hit}문장을 한 번에 맞혔습니다.</p><div class="row"><button data-a="zre">다시 하기</button></div>`}<div class="end"><button class="${z.items[z.i]?"":"main"}" data-done="g">${nx("g","문법 완료, 회화로")}</button></div>`}
+  else if(z.items[z.i])b=`<h3>확인 문제</h3>${zBox()}`;
+  else{const i=LESSONS.indexOf(l),m=LESSONS[i+1],n=m&&kid(m)===kid(l)?m:null,left=STEP.find(x=>!did(l.id,x[0]));b=`<h3>${z.items.length}문제 중 ${z.hit}문제를 맞혔습니다</h3><p class="note">${z.miss.length?"틀린 단어는 내일 복습에 나옵니다. 아래 표현을 한 번 더 읽어 보세요.":"모두 맞혔습니다. 다음 챕터로 가도 좋습니다."}</p>
+    ${z.miss.length?`<ul class="list">${z.miss.map(x=>`<li>${eng(x.en)}<span>${esc(x.ko)}</span>${sayBtn(x.en)}</li>`).join("")}</ul>`:""}
+    <div class="end row">${left?`<button class="main" data-go="${left[0]}-${l.id}">남은 단계: ${left[1]}</button>`:n?`<button class="main" data-go="${on(n)}">다음 챕터: ${esc(n.ko)}</button>`:""}<button data-a="zre">다시 풀기</button></div>`}
+  return `${chHead(l,k)}<div class="w body">${b}</div>`};
+const act=k=>{const d=st.days[k];return !!d&&d.n+d.s+d.r+d.f>0};
+
+const MODES=[["follow","따라 말하기"],["pick","골라 말하기"],["self","스스로 말하기"],["free","자유 대화"]];
+const opts=()=>`<details class="set" ${S.set||S.vs?"open":""}><summary>보기와 소리 설정</summary><div class="opt">${[["stress","강세 표시"],["ko","한국어 뜻"],["chunk","끊어 읽기"],["auto","자동 재생"]].map(([k,n])=>`<label><input type="checkbox" data-opt="${k}" ${st.opt[k]?"checked":""}>${n}</label>`).join("")}<label>속도 <select id="rate">${[[.7,"아주 천천히"],[.9,"천천히"],[1,"보통"],[1.2,"빠르게"]].map(([v,n])=>`<option value="${v}" ${v==st.opt.rate?"selected":""}>${n}</option>`).join("")}</select></label><button class="say" data-a="vs" aria-expanded="${S.vs}">음성 사용법·점검</button></div>${S.vs?check():""}</details>`;
+const check=()=>{const k=engine();return `<div class="fix" id="vs"><b>음성 점검</b>
+<div class="row"><button data-a="t1">듣기 시험</button><button data-a="t2">마이크 시험</button></div>
+<p id="v1">듣기 방식: ${tts&&!ttsOff?"Claude 음성":window.speechSynthesis?"기기에 설치된 음성":"없음"}</p>
+<p id="v2">${S.heard?esc(S.heard):k==="sr"?"마이크 방식: 브라우저 음성 인식. 처음에는 허용을 누르면 페이지가 한 번 새로 열립니다. 그 뒤 다시 누르세요.":k==="dict"?"마이크 방식: Claude 받아쓰기":NOMIC}</p>${micWhy?`<p>마지막 오류: ${esc(micWhy)}</p>`:""}
+<div class="web"><p><b>휴대폰 Claude 앱에서 말하기</b><br>1. 키보드 설정에서 영어를 추가합니다.<br>2. 마이크 버튼을 누르고 키보드를 영어로 바꿉니다.<br>3. 키보드의 마이크를 누르고 말합니다. 차례마다 한 번씩 누르세요.</p>
+<p><b>손을 대지 않고 대화하기</b><br>아래 내용을 복사해 Claude 앱의 새 채팅에 보낸 다음 음성 모드를 켜세요. 학습 기록은 이 페이지에 남지 않습니다.</p>
+<div class="row"><button data-a="copy">이 상황 복사하기</button></div><textarea id="pt" readonly hidden rows="6" aria-label="음성 모드용 내용" style="width:100%;margin-top:8px"></textarea></div></div>`};
+const vprompt=()=>{const l=lesson()||nextL();return `영어 회화 연습 상대가 되어 줘. 너는 ${l.who}(${l.role}) 역할이고, 상황은 이거야: ${l.ko}. ${l.sit} 난이도는 CEFR ${STAGES[l.st-1][2]} 정도로 맞춰 줘. 영어로 한 번에 한두 문장만 말하고 내 대답을 기다려 줘. 내가 틀리면 한국어로 짧게 고쳐 준 다음 대화를 이어가 줘. 먼저 말을 걸어 줘.`};
+// 키보드 마이크가 글자를 넣는 자리. 키보드로 말하는 동안에만 보인다
+const hearBox=()=>`<form id="ft" class="hear"><label for="say">들린 말</label><input type="text" id="say" lang="en" autocomplete="off" maxlength="500" tabindex="-1" value="${esc(S.draft)}"></form>`;
+const bubble=(me,who,en,ko,raw)=>`<div class="msg ${me?"me":""}"><small>${esc(who)}</small><div class="bub">${raw?`<span lang="en">${esc(raw)}</span>`:enBlock(en)}${st.opt.ko&&ko?`<div>${esc(ko)}</div>`:""}</div>${raw?"":sayBtn(en)}</div>`;
+const viewTalk=()=>{const l=lesson(),free=S.mode==="free";
+  let body="",turn="";
+  if(free){
+    body=S.chat.map(m=>m.me?bubble(1,"나","","",m.text):`${m.fix?`<div class="fix"><b>${m.fix.ok?"자연스럽습니다":"이렇게 말하면 더 좋습니다"}</b>${m.fix.better?`<div>${enBlock(m.fix.better)}${sayBtn(m.fix.better)}</div>`:""}<div>${esc(m.fix.why)}</div></div>`:""}${bubble(0,l.who,m.en,m.ko)}`).join("")+(S.wait?`<p class="note" role="status">${esc(l.who)} 님이 답을 생각하고 있습니다…</p>`:"");
+    const h=S.chat.at(-1)?.hint||[];
+    turn=S.err?`<p class="res">${esc(S.err)}</p><div class="row"><button class="main" data-a="retry">다시 시도</button></div>`:
+    `${h.length&&S.show&&!S.wait?`<p class="note">누르면 그 문장으로 대답합니다.</p><div class="pick">${h.map(x=>`<button data-hint="${esc(plain(x.en))}">${enBlock(x.en)}<div class="note">${esc(x.ko)}</div></button>`).join("")}</div>`:""}
+    ${hearBox()}<div class="row"><button type="button" data-a="mic" ${S.wait?"disabled":""}>말하기</button>${h.length&&!S.wait?`<button data-a="show">${S.show?"힌트 닫기":"힌트"}</button>`:""}</div>`;
+  }else{
+    body=l.lines.slice(0,S.i).map(x=>bubble(x.me,x.me?"나":l.who,x.en,x.ko)).join("");
+    const c=l.lines[S.i];
+    if(!c){turn=`<p class="cue">잘하셨습니다. ${esc(l.ko)} 완료</p><p class="note"><b>포인트</b> ${esc(l.tip)}</p><div class="row"><button class="main" data-go="q-${l.id}">확인 문제 풀기</button>${st.opt.track==="s"&&!S.topic&&nextIn(l)?`<button data-go="s-${nextIn(l).id}">다음 챕터 회화</button>`:""}<button data-m="self">스스로 말하기로 다시</button><button data-m="free">같은 상황 자유 대화</button></div>`}
+    else{const r=S.res,mic=`<button data-a="mic">말하기</button>`;
+      const msg=r&&r.s!=null?`<p class="res">${r.s>=85?"정확합니다":r.s>=60?"거의 맞습니다":"모범 답안과 많이 다릅니다"} (일치 ${r.s}%)</p><p class="note">내 답: <span lang="en">${esc(r.t)}</span></p>`:"";
+      const ai=r?.ai?`<div class="fix">${r.ai==="wait"?"Claude가 살펴보고 있습니다…":r.ai.err?esc(r.ai.err):`<b>${r.ai.ok?"이 상황에서 써도 됩니다":"고치는 편이 좋습니다"}</b>${r.ai.better?`<div>${enBlock(r.ai.better)}</div>`:""}<div>${esc(r.ai.why)}</div>`}</div>`:"";
+      const ans=`<div class="ans">${enBlock(c.en)}</div>`;
+      turn=`<p class="note">내 차례</p><p class="cue">${esc(c.ko)}</p>`;
+      if(S.mode==="follow")turn+=ans+msg+ai+hearBox()+`<div class="row"><button data-say="${esc(c.en)}">듣기</button>${mic}<button class="main" data-a="next">말했어요, 다음</button></div>`;
+      else if(S.mode==="pick")turn+=`<div class="pick">${S.pick.map(k=>`<button data-pick="${k}" class="${S.bad.includes(k)?"bad":""}" ${S.bad.includes(k)?"disabled":""}>${eng(l.lines[k].en)}</button>`).join("")}</div>`;
+      else turn+=r?ans+msg+ai+`<div class="row"><button class="main" data-a="next">다음</button><button data-a="redo">다시 말하기</button><button data-say="${esc(c.en)}">듣기</button>${r.t&&r.s<100&&!r.ai?`<button data-a="ai">내 답도 괜찮은지 묻기</button>`:""}</div>`:
+      `${hearBox()}<div class="row">${mic}<button data-a="give">정답 보기</button></div>`;
+    }}
+  if(kid(l)&&(free||l.lines[S.i]))turn=`<p class="note">배운 단어로 말해 보세요: ${l.words.map(w=>eng(w.en)).join(" · ")}</p>`+turn;
+  return `${S.topic?"":chHead(l,"s")+`<div class="w"><p class="note">${esc(l.sit)}</p></div>`}${!S.topic?"":`<section class="dh"><div class="w"><div class="r"><h2>${l.en?eng(l.en):esc(l.ko)}</h2><button data-go="today">나가기</button></div>${l.en?`<p><b>${esc(l.ko)}</b></p>`:""}<p>${esc(l.sit)}</p></div></section>`}
+  <div class="w talk">${S.topic?"":`<div class="seg" role="group" aria-label="연습 방식">${MODES.map(([k,n])=>`<button data-m="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join("")}</div>`}${opts()}${body}<div class="turn">${turn}<p id="live" class="note" lang="en" aria-live="polite"></p></div></div>`};
+
+const viewReview=()=>{const q=due(),id=q.find(k=>!S.again.includes(k))||q[0];if(!id)S.again=[];S.card=id;
+  if(!id)return `<section class="sec"><div class="w"><h2>오늘 복습을 마쳤습니다</h2><p class="note">회화를 마친 문장과 확인 문제에서 틀린 단어가 다음 날부터 1일, 3일, 7일, 14일, 30일 간격으로 다시 나옵니다. 지금까지 모은 카드는 ${Object.keys(st.cards).length}개입니다.</p><div class="row"><button class="main" data-go="${on(nextL())}">이어서 배우기</button></div></div></section>`;
+  const c=cardOf(id);
+  return `<section class="sec"><div class="w"><h2>남은 카드 ${q.length}개</h2>${opts()}<div class="flash"><p class="note">${esc(c.l.ko)}</p><b>${esc(c.ko)}</b>${S.show?`<div>${enBlock(c.en)}</div>`:`<p class="note">영어로 소리 내어 말한 다음 확인하세요.</p>`}</div>
+  <div class="row">${S.show?`<button data-g="0">다시</button><button data-g="1" class="main">떠올렸어요</button><button data-g="2">쉬웠어요</button><button data-say="${esc(c.en)}">듣기</button>`:`<button class="main" data-a="flip">영어 확인</button>`}</div></div></section>`};
+
+const wordRows=()=>{const q=find(S.q),all=LESSONS.flatMap(l=>l.words.map(w=>({...w,l})));
+  const r=all.filter(w=>!q||find(w.en+"|"+w.ko+"|"+w.l.ko).includes(q));
+  return r.length?`<ul class="list">${(q?r:r.filter(w=>w.l.part===part())).map(w=>`<li>${eng(w.en)}<span>${esc(w.ko)}</span>${sayBtn(w.en)}</li>`).join("")}</ul>`:`<p class="note">찾는 단어가 없습니다. 다른 말로 검색해 보세요.</p>`};
+const viewWords=()=>`<section class="sec"><div class="w"><h2>단어장</h2><div class="row"><input type="text" id="q" value="${esc(S.q)}" placeholder="한국어나 영어로 검색" aria-label="단어 검색"></div><div style="margin-top:14px">${tabs()}</div><div id="wr">${wordRows()}</div></div></section>`;
+
+/* ---------- 설정: 기록 옮기기, 앱 업데이트와 백업 ---------- */
+const nat=(f,...a)=>{try{return JSON.parse(window.KaiwaApp[f](...a))}catch{return null}};
+let updNew=false,updAsk=false;
+const updOk=()=>["today","words","more"].includes(S.view);
+const pack=()=>JSON.stringify({app:"english-kaiwa",v:1,st});
+const take=t=>{try{const x=JSON.parse(t),d=x?.st||x;if(!d||typeof d!=="object"||!d.cards&&!d.done)throw 0;st=merge(st,d);save();toast("기록을 합쳤습니다.");draw()}catch{toast("기록을 읽지 못했습니다. 복사한 글 전체를 붙여 넣었는지 확인하세요.")}};
+const day=t=>t?new Date(t).toLocaleString("ko-KR",{month:"long",day:"numeric",hour:"numeric",minute:"2-digit"}):"아직 없음";
+const viewMore=()=>{const u=APP?nat("update","status"):null,k=APP?nat("backup","status",""):null;
+  return `<section class="sec"><div class="w"><h2>설정</h2><p class="note">내용 버전 ${VER}</p>${opts()}</div></section>
+  ${APP?`<section class="sec"><div class="w"><h2>업데이트</h2><p class="note">앱을 열 때마다 새 내용을 확인해 자동으로 바꿉니다. 마지막 확인: ${day(u?.last)}</p><div class="row"><button data-a="upd">지금 확인</button>${u?.apk?`<button class="main" data-a="apk">새 앱 ${esc(u.apkVer)} 설치 파일 받기</button>`:""}</div></div></section>
+  <section class="sec"><div class="w"><h2>백업</h2><p class="note">${k?.auto?"다운로드 폴더의 '영어 매일 회화'에 일주일에 한 번 자동으로 저장합니다.":"저장할 곳을 골라 파일로 남깁니다."} 마지막 백업: ${day(k?.last)}</p><div class="row"><button data-a="bk">지금 백업</button><button data-a="bkin">백업 파일 불러오기</button></div></div></section>`:""}
+  <section class="sec"><div class="w"><h2>기록 옮기기</h2><p class="note">웹과 앱의 학습 기록은 따로 저장됩니다. 한쪽에서 복사해 다른 쪽에 붙여 넣으면 두 기록이 합쳐집니다.</p><div class="row"><button data-a="exp">내 기록 복사</button></div>
+  <form id="impf"><textarea id="imp" rows="3" aria-label="옮길 기록" placeholder="다른 기기에서 복사한 기록을 붙여 넣으세요." style="width:100%;margin-top:12px"></textarea><div class="row"><button>기록 합치기</button></div></form></div></section>`};
+if(APP){window.__note=toast;
+  window.__upd=r=>{const q=updAsk;updAsk=false;if(r==="new"){updNew=true;if(updOk())return location.reload();return toast("새 내용을 받았습니다. 배우기 화면으로 가면 바뀝니다.")}
+    if(q)toast(r==="same"?"이미 최신입니다.":r==="app"?"새 앱을 설치해야 받을 수 있는 내용입니다.":"확인하지 못했습니다. 인터넷 연결을 확인하세요.");if(S.view==="more")draw()};
+  window.__file=(t,k)=>{if(k==="text")take(t);else{toast(k==="saved"?"백업했습니다.":"파일을 읽거나 쓰지 못했습니다.");if(S.view==="more")draw()}}}
+G=GAME({esc,plain,eng,mix,speak,hush,sayBtn,dayKey,toast,tabs,part,today,save,S,st:()=>st,draw:()=>draw()});
+
+const draw=()=>{const f=document.activeElement?.id==="say";
+  document.body.classList.toggle("nostress",!st.opt.stress);
+  if(S.view==="talk"&&S.mode==="pick")choices();
+  app.innerHTML={today:viewToday,learn:viewLearn,talk:viewTalk,review:viewReview,words:viewWords,exam:viewX,play:G.view,more:viewMore}[S.view]();
+  document.querySelectorAll(".top nav a,.gear").forEach(a=>!a.closest(".steps")&&a.hash==="#"+({learn:"today",talk:"today"}[S.view]||S.view)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  if(f||S.kbv&&!engine())$("#say")?.focus();paint()};
+const choices=()=>{const l=lesson(),k=l.lines[S.i]?S.i:-1;if(k<0||S.pickFor===l.id+k)return;S.pickFor=l.id+k;
+  const o=l.lines.map((x,j)=>j).filter(j=>l.lines[j].me&&j!==k).sort(()=>Math.random()-.5).slice(0,2);S.pick=[k,...o].sort(()=>Math.random()-.5)};
+const down=()=>requestAnimationFrame(()=>scrollTo({top:document.body.scrollHeight,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}));
+
+/* ---------- 진행 ---------- */
+const next=()=>{stopMic(true);const l=lesson();today().n++;S.i++;Object.assign(S,{res:null,draft:"",bad:[]});hush();begin();
+  if(S.i>=l.lines.length){today().s++;st.done[l.id]={t:Date.now(),c:(st.done[l.id]?.c||0)+1};st.last=l.id;
+    l.lines.forEach((x,j)=>{const k=l.id+":"+j;if(x.me&&!st.cards[k])st.cards[k]={b:0,d:dayKey(1),t:Date.now()}})}
+  save();draw();down()};
+const IV=[1,3,7,14,30];
+const grade=g=>{const c=st.cards[S.card];if(!c)return;if(g===0){c.b=0;S.again=S.again.filter(k=>k!==S.card);S.again.push(S.card);if(due().every(k=>S.again.includes(k)))S.again=[S.card]}
+  else{c.b=Math.min(c.b+g,IV.length);c.d=dayKey(IV[c.b-1])}
+  c.t=Date.now();today().r++;S.show=false;hush();save();draw()};
+
+/* ---------- Claude ---------- */
+const FMT='영어 표기 규칙: 모든 영어 문장에서 문장 강세를 받는 단어 바로 앞에 *를 하나 붙이고(문장마다 1~3개, 예: I *just moved in / *yesterday.), 긴 문장은 끊어 읽는 자리에 " / "를 넣는다. 다른 마크업은 쓰지 않는다.';
+const aiErr=e=>e?.code==="not_granted"?"Claude 사용이 허용되지 않았습니다. 허용하면 자유 대화를 쓸 수 있습니다.":e?.code==="rate_limited"?"요청이 많아 잠시 쉬어야 합니다. 조금 뒤 다시 시도하세요.":e==="none"?"이 화면에서는 Claude와 대화할 수 없습니다. claude.ai에 로그인해 열어 주세요.":"답을 받지 못했습니다. 다시 시도하세요.";
+let run=0;
+const ask=async()=>{const l=lesson(),my=++run;let said="";S.wait=true;S.err="";S.show=false;
+  const rule=`너는 한국인의 영어 회화 연습 상대다. 등장인물: ${l.who}(${l.role}). 상황: ${l.sit} 학습 주제: ${l.ko}. 난이도: CEFR ${STAGES[l.st-1][2]} (${STAGES[l.st-1][0]}).${l.st===4?" 학습자는 7살 어린이다. 아주 쉬운 낱말로 짧고 다정하게 말하고, 교정(why)도 아이가 알아듣게 아주 쉬운 한국어로 쓴다."+(l.words?.length?` 아이가 방금 배운 단어(${l.words.map(w=>plain(w.en)).join(", ")})를 직접 말해 보도록 질문을 이끌고, hint에도 이 단어를 넣는다.`:""):""}
+역할을 유지하며 한 번에 1~2문장만 말하고, 대화가 이어지도록 질문이나 반응으로 끝낸다. 난이도에 맞는 어휘만 쓴다. 상황에 맞는 격식으로, 원어민이 실제로 쓰는 자연스러운 미국 영어로 말한다. PR은 포토레지스트를 뜻한다. 기술 내용은 사실에 맞게 말하고 실제 회사명은 쓰지 않는다.
+학습자가 말하면 fix로 평가한다. 문제없으면 ok:true, better는 "". 틀리거나 어색하거나 한국어로 썼으면 ok:false, better에 자연스러운 영어, why에 이유를 한국어 1~2문장으로 쓴다. 문법, 관사, 전치사, 시제와 한국어식 표현(콩글리시)을 살피되, 사소한 차이와 음성 인식이 빠뜨린 구두점·대소문자는 지적하지 말고, 실제로 틀린 것은 분명히 알려 준다. better는 학습자가 한 말의 뜻을 그대로 둔 채 표현만 고친다. 학습자가 말한 이름·회사명·숫자·날짜·사실은 절대 바꾸지 말고 그대로 쓰며, 대본 속 이름(Jun, Kim 등)으로 바꾸지 않는다. 상대역 대사도 학습자가 실제로 한 말에 맞춰 답하고, 학습자를 부를 때는 학습자가 밝힌 이름을 쓴다(밝히지 않았으면 이름을 지어내지 않는다). 첫 발화에서는 fix를 null로 한다.
+hint에는 학습자가 다음에 말할 만한 답 2개를 쓴다. ${FMT}
+JSON만 출력: {"fix":null 또는 {"ok":true,"better":"","why":""},"en":"상대역 대사","ko":"한국어 뜻","hint":[{"en":"","ko":""},{"en":"","ko":""}]}`;
+  const h=S.chat.map(m=>m.me?{role:"user",content:m.text}:{role:"assistant",content:JSON.stringify({fix:m.fix||null,en:m.en,ko:m.ko,hint:m.hint})});
+  let tail=h.slice(-16);if(tail[0]?.role==="user")tail=tail.slice(1);
+  try{const ai=await aiP;if(!ai)throw"none";
+    const r=await ai.json([{role:"user",content:rule+"\n\n대화를 시작해 줘."},...tail],{cache:false});
+    if(my!==run)return;if(typeof r?.en!=="string")throw{};
+    const s=v=>typeof v==="string"?v:"";
+    S.chat.push({en:r.en,ko:s(r.ko),fix:S.chat.length&&r.fix?{ok:!!r.fix.ok,better:s(r.fix.better),why:s(r.fix.why)}:null,hint:(Array.isArray(r.hint)?r.hint:[]).filter(x=>typeof x?.en==="string").slice(0,3).map(x=>({en:x.en,ko:s(x.ko)}))});
+    if(S.chat.length>1){today().f++;save()}
+    if(S.view==="talk")said=r.en
+  }catch(e){if(my!==run)return;console.warn(e);S.err=aiErr(e)}
+  S.wait=false;if(S.view==="talk"){draw();down();if(said)partner(said)}};
+const send=t=>{t=t.trim();if(!t||S.wait)return;S.chat.push({me:1,text:t});S.draft="";hush();ask();draw();down()};
+const judge=async()=>{if(APP)return; // 설치형 앱에는 Claude가 없다
+  const r=S.res,c=lesson().lines[S.i],l=lesson();r.ai="wait";draw();
+  try{const ai=await aiP;if(!ai)throw"none";
+    const v=await ai.json(`한국인 영어 학습자의 답을 평가해 줘.\n상황: ${l.sit}\n전하려는 뜻: ${c.ko}\n모범 답안: ${plain(c.en)}\n학습자의 답: ${JSON.stringify(r.t)}\n모범 답안과 달라도 뜻과 격식이 맞으면 ok:true. 이름·숫자 같은 고유한 내용이 모범 답안과 다른 것은 틀린 것이 아니다. 틀렸으면 분명히 말한다. better에서 학습자가 말한 이름·숫자·사실은 그대로 두고 표현만 고친다. better에는 학습자 답을 최소한으로 고친 문장(고칠 것 없으면 ""), why에는 한국어 1~2문장. ${FMT}\nJSON만 출력: {"ok":true,"better":"","why":""}`,{cache:false});
+    r.ai={ok:!!v.ok,better:typeof v.better==="string"?v.better:"",why:String(v.why||"")}
+  }catch(e){r.ai={err:aiErr(e)}}
+  if(S.res===r&&S.view==="talk")draw()};
+const free=t=>{run++;reset();S.topic=t;S.mode="free";S.view="talk";ask();if(location.hash!=="#free")location.hash="free";else draw()};
+
+/* ---------- TOEIC Speaking 형식 연습 ---------- */
+const xq=()=>X.qs[X.i], xpart=()=>PARTS[xq().p-1], ansT=q=>q.t||PARTS[q.p-1][3];
+const xStop=()=>{if(!X)return;clearInterval(X.iv);X.run++;stopMic(true);hush()};
+const xOpen=(qs,exam,key)=>{xStop();X={qs,exam,key,i:0,phase:"ready",text:"",fb:null,log:[],run:0,iv:0};draw();scrollTo(0,0)};
+const beep=()=>{try{const a=beep.c||=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.12;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.18)}catch{}};
+const xCount=(sec,then)=>{clearInterval(X.iv);const end=Date.now()+sec*1000;const tick=()=>{const left=Math.max(0,end-Date.now()),t=$("#xt"),b=$("#xb");
+  if(t)t.textContent=Math.ceil(left/1000)+"초";if(b)b.style.width=100*left/(sec*1000)+"%";
+  const l=$("#xl");if(l)l.textContent=jn(X.text,rec?.exam?rec.live:"");
+  if(!left){clearInterval(X.iv);then()}};X.iv=setInterval(tick,150);tick()};
+// (표 읽기) → 문제 듣기 → 준비 → 답변 → (연습) 결과 / (모의시험) 다음 문제. 지문과 사진 문제는 듣기 없이 바로 준비한다
+const xAsk=()=>{clearInterval(X.iv);stopMic(true);hush();X.run++;Object.assign(X,{phase:"ask",text:"",fb:null,fails:0});scrollTo(0,0);const q=xq();
+  if(q.read){X.phase="read";draw();xCount(45,xHear)}else if(q.p<3)xPrep();else xHear()};
+const xHear=async()=>{clearInterval(X.iv);const run=++X.run,q=xq();X.phase="ask";draw();
+  for(let k=q.p===4&&q.t===30?2:1;k--;){const w=await speak(q.en,true);if(!X||run!==X.run)return; // 표 문제의 마지막 질문은 두 번 들려준다
+    if(w){await new Promise(k=>setTimeout(k,w==="stop"?300:Math.min(9000,1500+plain(q.en).length*70)));if(!X||run!==X.run)return;break}}
+  xPrep()};
+const xPrep=()=>{const s=xpart()[2];if(!s)return xAns();X.phase="prep";draw();xCount(s,xAns)};
+const xAns=()=>{hush();clearInterval(X.iv);X.run++;X.phase="ans";beep();draw();if(engine()==="sr")xRec();else if(!engine())$("#xsay")?.focus();xCount(ansT(xq()),xEnd)};
+// 받아쓰기 방식은 누른 순간에만 켤 수 있어 바로 녹음을 시작한다
+const xAnsNow=()=>{xAns();if(engine()==="dict")xRec()};
+// 브라우저가 중간에 인식을 끊으면 시간이 남아 있는 동안 다시 잇는다
+const xRec=()=>{if(rec||!X||X.phase!=="ans")return;const run=X.run,t0=Date.now();
+  listen(t=>{if(X&&run===X.run)X.text=jn(X.text,t)},true,true);if(!rec)return;rec.exam=true;
+  rec.end=()=>{if(!X||run!==X.run||X.phase!=="ans")return;if(Date.now()-t0<700&&++X.fails>3)return xMic();if(engine()==="sr")setTimeout(xRec,200);else xMic()};xMic()};
+const xMic=()=>{const b=$("[data-x=mic]"),i=$("#xr");if(b)b.hidden=!!rec;if(i)i.hidden=!rec};
+const xEnd=()=>{if(X?.phase!=="ans")return;clearInterval(X.iv);X.phase="fin";const run=X.run;let once=false;
+  const k=$("#xsay")?.value.trim();if(k)X.text=jn(X.text,k);
+  const go=()=>{if(once||!X||run!==X.run)return;once=true;xDone()};
+  if(rec){rec.end=go;stopMic();setTimeout(go,2500)}else go()};
+const xDone=()=>{X.run++;X.log[X.i]=X.text;today().n++;save();beep();
+  if(!X.exam){X.phase="done";draw();scrollTo(0,0);return}
+  if(X.i<X.qs.length-1){X.i++;xAsk()}else{X.phase="end";xMark();draw();scrollTo(0,0)}};
+const NEX=5, xSet=n=>XQ.filter(q=>q.set===n), xPset=p=>(st.done["x:p"+p]?.c||0)%NEX+1;
+// 응시한 답을 회차별로 한 벌씩 남겨 나중에 가이드 답안과 함께 다시 본다
+const xGuide=k=>{const r=st.ex[k];xStop();X={qs:xSet(+k.slice(4)),exam:true,key:k,i:0,phase:"guide",text:"",fb:r?.fb||null,log:(r?.log||[]).map(x=>x||""),t:r?.t||0,op:[],run:0,iv:0};draw();scrollTo(0,0)};
+const xMark=()=>{const k="x:"+X.key;if(X.exam)st.ex[X.key]={t:Date.now(),log:X.qs.map((_,i)=>X.log[i]||""),fb:null};st.done[k]={t:Date.now(),c:(st.done[k]?.c||0)+1};save()};
+const xNext=()=>{if(X.i<X.qs.length-1){X.i++;xAsk()}else{xMark();xStop();X=null;draw();scrollTo(0,0)}};
+const xTell=q=>`[Part ${q.p} ${PARTS[q.p-1][0]}, 답변 ${ansT(q)}초] ${q.p===1?"소리 내어 읽을 지문":"질문"}: ${plain(q.en)}${q.pic?` (그림이 있는 문제. 모범 답안: ${plain(q.a)})`:""}${q.info?` (표: ${JSON.stringify(q.info,["h","sub","rows"])})`:""}`;
+const xOp=()=>{if(X?.exam)X.op=[...app.querySelectorAll("details")].map(d=>d.open)};
+const xFb=async()=>{const me=X,at=X.i,rec0=st.ex[X.key];X.fb="wait";xOp();draw();
+  try{const ai=await aiP;if(!ai)throw"none";
+    const f=me.exam?await ai.json(`영어 말하기 모의시험(TOEIC Speaking 형식) 답변을 총평해 줘. 답변은 음성 인식 결과라 오인식이 있을 수 있다. 발음과 억양은 알 수 없으니 평가하지 말고, 공식 점수나 등급도 추정하지 마라. 지문 읽기는 빠뜨리거나 다르게 읽은 단어만 본다. 잘한 점과 부족한 점을 솔직하게 쓴다.\n${me.qs.map((q,i)=>`${i+1}. ${xTell(q)}\n답변: ${JSON.stringify(me.log[i]||"")}`).join("\n")}\n빈 답변은 무응답이다. ${FMT}\nJSON만 출력: {"good":"잘한 점, 한국어 1~2문장","why":"가장 먼저 고칠 점, 한국어 2~3문장","items":[{"n":문항번호,"better":"고친 영어","why":"한국어 1문장"}]} items는 가장 도움이 될 5개까지.`,{cache:false})
+    :await ai.json(`영어 말하기 시험(TOEIC Speaking 형식) 답변을 평가해 줘. 답변은 음성 인식 결과라 오인식이 있을 수 있다. 발음은 평가하지 마라.\n${xTell(me.qs[at])}\n답변: ${JSON.stringify(me.log[at])}\n학습자가 말한 이름·숫자·사실은 바꾸지 않는다. 문법, 어휘, 내용의 충실도, 시간에 맞는 분량을 솔직하게 본다. ${FMT}\nJSON만 출력: {"good":"잘한 점, 한국어 1문장","why":"고칠 점, 한국어 1~3문장","better":"학습자 답을 살려 고친 영어 답안(지문 읽기면 빈 문자열)"}`,{cache:false});
+    const s=v=>typeof v==="string"?v:"";
+    me.fb={good:s(f.good),why:s(f.why),better:s(f.better),items:(Array.isArray(f.items)?f.items:[]).slice(0,5).map(x=>({n:+x.n||0,better:s(x.better),why:s(x.why)}))}
+    if(me.exam&&rec0&&st.ex[me.key]?.t===rec0.t){st.ex[me.key].fb=me.fb;save()}
+  }catch(e){me.fb={err:aiErr(e)}}
+  if(X===me&&X.i===at&&["done","end","guide"].includes(X.phase)){xOp();draw()}};
+const xNew=async(p,b)=>{b.disabled=true;b.textContent="만드는 중…";
+  try{const ai=await aiP;if(!ai)throw"none";const D=PARTS[p-1];
+    const f=await ai.json(`한국인 학습자를 위한 영어 말하기 연습 문제를 새로 만들어 줘. 형식: TOEIC Speaking의 ${D[0]} - ${D[4]} 실제 시험의 기출문제를 옮기지 말고 새로 창작한다. ${p===1?"소리 내어 읽을 45~55단어 지문 2개(안내 방송, 광고, 소개 등). a와 ak에는 지문과 그 뜻을 다시 쓴다.":p===3?"하나의 주제로 이어지는 질문 3개. 답변 시간은 차례로 15초, 15초, 30초다. 앞의 두 질문은 짧은 사실·선호, 마지막은 의견과 이유를 묻는다.":"서로 다른 주제의 의견 질문 2개. 답변 시간은 60초다."} 다음 주제는 피한다: ${XQ.filter(q=>q.p===p).map(q=>plain(q.en).slice(0,90)).join(" / ")}\n모범 답안은 답변 시간 안에 말할 수 있는 분량(분당 130단어 이하)으로 쓴다. ${FMT}\nJSON만 출력: [{"en":"질문 또는 지문","ko":"뜻","a":"모범 답안","ak":"모범 답안 뜻"}]`,{cache:false});
+    const qs=(Array.isArray(f)?f:[]).filter(q=>typeof q?.en==="string"&&typeof q?.a==="string").slice(0,3).map((q,i)=>({p,en:q.en,ko:String(q.ko||""),a:q.a,ak:String(q.ak||""),pic:"",t:p===3?[15,15,30][i]:0}));
+    if(!qs.length)throw{};if(S.view==="exam"&&!X)xOpen(qs,false,"p"+p)
+  }catch(e){toast(aiErr(e));if(S.view==="exam"&&!X)draw()}};
+const xFbBox=f=>!f?"":f==="wait"?`<div class="fix" role="status">Claude가 살펴보고 있습니다…</div>`:f.err?`<div class="fix">${esc(f.err)}</div>`:`<div class="fix">${f.good?`<p><b>잘한 점</b> ${esc(f.good)}</p>`:""}${f.why?`<p><b>고칠 점</b> ${esc(f.why)}</p>`:""}${f.better?`<div>${enBlock(f.better)}${sayBtn(f.better)}</div>`:""}${(f.items||[]).map(x=>`<p><b>${x.n}번</b> ${esc(x.why)}</p>${x.better?`<div>${enBlock(x.better)}${sayBtn(x.better)}</div>`:""}`).join("")}</div>`;
+const xDay=t=>{const d=new Date(t);return `${d.getMonth()+1}월 ${d.getDate()}일`};
+// 문제에 딸린 자료: 그림, 설문 주제, 일정표
+const xCtx=q=>(q.pic&&PIC[q.pic]?`<div class="pic">${PIC[q.pic]()}</div>`:"")+(q.topic?`<p class="note">${esc(q.topic)}</p>`:"")+(q.info?`<div class="info" lang="en"><strong>${esc(q.info.h)}</strong><div>${esc(q.info.sub)}</div><table>${q.info.rows.map(w=>`<tr>${w.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`:"");
+const viewX=()=>{if(!X){const c=k=>st.done["x:"+k]?.c,ks=[...Array(NEX)].map((_,i)=>"exam"+(i+1)),nx=ks.find(k=>!c(k))||ks.reduce((a,b)=>st.done["x:"+a].t<=st.done["x:"+b].t?a:b);
+    return `<section class="plat"><div class="w xh"><h2>TOEIC Speaking 형식 연습</h2><p>문제를 듣고, 준비하고, 제한 시간 안에 말합니다. 실제 시험처럼 시간이 되면 자동으로 넘어갑니다.</p><div class="row"><button class="main" data-x="${nx}">모의시험 ${nx.slice(4)}회 시작</button></div></div></section>
+    <section class="sec"><div class="w"><p class="note">문제는 모두 새로 만든 연습용이며 실제 기출문제가 아닙니다. 문항 수와 시간은 2022년 개편 이후 널리 알려진 구성을 따랐습니다. 바뀔 수 있으니 응시 전 한국TOEIC위원회의 공식 안내를 확인하세요. 실제 시험에서는 Part 4의 질문이 음성으로만 나옵니다.</p>
+    <div class="row"><button data-a="t2">마이크 시험</button></div><p id="v2" class="note">${S.heard?esc(S.heard):"시작하기 전에 마이크를 한 번 시험해 두면 시험이 끊기지 않습니다."}</p>
+    <h3>모의시험 ${NEX}회</h3><p class="note">한 회는 11문항, 약 20분입니다. 가이드 답안은 응시한 뒤에 보시는 편이 좋습니다.</p>
+    <ul class="list xp">${ks.map(k=>{const e=st.ex[k],n=c(k);return `<li><div><b>${k.slice(4)}회</b><p class="note">${e?`${xDay(e.t)} 응시 · 11문항 중 ${e.log.filter(Boolean).length}문항 답변`:n?`${n}번 응시`:"아직 응시하지 않았습니다."}</p></div><div class="row"><button data-x="${k}">${n?"다시 응시":"응시하기"}</button><button data-guide="${k}">${e?"내 답과 가이드 답안":"가이드 답안"}</button></div></li>`}).join("")}</ul>
+    <h3>파트별 연습</h3><ul class="list xp">${PARTS.map((p,i)=>`<li><div><b>Part ${i+1} ${p[0]}</b><p class="note">${p[4]}</p><p class="note">${p[1]}문항 · 준비 ${p[2]}초 · 답변 ${i===2||i===3?"15·15·30":p[3]}초${c("p"+(i+1))?` · ${c("p"+(i+1))}번 연습`:""}</p><p class="note">이번 문제: ${xPset(i+1)}회분. 끝까지 풀면 다음 회분으로 넘어갑니다.</p></div><div class="row"><button data-x="p${i+1}">연습하기</button>${i===0||i===2||i===4?`<button data-new="${i+1}">새 문제 만들기</button>`:""}</div></li>`).join("")}</ul></div></section>`}
+  const q=xq(),p=xpart(),ph=X.phase;
+  const all=ph==="end"||ph==="guide",no=X.exam?X.key.slice(4)+"회":"";
+  const head=`<section class="dh"><div class="w"><div class="r"><h2>${ph==="end"?`모의시험 ${no} 결과`:ph==="guide"?`모의시험 ${no} 가이드 답안`:`Part ${q.p} ${p[0]}`}</h2><button data-x="quit">${all?"목록으로":"그만하기"}</button></div>${all?"":`<p>${no?`모의시험 ${no} · `:""}${X.i+1} / ${X.qs.length}번 문제</p>`}</div></section>`;
+  if(all){const n=X.log.filter(Boolean).length,took=ph==="end"||X.t;let last=0;
+    return `${head}<div class="w talk xb"><p class="cue">${took?`${X.t?xDay(X.t)+"에 ":""}${X.qs.length}문항 중 ${n}문항에 답했습니다.`:"아직 응시하지 않은 회차입니다."}</p>${took&&!n?`<p class="note">인식된 답변이 없습니다. 마이크 시험을 먼저 해 보세요.</p>`:""}<p class="note">가이드 답안은 여러 좋은 답 가운데 하나입니다. 문장 틀을 가져와 자기 이야기로 바꿔 말해 보세요. 최근 응시한 답은 저장되어 언제든 다시 볼 수 있습니다.</p>
+    <div class="row">${n&&(!X.fb||X.fb.err)?`<button class="main" data-x="fb">Claude 총평 받기</button>`:""}<button data-x="open">모두 펼치기</button>${ph==="guide"?`<button data-x="${X.key}">${took?"다시 응시":"응시하기"}</button>`:""}</div>${xFbBox(X.fb)}
+    ${X.qs.map((q,i)=>`${q.p!==last?`<h3>Part ${last=q.p} ${PARTS[q.p-1][0]}</h3><p class="note">${PARTS[q.p-1][5]}</p>`:""}<details ${X.op?.[i]?"open":""}><summary>${i+1}. ${q.p===1?`<span lang="en">${esc(plain(q.en).slice(0,48))}…</span>`:eng(q.en)}</summary>${xCtx(q)}<p>${esc(q.ko)}</p>${took?`<p class="note">내 답</p><p lang="en">${esc(X.log[i]||"(인식된 답 없음)")}</p>`:""}<p class="note">가이드 답안</p>${enBlock(q.a)}<p>${esc(q.ak)}</p>${sayBtn(q.a)}</details>`).join("")}</div>`}
+  const ko=!X.exam&&st.opt.ko?`<p>${esc(q.ko)}</p>`:"",pic=xCtx(q),qt=ph==="read"?"":`<div class="q">${X.exam?`<span lang="en">${esc(plain(q.en))}</span>`:enBlock(q.en)}</div>`+ko;
+  const tm=(t,s)=>`<div class="tm ${ph}"><div class="r"><b>${t}</b><b id="xt">${s}초</b></div><div class="tb"><i id="xb"></i></div></div>`;
+  let b="";
+  if(ph==="ready")b=`<p class="cue">${X.exam?"모의시험을 시작할까요?":"준비되면 시작하세요."}</p><p class="note">${X.exam?"11문항이 멈추지 않고 이어집니다. 한국어 뜻과 가이드 답안은 끝난 뒤에 볼 수 있습니다.":esc(p[5])}</p><div class="row"><button class="main" data-x="go">${X.i?"이어서 시작":"시작"}</button></div>`;
+  else if(ph==="done")b=`${pic}${qt}<p class="note">내 답</p><p class="ans" lang="en">${esc(X.text||"인식된 답이 없습니다.")}</p>${q.p===1&&X.text?`<p class="res">지문과 일치 ${score(X.text,q.en)}%</p>`:""}${xFbBox(X.fb)}
+    <div class="row"><button class="main" data-x="next">${X.i<X.qs.length-1?"다음 문제":"연습 마치기"}</button><button data-x="go">다시 답하기</button>${X.text&&(!X.fb||X.fb.err)?`<button data-x="fb">Claude 첨삭 받기</button>`:""}</div>
+    <h3>가이드 답안</h3><div class="ans">${enBlock(q.a)}</div><p>${esc(q.ak)}</p>${sayBtn(q.a)}<p class="note"><b>요령</b> ${esc(p[5])}</p>`;
+  else b=`${ph==="ask"?`<div class="tm"><b>문제를 들으세요</b></div>`:ph==="read"?tm("표 읽는 시간",45):ph==="prep"?tm("준비 시간",p[2]):ph==="ans"?tm("답변 시간",ansT(q)):`<div class="tm"><b>답변을 정리하고 있습니다…</b></div>`}${pic}${qt}
+    ${ph==="ans"?`${engine()?"":`<div class="hear on"><label for="xsay">들린 말 (키보드의 마이크로 말하세요)</label><input type="text" id="xsay" lang="en" autocomplete="off"></div>`}<p id="xr" class="note" ${rec?"":"hidden"}>녹음 중입니다. 영어로 말하세요.</p><p id="xl" class="ans" lang="en">${esc(jn(X.text,rec?.exam?rec.live:""))}</p>`:""}
+    <div class="row">${ph==="read"?`<button class="main" data-x="hear">바로 질문 듣기</button>`:""}${ph==="ask"||ph==="prep"?`<button class="main" data-x="ans">바로 답하기</button>`:""}${ph==="ans"?`${engine()?`<button class="main" data-x="mic" ${rec?"hidden":""}>녹음 시작</button>`:""}<button data-x="stop">답변 마치기</button>`:""}</div>`;
+  return `${head}<div class="w talk xb">${b}</div>`};
+
+/* ---------- 이벤트 ---------- */
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.say!=null)speak(d.say);
+  else if(S.view==="play"&&G.click(d)){}
+  else if(d.guide)xGuide(d.guide);
+  else if(d.new)xNew(+d.new,b);
+  else if(d.x){const x=d.x;
+    if(x.startsWith("exam"))xOpen(xSet(+x.slice(4)),true,x);
+    else if(/^p\d$/.test(x))xOpen(XQ.filter(q=>q.p===+x[1]&&q.set===xPset(+x[1])),false,x);
+    else if(!X)return;
+    else if(x==="open"){const a=[...app.querySelectorAll("details")],on=a.some(d=>!d.open);a.forEach(d=>d.open=on);b.textContent=on?"모두 접기":"모두 펼치기"}
+    else if(x==="quit"||x==="home"){xStop();X=null;draw();scrollTo(0,0)}
+    else if(x==="go")xAsk();else if(x==="hear")xHear();else if(x==="ans")xAnsNow();else if(x==="mic")xRec();else if(x==="stop")xEnd();else if(x==="next")xNext();else if(x==="fb")xFb()}
+  else if(d.go)go(d.go);
+  else if(d.part!=null){S.part=+d.part;S.q="";S.scope="";draw();app.querySelector(`[data-part="${d.part}"]`)?.focus({preventScroll:true})}
+  else if(d.done){mark(S.id,d.done);const n=st.opt.track===d.done&&nextIn(by(S.id));go(n?d.done+"-"+n.id:(d.done==="w"?"g-":"s-")+S.id)}
+  else if(d.track!=null){st.opt.track=d.track;save();draw();app.querySelector(`[data-track="${d.track}"]`)?.focus({preventScroll:true})}
+  else if(d.c!=null){const it=S.z.items[S.z.i];S.z.pick=+d.c;zDone(it.opts[+d.c]===it[it.f])}
+  else if(d.t!=null){const z=S.z,it=z.items[z.i];z.ans.push(+d.t);if(z.ans.length===it.bank.length)zDone(z.ans.map(i=>it.bank[i]).join(" ")===plain(it.en));else draw()}
+  else if(d.u!=null){S.z.ans.splice(+d.u,1);draw()}
+  else if(d.a==="znext")zNext();
+  else if(d.a==="zre"){S.z=S.step==="g"?drill(by(S.id)):quiz(by(S.id));draw()}
+  else if(d.a==="wnext"){S.wi++;draw();wordSay()}
+  else if(d.a==="wprev"){S.wi--;draw();wordSay()}
+  else if(d.a==="hide"){S.hide=!S.hide;draw()}
+
+
+  else if(d.m){run++;reset();S.mode=d.m;S.pickFor="";if(d.m!=="free"){st.opt.mode=d.m;save()}hush();begin();draw();scrollTo(0,0)}
+  else if(d.pick!=null){if(+d.pick===S.i){speak(lesson().lines[S.i].en,true);const k=S.i;b.style.background="var(--yl)";b.style.color="#121726";app.querySelectorAll("[data-pick]").forEach(x=>x.disabled=true);setTimeout(()=>{if(S.view==="talk"&&S.mode==="pick"&&S.i===k)next()},1900)}else{S.bad.push(+d.pick);draw()}}
+  else if(d.hint){S.show=false;send(d.hint)}
+  else if(d.g)grade(+d.g);
+  else if(d.a==="exp"){const t=pack(),show=()=>{const x=$("#imp");x.value=t;x.focus();x.select();toast("아래 글을 길게 눌러 모두 복사하세요.")},ok=()=>toast("복사했습니다. 다른 기기의 설정 화면에 붙여 넣으세요.");APP?(window.KaiwaApp.copy(t),ok()):navigator.clipboard?.writeText?navigator.clipboard.writeText(t).then(ok,show):show()}
+  else if(d.a==="upd"){updAsk=true;nat("update","check");toast("확인하고 있습니다…")}
+  else if(d.a==="apk")nat("update","apk");
+  else if(d.a==="bk"){const r=nat("backup","save",pack());if(r?.ok!=="ask"){toast(r?.ok?"다운로드 폴더에 백업했습니다.":"백업하지 못했습니다.");draw()}}
+  else if(d.a==="bkin")nat("backup","pick","");
+  else if(d.a==="next")next();
+  else if(d.a==="give"){S.res={};draw();down()}
+  else if(d.a==="redo"){S.res=null;S.draft="";draw();live(spot())}
+  else if(d.a==="ai")judge();
+  else if(d.a==="retry"){ask();draw()}
+  else if(d.a==="show"){S.show=!S.show;draw()}
+  else if(d.a==="vs"){S.vs=!S.vs;draw()}
+  else if(d.a==="t1"){b.disabled=true;speak("Hello! Can you hear me *clearly?",true).then(w=>{const o=$("#v1");if(o)o.textContent=w===""?"재생이 끝났습니다. 들리지 않았다면 음량과 무음 모드를 확인하세요.":w==="stop"?"재생이 중단됐습니다.":w;b.disabled=false})}
+  else if(d.a==="t2")!engine()?toast(NOMIC):listen(t=>{const o=$("#v2");S.heard="들린 말: "+t;if(o)o.textContent=S.heard});
+  else if(d.a==="copy"){const t=vprompt(),show=()=>{const x=$("#pt");if(x){x.hidden=false;x.value=t;x.focus();x.select()}toast("아래 글을 길게 눌러 복사하세요.")};navigator.clipboard?.writeText?navigator.clipboard.writeText(t).then(()=>toast("복사했습니다. 새 채팅에 붙여 넣으세요."),show):show()}
+  else if(d.a==="flip"){S.show=true;draw();if(st.opt.auto)speak(cardOf(S.card).en,true)}
+  else if(d.a==="hands"){st.opt.hands=!st.opt.hands;save();if(!st.opt.hands)stopMic(true);draw();if(st.opt.hands)live(spot())}
+  else if(d.a==="mic"){if(!engine())kbTalk();else if(st.opt.hands)listen(heard)}});
+/* 수동 녹음: 버튼을 누르고 있는 동안만 듣는다 */
+const held=e=>!st.opt.hands&&engine()&&e.target.closest?.("[data-a=mic]");
+const letGo=()=>{if(rec?.hold&&!rec.exam)stopMic()};
+app.addEventListener("pointerdown",e=>{const b=held(e);if(!b||b.disabled||e.button>0)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}if(!rec)listen(heard,false,true)});
+app.addEventListener("pointerup",letGo);app.addEventListener("pointercancel",letGo);
+app.addEventListener("contextmenu",e=>{if(held(e))e.preventDefault()});
+app.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&held(e)){e.preventDefault();if(!e.repeat&&!rec)listen(heard,false,true)}});
+app.addEventListener("keyup",e=>{if((e.key===" "||e.key==="Enter")&&held(e))letGo()});
+app.addEventListener("click",e=>{const k=e.target.closest(".voc.hide .k");if(k)k.classList.toggle("see")});
+app.addEventListener("toggle",e=>{if(e.target.matches(".set")){S.set=e.target.open;if(!S.set)S.vs=false}},true);
+app.addEventListener("submit",e=>{e.preventDefault();const id=e.target.id;
+  if(id==="ft"){clearTimeout(kt);const t=$("#say").value.trim();if(t&&!S.wait){S.draft="";heard(t)}}
+  else if(id==="impf")take($("#imp").value);
+  else if(id==="own"){const t=$("#topic").value.trim();if(t)free({id:"own",st:+$("#lv").value,en:"",ko:t,who:"상대방",role:"이 상황에 맞는 상대역",sit:"내가 정한 상황입니다.",lines:[],words:[]})}});
+app.addEventListener("input",e=>{if(e.target.id==="say"){S.draft=e.target.value;kbInput()}if(e.target.id==="q"){S.q=e.target.value;$("#wr").innerHTML=wordRows()}});
+app.addEventListener("change",e=>{const o=e.target.dataset.opt;if(o){st.opt[o]=e.target.checked;save();draw()}if(e.target.id==="cat"){st.opt.cat=e.target.value;save();draw();$("#cat").focus()}if(e.target.id==="scope"){S.scope=e.target.value;draw();$("#scope").focus()}if(e.target.id==="lv")st.opt.lv=+e.target.value;if(e.target.id==="rate"){st.opt.rate=+e.target.value;save()}});
+addEventListener("hashchange",route);addEventListener("pagehide",()=>{clearTimeout(pt);push()});
+
+/* 새 버전으로 다시 열릴 때 하던 대화를 이어 간다 */
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S:{...S,wait:false,err:S.wait?"연결이 끊겼습니다. 다시 시도하세요.":S.err,pickFor:""},topic:$("#topic")?.value||"",X:X&&{...X,iv:0,fb:X.fb==="wait"?null:X.fb,phase:["done","end","guide"].includes(X.phase)?X.phase:"ready"}}));
+const start=d=>{if(d?.S&&d.S.view){Object.assign(S,d.S);if(S.view==="exam")X=d.X||null;if(S.view==="talk"&&!lesson()||S.view==="learn"&&!by(S.id))S.view="today";draw();if(d.topic&&$("#topic"))$("#topic").value=d.topic}else route()};
+hot?.ready?hot.ready(start):start(hot?.data);
+if(APP)setTimeout(()=>{window.KaiwaApp.ready(); // 새 내용이 제대로 열렸다고 알린다
+  const k=nat("backup","status","");if(k?.auto&&Date.now()-k.last>6048e5&&Object.keys(st.days).length)nat("backup","save",pack());
+  try{const v=localStorage.getItem("english-ver");localStorage.setItem("english-ver",VER);if(v&&v!==VER)toast(`새 버전 ${VER}으로 바뀌었습니다.`)}catch{}},500);
+}
+</script></body></html>
