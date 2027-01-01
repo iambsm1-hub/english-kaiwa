@@ -75,7 +75,7 @@ select,input[type=text],textarea{background:var(--bg);border:1.5px solid var(--s
 {
 /* ---------- 공통 도구 ---------- */
 // 내용을 고치면 둘 다 올린다. BUILD가 커져야 설치형 앱이 새 내용으로 본다
-const VER="2.0", BUILD=1;
+const VER="2.0.1", BUILD=2;
 const APP=!!window.KaiwaApp; // 설치형 앱으로 열렸는지
 document.documentElement.classList.toggle("app",APP);
 const PERM=APP?"휴대전화 설정의 앱 권한에서":"아티팩트의 권한(Permissions) 메뉴에서";
@@ -121,7 +121,7 @@ use("tts").then(t=>{tts=t;t?.onSound?.(({drawn,on})=>{if(drawn&&!on)toast("화�
 /* ---------- 음성 ---------- */
 window.speechSynthesis?.getVoices(); // 목록은 늦게 채워지므로 미리 불러 둔다
 // 기기 음성: 끝까지 읽으면 "", 실패하면 이유를 돌려준다
-const synth=t=>new Promise(ok=>{const y=window.speechSynthesis;if(!y)return ok("이 화면은 음성 재생을 지원하지 않습니다.");
+const synth=t=>new Promise(ok=>{const y=window.speechSynthesis;if(APP||!y)return ok(APP?"영어 음성을 쓸 수 없습니다. 휴대전화 설정에서 ‘텍스트 음성 변환(TTS)’을 찾아 영어 음성 데이터를 설치한 다음 앱을 완전히 닫았다가 여세요.":"이 화면은 음성 재생을 지원하지 않습니다.");
   const vs=y.getVoices(),v=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(vs.length&&!v)return ok("기기에 영어 음성이 없습니다. 기기 설정의 음성(TTS)에서 영어를 추가하세요.");
   y.cancel();const u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.lang="en-US";u.rate=st.opt.rate;
   const w=setTimeout(()=>{y.cancel();ok("기기 음성이 시작되지 않았습니다. 무음 모드와 음량을 확인하세요.")},4000);
@@ -161,8 +161,8 @@ const listen=(cb,auto,hold)=>{if(rec)return stopMic();hush();const k=engine();if
       else if(c==="language-not-supported"){srOff=true;r.why=micWhy="이 브라우저는 영어 인식을 지원하지 않습니다."}};
     x.onend=()=>finish(r);try{x.start()}catch(e){r.why="마이크를 시작하지 못했습니다.";finish(r)}}
   else{r.stop=()=>dict.stop().then(()=>finish(r),()=>finish(r));
-    dict.start({language:"en"}).catch(e=>{const c=e?.code;if(c==="unavailable"||c==="not_granted"){dOff=true;r.why=c==="unavailable"?"받아쓰기가 이 계정이나 영어를 지원하지 않습니다. "+(engine()?"‘말하기’를 다시 눌러 주세요.":NOMIC):"마이크 사용이 거절되어 있습니다. "+PERM+" 허용해 주세요.";micWhy=r.why}
-      else if(c!=="stopped"&&c!=="dismissed")r.why="마이크를 시작하지 못했습니다 ("+c+"). 잠시 후 다시 눌러 주세요.";finish(r)})}
+    dict.start({language:"en"}).catch(e=>{const c=e?.code;if(c==="unavailable"||c==="not_granted"){dOff=true;r.why=c==="unavailable"?(APP?"휴대전화에 음성 인식 기능이 없습니다. Google 앱을 설치하거나 켜 주세요. ":"받아쓰기가 이 계정이나 영어를 지원하지 않습니다. ")+(engine()?"‘말하기’를 다시 눌러 주세요.":NOMIC):"마이크 사용이 거절되어 있습니다. "+PERM+" 허용해 주세요.";micWhy=r.why}
+      else if(c!=="stopped"&&c!=="dismissed")r.why=micWhy=c==="ask"?"처음 한 번만 마이크 허용이 필요합니다. ‘허용’을 고른 뒤 버튼을 다시 누르세요.":c==="network"?"음성 인식 서버에 연결하지 못했습니다. 인터넷 연결을 확인하세요.":c==="language"?"휴대전화에 영어 음성 인식이 없습니다. Google 앱의 음성 설정에서 영어(미국)를 추가하세요.":"마이크를 시작하지 못했습니다 ("+c+"). 잠시 후 다시 눌러 주세요.";finish(r)})}
   paint()};
 use("dictation").then(d=>{if(!d)return;dict=d;
   const quiet=r=>{clearTimeout(r.t);if(!r.hold)r.t=setTimeout(()=>{if(rec===r)r.stop()},GAP)}; // 말이 4초 멈추면 끝낸다
@@ -284,11 +284,11 @@ const viewLearn=()=>{const l=by(S.id),z=S.z,k=S.step,nx=(t,d)=>st.opt.track===t&
 const act=k=>{const d=st.days[k];return !!d&&d.n+d.s+d.r+d.f>0};
 
 const MODES=[["follow","따라 말하기"],["pick","골라 말하기"],["self","스스로 말하기"],["free","자유 대화"]];
-const opts=()=>`<details class="set" ${S.set||S.vs?"open":""}><summary>보기와 소리 설정</summary><div class="opt">${[["stress","강세 표시"],["ko","한국어 뜻"],["chunk","끊어 읽기"],["auto","자동 재생"]].map(([k,n])=>`<label><input type="checkbox" data-opt="${k}" ${st.opt[k]?"checked":""}>${n}</label>`).join("")}<label>속도 <select id="rate">${[[.7,"아주 천천히"],[.9,"천천히"],[1,"보통"],[1.2,"빠르게"]].map(([v,n])=>`<option value="${v}" ${v==st.opt.rate?"selected":""}>${n}</option>`).join("")}</select></label><button class="say" data-a="vs" aria-expanded="${S.vs}">음성 사용법·점검</button></div>${S.vs?check():""}</details>`;
+const opts=more=>`<details class="set" ${S.set||S.vs&&!more?"open":""}><summary>보기와 소리 설정</summary><div class="opt">${[["stress","강세 표시"],["ko","한국어 뜻"],["chunk","끊어 읽기"],["auto","자동 재생"]].map(([k,n])=>`<label><input type="checkbox" data-opt="${k}" ${st.opt[k]?"checked":""}>${n}</label>`).join("")}<label>속도 <select id="rate">${[[.7,"아주 천천히"],[.9,"천천히"],[1,"보통"],[1.2,"빠르게"]].map(([v,n])=>`<option value="${v}" ${v==st.opt.rate?"selected":""}>${n}</option>`).join("")}</select></label>${more?"":`<button class="say" data-a="vs" aria-expanded="${S.vs}">음성 사용법·점검</button>`}</div>${S.vs&&!more?check():""}</details>`;
 const check=()=>{const k=engine();return `<div class="fix" id="vs"><b>음성 점검</b>
 <div class="row"><button data-a="t1">듣기 시험</button><button data-a="t2">마이크 시험</button></div>
-<p id="v1">듣기 방식: ${tts&&!ttsOff?"Claude 음성":window.speechSynthesis?"기기에 설치된 음성":"없음"}</p>
-<p id="v2">${S.heard?esc(S.heard):k==="sr"?"마이크 방식: 브라우저 음성 인식. 처음에는 허용을 누르면 페이지가 한 번 새로 열립니다. 그 뒤 다시 누르세요.":k==="dict"?"마이크 방식: Claude 받아쓰기":NOMIC}</p>${micWhy?`<p>마지막 오류: ${esc(micWhy)}</p>`:""}
+<p id="v1">듣기 방식: ${tts&&!ttsOff?APP?"휴대전화의 영어 음성":"Claude 음성":window.speechSynthesis?"기기에 설치된 음성":"없음"}</p>
+<p id="v2">${S.heard?esc(S.heard):k==="sr"?"마이크 방식: 브라우저 음성 인식. 처음에는 허용을 누르면 페이지가 한 번 새로 열립니다. 그 뒤 다시 누르세요.":k==="dict"?APP?"마이크 방식: 휴대전화의 음성 인식":"마이크 방식: Claude 받아쓰기":NOMIC}</p>${micWhy?`<p>마지막 오류: ${esc(micWhy)}</p>`:""}
 <div class="web"><p><b>휴대폰 Claude 앱에서 말하기</b><br>1. 키보드 설정에서 영어를 추가합니다.<br>2. 마이크 버튼을 누르고 키보드를 영어로 바꿉니다.<br>3. 키보드의 마이크를 누르고 말합니다. 차례마다 한 번씩 누르세요.</p>
 <p><b>손을 대지 않고 대화하기</b><br>아래 내용을 복사해 Claude 앱의 새 채팅에 보낸 다음 음성 모드를 켜세요. 학습 기록은 이 페이지에 남지 않습니다.</p>
 <div class="row"><button data-a="copy">이 상황 복사하기</button></div><textarea id="pt" readonly hidden rows="6" aria-label="음성 모드용 내용" style="width:100%;margin-top:8px"></textarea></div></div>`};
@@ -339,14 +339,17 @@ let updNew=false,updAsk=false;
 const updOk=()=>["today","words","more"].includes(S.view);
 const pack=()=>JSON.stringify({app:"english-kaiwa",v:1,st});
 const take=t=>{try{const x=JSON.parse(t),d=x?.st||x;if(!d||typeof d!=="object"||!d.cards&&!d.done)throw 0;st=merge(st,d);save();toast("기록을 합쳤습니다.");draw()}catch{toast("기록을 읽지 못했습니다. 복사한 글 전체를 붙여 넣었는지 확인하세요.")}};
+const TESTM="Nice to *meet you.";
 const day=t=>t?new Date(t).toLocaleString("ko-KR",{month:"long",day:"numeric",hour:"numeric",minute:"2-digit"}):"아직 없음";
 const viewMore=()=>{const u=APP?nat("update","status"):null,k=APP?nat("backup","status",""):null;
-  return `<section class="sec"><div class="w"><h2>설정</h2><p class="note">내용 버전 ${VER}</p>${opts()}</div></section>
+  return `<section class="sec"><div class="w"><h2>설정</h2><p class="note">내용 버전 ${VER}</p>${opts(true)}</div></section>
+  <section class="sec"><div class="w"><h2>소리와 마이크 점검</h2><h3 style="margin-top:14px">1. 소리</h3><p class="note" id="v1" role="status">누르면 영어 한 문장을 읽어 줍니다.</p><div class="row"><button data-a="t1">소리 시험</button></div>
+  <h3 style="margin-top:22px">2. 마이크</h3><p>${eng(TESTM)}</p><p class="note" id="v2" role="status">${S.heard?esc(S.heard):"누르고 위 문장을 말해 보세요."}</p><div class="row"><button data-a="t2">마이크 시험</button></div></div></section>
   ${APP?`<section class="sec"><div class="w"><h2>업데이트</h2><p class="note">앱을 열 때마다 새 내용을 확인해 자동으로 바꿉니다. 마지막 확인: ${day(u?.last)}</p><div class="row"><button data-a="upd">지금 확인</button>${u?.apk?`<button class="main" data-a="apk">새 앱 ${esc(u.apkVer)} 설치 파일 받기</button>`:""}</div></div></section>
   <section class="sec"><div class="w"><h2>백업</h2><p class="note">${k?.auto?"다운로드 폴더의 '영어 매일 회화'에 일주일에 한 번 자동으로 저장합니다.":"저장할 곳을 골라 파일로 남깁니다."} 마지막 백업: ${day(k?.last)}</p><div class="row"><button data-a="bk">지금 백업</button><button data-a="bkin">백업 파일 불러오기</button></div></div></section>`:""}
   <section class="sec"><div class="w"><h2>기록 옮기기</h2><p class="note">웹과 앱의 학습 기록은 따로 저장됩니다. 한쪽에서 복사해 다른 쪽에 붙여 넣으면 두 기록이 합쳐집니다.</p><div class="row"><button data-a="exp">내 기록 복사</button></div>
   <form id="impf"><textarea id="imp" rows="3" aria-label="옮길 기록" placeholder="다른 기기에서 복사한 기록을 붙여 넣으세요." style="width:100%;margin-top:12px"></textarea><div class="row"><button>기록 합치기</button></div></form></div></section>`};
-if(APP){window.__note=toast;
+if(APP){window.__note=m=>{if(m.startsWith("마이크를 쓸 수")){dOff=false;micWhy=""}S.heard=m;const o=$("#v2");if(o)o.textContent=m;toast(m)};
   window.__upd=r=>{const q=updAsk;updAsk=false;if(r==="new"){updNew=true;if(updOk())return location.reload();return toast("새 내용을 받았습니다. 배우기 화면으로 가면 바뀝니다.")}
     if(q)toast(r==="same"?"이미 최신입니다.":r==="app"?"새 앱을 설치해야 받을 수 있는 내용입니다.":"확인하지 못했습니다. 인터넷 연결을 확인하세요.");if(S.view==="more")draw()};
   window.__file=(t,k)=>{if(k==="text")take(t);else{toast(k==="saved"?"백업했습니다.":"파일을 읽거나 쓰지 못했습니다.");if(S.view==="more")draw()}}}
@@ -530,8 +533,10 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
   else if(d.a==="retry"){ask();draw()}
   else if(d.a==="show"){S.show=!S.show;draw()}
   else if(d.a==="vs"){S.vs=!S.vs;draw()}
-  else if(d.a==="t1"){b.disabled=true;speak("Hello! Can you hear me *clearly?",true).then(w=>{const o=$("#v1");if(o)o.textContent=w===""?"재생이 끝났습니다. 들리지 않았다면 음량과 무음 모드를 확인하세요.":w==="stop"?"재생이 중단됐습니다.":w;b.disabled=false})}
-  else if(d.a==="t2")!engine()?toast(NOMIC):listen(t=>{const o=$("#v2");S.heard="들린 말: "+t;if(o)o.textContent=S.heard});
+  else if(d.a==="t1"){b.disabled=true;speak("Hello! Can you hear me *clearly?",true).then(w=>{const o=$("#v1");if(o)o.textContent=w===""?"재생이 끝났습니다. 들리지 않았다면 미디어 음량과 블루투스 연결을 확인하세요.":w==="stop"?"재생이 중단됐습니다.":w;b.disabled=false})}
+  else if(d.a==="t2"){const put=m=>{S.heard=m;const o=$("#v2");if(o)o.textContent=m};if(!engine())put(micWhy||NOMIC);else if(rec)stopMic();else{let got=false;micWhy="";
+    listen(t=>{got=true;put("들린 말: "+t+(S.view==="more"?score(t,TESTM)>=75?" · 마이크가 잘 됩니다.":" · 마이크는 되지만 문장과 다르게 들렸습니다. 조금 더 또렷하게 말해 보세요.":""))});
+    if(rec){put("듣고 있습니다. 지금 말하세요.");const r=rec;r.end=()=>{if(!got)put(r.why||"소리가 들리지 않았습니다. 다시 눌러 말해 보세요.")}}}}
   else if(d.a==="copy"){const t=vprompt(),show=()=>{const x=$("#pt");if(x){x.hidden=false;x.value=t;x.focus();x.select()}toast("아래 글을 길게 눌러 복사하세요.")};navigator.clipboard?.writeText?navigator.clipboard.writeText(t).then(()=>toast("복사했습니다. 새 채팅에 붙여 넣으세요."),show):show()}
   else if(d.a==="flip"){S.show=true;draw();if(st.opt.auto)speak(cardOf(S.card).en,true)}
   else if(d.a==="hands"){st.opt.hands=!st.opt.hands;save();if(!st.opt.hands)stopMic(true);draw();if(st.opt.hands)live(spot())}
