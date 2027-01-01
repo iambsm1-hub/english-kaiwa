@@ -7,7 +7,7 @@ def inline(m):
     assert '</script' not in js and '<!--' not in js, m[1]
     return '<script>\n' + js + '\n</script>'
 h, n = re.subn(r'<script src="([\w.]+)"></script>', inline, h)
-assert n == 8, n  # dialogs, chapters, more, plus, toeic, exam, opic, game
+assert n == 9, n  # dialogs, chapters, more, plus, toeic, exam, opic, voca, game
 i = h.index('<script>')
 h = h[:i] + '<script>\n' + (here / 'app.js').read_text(encoding='utf-8') + '\n</script>' + h[i:]
 assert 'src="' not in h.split('<body')[0]
