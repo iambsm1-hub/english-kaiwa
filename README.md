@@ -4,7 +4,7 @@
 
 **앱 설치:** 휴대전화에서 [english-kaiwa.apk](https://github.com/iambsm1-hub/english-kaiwa/raw/main/release/english-kaiwa.apk)를 받아 엽니다. 한 번 설치하면 새 내용은 앱을 열 때 자동으로 받습니다.
 
-- `index.html`: 학습 화면. `dialogs.js` 회화, `chapters.js` 챕터 순서와 단어·문법, `more.js` 챕터마다 더한 단어·두 번째 문법·응용 대화와 단어 그림, `exam.js` 말하기 시험, `game.js` 게임
+- `index.html`: 학습 화면. `dialogs.js` 회화, `chapters.js` 챕터 순서와 단어·문법, `more.js` 챕터마다 더한 단어·두 번째 문법·응용 대화와 단어 그림, `plus.js` 뒤에 더한 챕터·단어·예문과 시험 학습 단계, `exam.js` 말하기 시험과 그림(`toeic.js` TOEIC Speaking 형식 6~20회 문제), `opic.js` OPIc 형식 20회 문제, `game.js` 게임
 - `android/`: 앱 소스
 - `release/`: 앱이 내려받는 파일. `update.json`(번호와 검사값), `app.html`(학습 화면), `english-kaiwa.apk`(설치 파일)
 

@@ -506,7 +506,7 @@ B *Together, please. I *think there's a *mistake here, though.|함께요. 그런
 A *Oh, you're right. We *charged you for an extra *wine. I'll *fix it.|아, 맞네요. 와인이 한 잔 더 계산됐어요. 고쳐 드릴게요.
 @ hotel
 W room key=객실 열쇠=🔑;single room=1인실=🛏️;lobby=로비=🛎️;swimming pool=수영장=🏊;pillow=베개=🛌;hair dryer=헤어드라이어=💇;elevator=엘리베이터=🛗;wake-up call=모닝콜=📞;view=전망=🌆;quiet=조용한=🤫
-E The *rooms are *cleaned every *day.|객실은 매일 청소됩니다.
+E The *pool is *closed for *cleaning.|수영장은 청소 때문에 닫혀 있습니다.
 E *Towels are *provided.|수건이 제공됩니다.
 G 돌려 묻기: Could you tell me where ~ is?|Could you tell me + 의문사 + 주어 + 동사?|정중하게 물을 때 질문을 문장 속에 넣습니다. 이때 순서는 보통 문장처럼 '누가 + 동사'입니다.
 X Could you tell me where is the pool?|Could you tell me where the pool is?
