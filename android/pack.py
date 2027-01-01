@@ -7,7 +7,8 @@ def inline(m):
     assert '</script' not in js and '<!--' not in js, m[1]
     return '<script>\n' + js + '\n</script>'
 h, n = re.subn(r'<script src="([\w.]+)"></script>', inline, h)
-assert n == 9, n  # dialogs, chapters, more, plus, toeic, exam, opic, voca, game
+have = {f.name for f in src.parent.glob('*.js')}; used = set(re.findall(r'<script src="([\w.]+)"></script>', src.read_text(encoding='utf-8')))
+assert n and have == used, f'index.html이 부르지 않는 파일이나 없는 파일: {have ^ used}'
 i = h.index('<script>')
 h = h[:i] + '<script>\n' + (here / 'app.js').read_text(encoding='utf-8') + '\n</script>' + h[i:]
 assert 'src="' not in h.split('<body')[0]

@@ -1,0 +1,36 @@
+// 내용 검사: 올리기 전에 빠진 뜻, 겹친 id, 바뀐 순서를 찾는다. release.sh가 먼저 실행한다
+// ids.json에는 지난번에 올린 순서가 들어 있다. 학습 기록이 이 순서로 저장되므로 뒤에 더하는 것만 된다
+const fs = require("fs"), path = require("path"), vm = require("vm"), root = path.join(__dirname, ".."), FILE = path.join(__dirname, "ids.json");
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+// 괄호 하나만 틀려도 화면이 열리지 않으므로 문법부터 본다
+for (const f of fs.readdirSync(root).filter(f => f.endsWith(".js"))) try { new vm.Script(fs.readFileSync(path.join(root, f), "utf8"), { filename: f }); } catch (e) { console.error(`${f}: 코드가 잘못됨\n${e.stack.split("\n").slice(0, 3).join("\n").slice(0, 300)}`); process.exit(1); }
+for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) try { new vm.Script(m[1], { filename: "index.html" }); } catch (e) { console.error("index.html: 코드가 잘못됨 " + e.message); process.exit(1); }
+const js = [...html.matchAll(/<script src="([\w.]+)"><\/script>/g)].map(m => m[1]).filter(f => f !== "game.js").map(f => fs.readFileSync(path.join(root, f), "utf8")).join("\n");
+const [LS, XS, VOC, PH] = new Function(js + ";return [LESSONS,XSTEP,VOC,PHRASE]")();
+const bad = [], plain = s => String(s ?? "").replace(/\*/g, ""), need = (ok, m) => ok || bad.push(m);
+const now = { words: {}, lines: {}, ex: {}, v: [...VOC, ...PH.w].map(x => x.w) };
+
+const ids = new Set();
+for (const l of [...LS, ...XS]) {
+  need(/^[a-z]+$/.test(l.id) && !ids.has(l.id), `${l.id}: id가 겹치거나 영어 소문자가 아님`); ids.add(l.id);
+  need(l.ko && l.words?.length, `${l.id}: 제목이나 단어가 없음`);
+  now.words[l.id] = l.words.map(w => plain(w.en)); now.ex[l.id] = [l.g, l.g2].map(g => g.ex.map(x => plain(x.en)));
+  for (const w of l.words) need(w.en && w.ko, `${l.id}: 단어 뜻이 없음 (${w.en})`);
+  for (const g of [l.g, l.g2]) { need(g?.title && g.desc && g.form && g.good && g.bad && g.ex.length > 1, `${l.id}: 문법에 빠진 항목이 있음 (${g?.title})`); for (const x of g.ex) need(x.en && x.ko, `${l.id}: 예문 뜻이 없음 (${x.en})`); }
+}
+for (const l of LS) for (const t of [l, l.two]) {
+  need(t?.lines?.some(x => x.me) && t.lines.some(x => !x.me), `${l.id}: 대화가 없거나 한 사람만 말함`);
+  now.lines[t.id] = t.lines.map(x => plain(x.en)); for (const x of t.lines) need(x.en && x.ko, `${t.id}: 대사 뜻이 없음 (${x.en})`);
+}
+need(VOC.length === 5000, `필수 단어가 5,000개가 아님: ${VOC.length}`);
+need(PH.w.length === PH.t.length * 10, `생활 표현은 한 칸이 열 개여야 함: ${PH.t.length}칸 ${PH.w.length}개`);
+const seen = new Set(); for (const x of [...VOC, ...PH.w]) { need(x.w && x.ko && x.en && x.ek, `${x.w}: 빈칸이 있음`); need(!seen.has(x.w), `${x.w}: 두 번 나옴`); seen.add(x.w); }
+need([...html.matchAll(/\{id:"\w+",name:"[^"]+",kind:"[^}\n]*?,a:(\d+),z:(\d+)/g)].at(-1)?.[2] == now.v.length / 10, "COURSE의 끝 번호와 칸 수가 다름");
+
+// 순서: 지난번 목록이 새 목록의 앞부분과 같아야 한다. 글자를 고친 것은 알려만 준다
+const old = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : null, fixed = [];
+const same = (a, b, n) => { if (!b) return bad.push(`${n}: 없어짐`); need(b.length >= a.length, `${n}: 항목이 줄어듦 ${a.length} → ${b.length}`); a.forEach((x, i) => { if (b[i] !== x) { b.includes(x) || a.includes(b[i]) ? bad.push(`${n}: 순서가 바뀜 (${x})`) : fixed.push(`${n}: ${x} → ${b[i]}`); } }); };
+if (old) { for (const k of ["words", "lines"]) for (const id in old[k]) same(old[k][id], now[k][id], id + " " + k); for (const id in old.ex) old.ex[id].forEach((a, i) => same(a, now.ex[id]?.[i], `${id} 문법 ${i + 1}`)); same(old.v, now.v, "필수 단어"); }
+if (bad.length) { console.error("내용 검사에서 멈췄습니다:\n- " + bad.slice(0, 40).join("\n- ")); process.exit(1); }
+fs.writeFileSync(FILE, JSON.stringify(now));
+console.log(`내용 검사 통과: 챕터 ${LS.length}, 시험 단계 ${XS.length}, 단어 ${Object.values(now.words).flat().length}, 필수 단어 ${VOC.length}, 생활 표현 ${PH.w.length}${fixed.length ? "\n글자를 고친 항목:\n- " + fixed.slice(0, 40).join("\n- ") : ""}`);

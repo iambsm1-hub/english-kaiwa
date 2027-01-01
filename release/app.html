@@ -120,6 +120,10 @@ body{zoom:var(--z,1)}.z3 .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.z3
 .focus .body>.end:has(.main){position:sticky;bottom:0;z-index:2;background:var(--bg);margin-top:auto;padding-block:14px calc(14px + env(safe-area-inset-bottom,0px))}.focus .body>.end{margin-top:auto}.focus .body>.end~.note{margin:0 0 14px}
 .end.row>button:not([data-a=mic]),.turn .row>button:not(.say):not([data-a=mic]),.qz>.row>.main,.flash+.row>button:not([data-a=mic]){flex:1 1 auto}.end:not(.row)>button{width:100%}.end button:not([data-a=mic]),.qz>.row>.main,.turn .row .main,.flash+.row>button:not([data-a=mic]){min-height:58px;font-size:18px}}
 .gear{white-space:nowrap;flex:none}.flash .vx small{color:inherit}
+.vcard.phr{background:#d6dcff;color:#141c52}.vcard.phr em{background:#1a2fb8}.vcard.phr i{background:linear-gradient(90deg,#1a2fb8 var(--p),#1a2fb82e 0)}.vcs{display:grid;gap:10px;margin-top:16px}.vcs .vcard{margin:0}
+#toast{max-width:min(90vw,480px);border-radius:16px;line-height:1.45;box-shadow:0 6px 24px #0003}
+/* 태블릿과 컴퓨터: 큰 파란 면, 메뉴, 본문의 왼쪽 끝과 오른쪽 끝을 맞춘다. 배우는 화면은 읽기 좋게 좁게 둔다 */
+@media(min-width:820px){.top .w,body:not(.focus) .w:not(.xh){max-width:1000px;width:calc(100% - 48px);padding-inline:0}.now,.plat{padding-inline:24px}.vcs{grid-template-columns:1fr 1fr}#wr .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}.gg{grid-template-columns:1fr 1fr}.gg:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}.note{max-width:70ch}}
 </style></head><body>
 <header class="top"><div class="w"><h1><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M8 1h9a7 7 0 0 1 0 14H6l-5 4V8a7 7 0 0 1 7-7z" fill="var(--blue)"/><path d="M17 9h5a7 7 0 0 1 7 7v9l-5-3h-7a6.5 6.5 0 0 1 0-13z" fill="var(--pink)"/></svg>영어 매일 회화</h1><a class="gear" href="#more">설정</a><nav><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>배우기</a><a href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><circle cx="17" cy="7" r="4"/><path d="m4 20 6-6M4 14l6 6"/></svg>게임</a><a href="#review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5"/></svg>복습</a><a href="#words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.500 3H19v18H6.500A1.500 1.500 0 0 1 5 19.500zM9 8h6M9 12h4"/></svg>단어</a><a href="#exam"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2M9.500 2h5"/></svg>시험</a></nav></div></header>
 <main id="app"></main><div id="toast" role="status" hidden></div>
@@ -9811,6 +9815,343 @@ rebook|다시 예약하다|Can I rebook my flight?|항공편을 다시 예약할
 `.trim().split("\n").map((l,i)=>{const[w,ko,en,ek]=l.split("|");return {i,w,ko,en,ek}});
 
 </script><script>
+// 구동사와 생활 표현 300: 짧은 단어 두세 개가 뭉쳐 새 뜻이 되는 말. 상황별로 열 개가 한 칸이다
+// "# 제목"이 한 칸의 시작이고, 그 아래 열 줄은 표현|뜻|예문|예문 뜻. 1~10칸 초급, 11~20칸 중급, 21~30칸 고급
+// 학습 기록이 순서에 묶여 있으니 줄을 지우거나 순서를 바꾸지 않는다. 새 칸은 맨 끝에 붙이고 index.html의 COURSE에서 끝 번호를 늘린다
+const PHRASE=`
+# 아침과 저녁
+wake up|잠에서 깨다|I wake up at six.|저는 여섯 시에 깨요.
+get up|일어나다|I get up early every day.|저는 매일 일찍 일어나요.
+get dressed|옷을 입다|Get dressed and eat breakfast.|옷 입고 아침 먹어요.
+go out|외출하다|I don't go out on Mondays.|저는 월요일에는 외출하지 않아요.
+come back|돌아오다|I'll come back at seven.|일곱 시에 돌아올게요.
+get home|집에 도착하다|I got home late last night.|어젯밤에 집에 늦게 도착했어요.
+eat out|외식하다|Let's eat out tonight.|오늘 저녁은 외식해요.
+stay up|안 자고 깨어 있다|I stayed up until two.|두 시까지 안 자고 있었어요.
+go to bed|잠자리에 들다|What time do you go to bed?|몇 시에 잠자리에 드세요?
+sleep in|늦잠을 자다 (일부러)|I sleep in on Sundays.|저는 일요일에는 늦게까지 자요.
+# 켜고 끄고 입고 벗고
+turn on|켜다|Can you turn on the light?|불 좀 켜 줄래요?
+turn off|끄다|Please turn off your phone.|휴대전화를 꺼 주세요.
+turn up|소리를 키우다|Could you turn up the volume?|소리 좀 키워 주시겠어요?
+turn down|소리를 줄이다|Please turn down the music.|음악 소리 좀 줄여 주세요.
+put on|입다, 쓰다|Put on your coat. It's cold.|외투 입어요. 추워요.
+take off|벗다|Please take off your shoes.|신발을 벗어 주세요.
+try on|입어 보다|Can I try on this shirt?|이 셔츠 입어 봐도 될까요?
+plug in|플러그를 꽂다|Did you plug in the charger?|충전기 꽂았어요?
+throw away|버리다|Don't throw away the receipt.|영수증을 버리지 마세요.
+clean up|치우다|Let's clean up the kitchen.|부엌을 치웁시다.
+# 오고 가고 타고 내리고
+get on|타다 (버스, 기차)|We got on the wrong bus.|우리는 버스를 잘못 탔어요.
+get off|내리다 (버스, 기차)|Where should I get off?|어디에서 내려야 해요?
+get in|타다 (승용차, 택시)|Get in the car, please.|차에 타세요.
+get out of|나오다, 내리다 (승용차)|He got out of the taxi.|그는 택시에서 내렸어요.
+pick up|차로 데리러 가다, 찾아오다|I'll pick you up at five.|다섯 시에 데리러 갈게요.
+drop off|내려 주다|Can you drop me off here?|여기에서 내려 주시겠어요?
+turn around|뒤로 돌다|Turn around and go straight.|뒤로 돌아서 쭉 가세요.
+go past|지나가다|Go past the bank.|은행을 지나가세요.
+on foot|걸어서|It's ten minutes on foot.|걸어서 10분이에요.
+on the way|가는 길에|I'm on the way home.|집에 가는 길이에요.
+# 부탁하고 돕기
+give me a hand|나를 도와주다|Can you give me a hand?|저 좀 도와줄래요?
+hold on|잠깐 기다리다|Hold on a second, please.|잠깐만 기다려 주세요.
+hurry up|서두르다|Hurry up. We're late.|서둘러요. 늦었어요.
+slow down|속도를 늦추다|Could you slow down a little?|조금만 천천히 해 주시겠어요?
+speak up|더 크게 말하다|Could you speak up, please?|더 크게 말씀해 주시겠어요?
+come in|들어오다|Please come in and sit down.|들어와서 앉으세요.
+sit down|앉다|You can sit down here.|여기 앉으시면 돼요.
+stand up|일어서다|Please stand up for a moment.|잠깐 일어서 주세요.
+write down|받아 적다|Can you write down the address?|주소를 적어 주시겠어요?
+fill out|서류를 작성하다|I filled out the form online.|온라인으로 양식을 작성했어요.
+# 찾고 보고 돌보기
+look at|보다|Look at this picture.|이 사진 좀 보세요.
+look for|찾다|I'm looking for my keys.|열쇠를 찾고 있어요.
+look after|돌보다|She looks after her grandson.|그분은 손자를 돌봐요.
+look up|찾아보다 (사전, 인터넷)|I looked up the word.|그 단어를 찾아봤어요.
+look around|둘러보다|I'm just looking around, thanks.|그냥 둘러보는 중이에요. 감사합니다.
+look out|조심하다|Look out! A car is coming.|조심해요! 차가 와요.
+find out|알아내다|I'll find out the price.|가격을 알아볼게요.
+wait for|기다리다|I'm waiting for my friend.|친구를 기다리고 있어요.
+listen to|듣다|I listen to music at work.|저는 일할 때 음악을 들어요.
+think about|생각해 보다|Let me think about it.|한번 생각해 볼게요.
+# 사람들과 지내기
+hang out|어울려 놀다|I hung out with my friends.|친구들이랑 어울려 놀았어요.
+get together|모이다|Let's get together this weekend.|이번 주말에 모여요.
+get along|사이좋게 지내다|I get along with my coworkers.|저는 동료들과 잘 지내요.
+get married|결혼하다|They got married last year.|그들은 작년에 결혼했어요.
+grow up|자라다|I grew up in Busan.|저는 부산에서 자랐어요.
+move in|이사해 들어오다|When did you move in?|언제 이사 오셨어요?
+come over|집에 놀러 오다|Do you want to come over?|우리 집에 놀러 올래요?
+stop by|잠깐 들르다|I'll stop by after work.|퇴근하고 잠깐 들를게요.
+say hi to|~에게 안부를 전하다|Say hi to your mother.|어머니께 안부 전해 주세요.
+have fun|재미있게 놀다|We had fun at the beach.|바닷가에서 재미있게 놀았어요.
+# 대화를 이어 주는 말
+by the way|그런데 말이에요|By the way, are you hungry?|그런데, 배고파요?
+of course|물론이에요|Of course you can come.|물론 오셔도 돼요.
+me too|저도요|I'm tired. Me too.|피곤해요. 저도요.
+no problem|괜찮아요, 문제없어요|No problem. I can wait.|괜찮아요. 기다릴 수 있어요.
+never mind|신경 쓰지 마세요|Never mind. I found it.|신경 쓰지 마세요. 찾았어요.
+that's right|맞아요|That's right. It's on Friday.|맞아요. 금요일이에요.
+it depends|상황에 따라 달라요|It depends on the price.|가격에 따라 달라요.
+I guess so|그런 것 같아요|Is he busy? I guess so.|그 사람 바빠요? 그런 것 같아요.
+no way|말도 안 돼요, 절대 안 돼요|No way! Is that true?|말도 안 돼요! 그게 정말이에요?
+what about|~은 어때요?|What about Saturday morning?|토요일 아침은 어때요?
+# 시간을 말하는 표현
+right now|바로 지금|I'm busy right now.|지금은 바빠요.
+right away|당장, 바로|I'll call you right away.|바로 전화할게요.
+so far|지금까지|So far, everything is fine.|지금까지는 다 괜찮아요.
+at first|처음에는|At first, it was hard.|처음에는 어려웠어요.
+at last|마침내|At last, the bus came.|마침내 버스가 왔어요.
+from now on|이제부터|From now on, I'll walk.|이제부터는 걸을게요.
+once in a while|가끔|I cook once in a while.|저는 가끔 요리해요.
+all day long|하루 종일|It rained all day long.|하루 종일 비가 왔어요.
+on time|제시간에|The train arrived on time.|기차가 제시간에 도착했어요.
+in advance|미리|You should book in advance.|미리 예약하셔야 해요.
+# 몸과 건강
+catch a cold|감기에 걸리다|I caught a cold last week.|지난주에 감기에 걸렸어요.
+lie down|눕다|You should lie down and rest.|누워서 쉬는 게 좋겠어요.
+throw up|토하다|The baby threw up this morning.|아기가 오늘 아침에 토했어요.
+work out|운동하다|I work out three times a week.|저는 일주일에 세 번 운동해요.
+warm up|몸을 풀다, 데우다|Warm up before you run.|뛰기 전에 몸을 푸세요.
+cut down on|~을 줄이다|I'm cutting down on coffee.|커피를 줄이고 있어요.
+get better|나아지다|I hope you get better soon.|빨리 나으시길 바라요.
+pass out|기절하다|He almost passed out.|그는 거의 기절할 뻔했어요.
+take a break|잠깐 쉬다|Can we take a short break?|잠깐 쉬어도 될까요?
+take medicine|약을 먹다|Did you take medicine today?|오늘 약 드셨어요?
+# 사고 먹고 쓰기
+pay for|~의 값을 내다|I'll pay for lunch.|점심값은 제가 낼게요.
+pay back|돈을 갚다|I'll pay you back tomorrow.|내일 갚을게요.
+ask for|달라고 하다|Let's ask for the bill.|계산서를 달라고 합시다.
+take out|꺼내다, 포장해 가다|She took out her wallet.|그녀는 지갑을 꺼냈어요.
+on sale|할인 중인|These shoes are on sale.|이 신발은 할인 중이에요.
+sold out|다 팔린, 매진된|The tickets are sold out.|표가 매진됐어요.
+run out of|~이 다 떨어지다|We ran out of milk.|우유가 다 떨어졌어요.
+send back|돌려보내다|I want to send back this coat.|이 외투를 돌려보내고 싶어요.
+save up|돈을 모으다|I'm saving up for a trip.|여행 가려고 돈을 모으고 있어요.
+a couple of|두어 개의|I need a couple of eggs.|달걀이 두어 개 필요해요.
+# 계획과 약속
+set up|준비하다, 마련하다|Let's set up a meeting.|회의를 잡읍시다.
+put off|미루다|Don't put off your homework.|숙제를 미루지 마세요.
+call off|취소하다|They called off the game.|경기가 취소됐어요.
+show up|나타나다|He didn't show up yesterday.|그는 어제 나타나지 않았어요.
+make it|시간에 맞춰 가다, 참석하다|Sorry, I can't make it today.|죄송하지만 오늘은 못 가요.
+look forward to|~을 기대하다|I'm looking forward to the trip.|여행이 기대돼요.
+plan on|~할 계획이다|I plan on staying two nights.|이틀 밤 묵을 계획이에요.
+be about to|막 ~하려고 하다|I was about to call you.|막 전화하려던 참이었어요.
+be supposed to|~하기로 되어 있다|We're supposed to meet at six.|우리는 여섯 시에 만나기로 했어요.
+sign up for|~을 신청하다|I signed up for a yoga class.|요가 수업을 신청했어요.
+# 전화와 연락
+call back|다시 전화하다|Can I call you back later?|나중에 다시 전화해도 될까요?
+hang up|전화를 끊다|Please don't hang up.|전화 끊지 마세요.
+get through|전화가 연결되다|I can't get through to the hotel.|호텔에 전화가 연결되지 않아요.
+put through|전화를 바꿔 주다|I'll put you through to sales.|영업부로 연결해 드리겠습니다.
+get back to|~에게 나중에 답하다|I'll get back to you soon.|곧 답을 드릴게요.
+hear from|~에게 소식을 듣다|Have you heard from Jane?|제인에게서 소식 들었어요?
+keep in touch|계속 연락하다|Let's keep in touch.|계속 연락하고 지내요.
+break up|목소리가 끊기다, 헤어지다|Your voice is breaking up.|목소리가 끊겨서 들려요.
+leave a message|메시지를 남기다|Would you like to leave a message?|메시지를 남기시겠어요?
+reach out to|~에게 연락하다|Feel free to reach out to me.|편하게 저에게 연락하세요.
+# 여행과 이동
+set off|출발하다|We set off before sunrise.|우리는 해 뜨기 전에 출발했어요.
+check in|체크인하다|I'd like to check in, please.|체크인하고 싶습니다.
+check out|체크아웃하다, 살펴보다|We have to check out by eleven.|열한 시까지 체크아웃해야 해요.
+see off|배웅하다|My family saw me off.|가족이 저를 배웅해 줬어요.
+get away|벗어나 쉬러 가다|I need to get away for a few days.|며칠 어디 가서 쉬어야겠어요.
+get around|돌아다니다|It's easy to get around by subway.|지하철로 돌아다니기 쉬워요.
+take the wrong turn|길을 잘못 들다|We took the wrong turn.|우리는 길을 잘못 들었어요.
+get lost|길을 잃다|I got lost near the station.|역 근처에서 길을 잃었어요.
+pull over|차를 길가에 세우다|Can you pull over here?|여기에 차를 세워 주시겠어요?
+fill up|가득 채우다|Let's fill up the tank.|기름을 가득 넣읍시다.
+# 물건이 말을 안 들을 때
+break down|고장 나다|My car broke down again.|제 차가 또 고장 났어요.
+go off|알람이 울리다|My alarm didn't go off.|알람이 울리지 않았어요.
+wear out|닳아 떨어지다|My shoes wore out quickly.|신발이 금방 닳았어요.
+run out|다 떨어지다|My battery is running out.|배터리가 다 떨어져 가요.
+fall apart|부서지다, 망가지다|This chair is falling apart.|이 의자는 망가지고 있어요.
+back up|백업하다|Did you back up your photos?|사진을 백업했어요?
+log in|로그인하다|I can't log in to my account.|제 계정에 로그인이 안 돼요.
+start over|처음부터 다시 하다|Let's start over from the beginning.|처음부터 다시 합시다.
+fix up|고쳐 새롭게 하다|They fixed up an old house.|그들은 낡은 집을 고쳤어요.
+out of order|고장 난 (기계)|The elevator is out of order.|엘리베이터가 고장 났어요.
+# 문제를 다루기
+figure out|알아내다, 해결하다|I can't figure out this machine.|이 기계는 어떻게 쓰는지 모르겠어요.
+deal with|처리하다, 다루다|I'll deal with it tomorrow.|그건 내일 처리할게요.
+take care of|돌보다, 처리하다|I'll take care of the bill.|계산은 제가 처리할게요.
+give up|포기하다|Don't give up so easily.|그렇게 쉽게 포기하지 마세요.
+keep on|계속하다|Keep on trying. You can do it.|계속 해 보세요. 할 수 있어요.
+mix up|혼동하다, 뒤섞다|I mixed up the two dates.|날짜 두 개를 혼동했어요.
+leave out|빠뜨리다|You left out one word.|단어 하나를 빠뜨리셨어요.
+cross out|줄을 그어 지우다|Cross out the wrong answer.|틀린 답에 줄을 그으세요.
+go wrong|잘못되다|Something went wrong with the order.|주문에 뭔가 문제가 생겼어요.
+make sure|확실히 하다|Make sure the door is locked.|문이 잠겼는지 꼭 확인하세요.
+# 배우고 익히기
+catch up|따라잡다|I need to catch up on my work.|밀린 일을 따라잡아야 해요.
+keep up with|~에 뒤처지지 않다|It's hard to keep up with the class.|수업을 따라가기 힘들어요.
+pick up on|알아차리다|She picked up on my mistake.|그녀는 제 실수를 알아차렸어요.
+go over|검토하다, 훑어보다|Let's go over the answers.|답을 같이 검토해 봅시다.
+hand in|제출하다|I handed in my report today.|오늘 보고서를 제출했어요.
+hand out|나누어 주다|The teacher handed out the books.|선생님이 책을 나눠 주셨어요.
+drop out|중퇴하다, 그만두다|He dropped out of college.|그는 대학을 중퇴했어요.
+get used to|~에 익숙해지다|I got used to the cold.|추위에 익숙해졌어요.
+get the hang of|요령을 익히다|You'll get the hang of it.|곧 요령이 생길 거예요.
+learn by heart|외우다|I learned the song by heart.|그 노래를 외웠어요.
+# 마음과 반응
+cheer up|기운을 내다|Cheer up! It's only a test.|기운 내요! 그냥 시험일 뿐이에요.
+calm down|진정하다|Calm down and take a breath.|진정하고 숨을 쉬어 보세요.
+freak out|기겁하다|I freaked out when I saw a spider.|거미를 보고 기겁했어요.
+let down|실망시키다|I don't want to let you down.|당신을 실망시키고 싶지 않아요.
+get over|극복하다, 이겨 내다|It took weeks to get over it.|이겨 내는 데 몇 주 걸렸어요.
+be fed up with|~에 질리다|I'm fed up with this traffic.|이 교통 체증에 질렸어요.
+feel like|~하고 싶은 기분이다|I feel like eating pizza.|피자가 먹고 싶어요.
+care about|마음을 쓰다, 아끼다|He cares about his family.|그는 가족을 아껴요.
+make fun of|놀리다|Don't make fun of him.|그를 놀리지 마세요.
+be proud of|~을 자랑스러워하다|She's proud of her son.|그녀는 아들을 자랑스러워해요.
+# 생각과 결정
+make up my mind|마음을 정하다|I can't make up my mind.|마음을 정하지 못하겠어요.
+change my mind|생각을 바꾸다|I changed my mind about the trip.|여행에 대한 생각이 바뀌었어요.
+come up with|생각해 내다|She came up with a great idea.|그녀가 아주 좋은 생각을 해냈어요.
+think over|곰곰이 생각하다|Please think it over tonight.|오늘 밤에 곰곰이 생각해 보세요.
+agree with|~에게 동의하다|I agree with most of that.|그 말에 대부분 동의해요.
+make sense|말이 되다, 이해되다|That doesn't make sense to me.|저는 그게 이해가 안 돼요.
+rather than|~보다는, ~ 대신|Let's walk rather than drive.|운전하기보다는 걸읍시다.
+would rather|차라리 ~하고 싶다|I'd rather stay home today.|오늘은 차라리 집에 있고 싶어요.
+in my opinion|제 생각에는|In my opinion, it's too expensive.|제 생각에는 너무 비싸요.
+on second thought|다시 생각해 보니|On second thought, I'll have tea.|다시 생각해 보니 차를 마실게요.
+# 집안일과 생활
+do the dishes|설거지하다|I'll do the dishes tonight.|오늘 밤에는 제가 설거지할게요.
+do the laundry|빨래하다|I do the laundry on weekends.|저는 주말에 빨래해요.
+take out the trash|쓰레기를 내다 버리다|Can you take out the trash?|쓰레기 좀 내다 버려 줄래요?
+put away|제자리에 치우다|Put away your toys, please.|장난감을 제자리에 치워 주세요.
+fold up|접다|Can you fold up the blanket?|담요 좀 접어 줄래요?
+run errands|볼일을 보러 다니다|I ran errands all morning.|오전 내내 볼일을 보러 다녔어요.
+get rid of|없애다, 처분하다|I got rid of my old sofa.|낡은 소파를 처분했어요.
+wipe off|닦아 내다|Wipe off the table, please.|식탁을 닦아 주세요.
+use up|다 써 버리다|We used up all the soap.|비누를 다 써 버렸어요.
+heat up|데우다|I'll heat up the soup.|제가 수프를 데울게요.
+# 이야기를 자연스럽게
+as far as I know|제가 알기로는|As far as I know, it's free.|제가 알기로는 무료예요.
+to be honest|솔직히 말하면|To be honest, I didn't like it.|솔직히 말하면 마음에 안 들었어요.
+believe it or not|믿기 어렵겠지만|Believe it or not, I'm fifty.|믿기 어렵겠지만 저는 쉰 살이에요.
+in other words|다시 말해서|In other words, we need more time.|다시 말해서 시간이 더 필요해요.
+on the other hand|반면에|On the other hand, it's cheap.|반면에 값이 싸요.
+for example|예를 들어|Try something new, for example, yoga.|새로운 걸 해 보세요. 예를 들면 요가요.
+first of all|무엇보다 먼저|First of all, thank you for coming.|먼저 와 주셔서 감사합니다.
+after all|결국, 어쨌든|We decided to go after all.|우리는 결국 가기로 했어요.
+as a matter of fact|사실은|As a matter of fact, I live nearby.|사실은 제가 근처에 살아요.
+speaking of|~ 이야기가 나와서 말인데|Speaking of food, let's have lunch.|음식 이야기가 나와서 말인데, 점심 먹어요.
+# 회의와 업무
+bring up|이야기를 꺼내다|I'd like to bring up one issue.|한 가지 문제를 이야기하고 싶습니다.
+point out|지적하다, 짚어 주다|Thank you for pointing that out.|짚어 주셔서 감사합니다.
+follow up on|후속 조치를 하다|I'll follow up on this tomorrow.|이 건은 내일 이어서 챙기겠습니다.
+carry out|수행하다, 실행하다|We carried out a customer survey.|우리는 고객 설문 조사를 했습니다.
+wrap up|마무리하다|Let's wrap up the meeting.|회의를 마무리합시다.
+run by|의견을 물어보려고 보여 주다|Let me run this by my manager.|이걸 상사에게 한번 확인해 보겠습니다.
+take over|넘겨받다, 인계받다|She will take over the project.|그녀가 프로젝트를 넘겨받을 겁니다.
+fill in for|~을 대신해 일하다|Can you fill in for me on Friday?|금요일에 제 일을 대신해 주실 수 있나요?
+look into|조사하다, 살펴보다|We're looking into the problem.|저희가 그 문제를 살펴보고 있습니다.
+touch base|잠깐 연락해 상황을 나누다|Let's touch base next week.|다음 주에 잠깐 상황을 나눕시다.
+# 일정과 성과
+be behind schedule|일정보다 늦다|We are behind schedule.|우리는 일정보다 늦었습니다.
+be ahead of schedule|일정보다 빠르다|The team is ahead of schedule.|그 팀은 일정보다 빠릅니다.
+meet the deadline|마감을 지키다|We have to meet the deadline.|우리는 마감을 지켜야 합니다.
+push back|일정을 뒤로 미루다|They pushed back the launch date.|출시일을 뒤로 미뤘습니다.
+move up|일정을 앞당기다|Can we move up the meeting?|회의를 앞당길 수 있을까요?
+be in charge of|~을 맡고 있다|She's in charge of marketing.|그녀는 마케팅을 맡고 있습니다.
+pay off|노력이 결실을 보다|Your hard work paid off.|열심히 하신 보람이 있네요.
+get ahead|앞서가다, 성공하다|She works hard to get ahead.|그녀는 앞서가려고 열심히 일해요.
+fall behind|뒤처지다|I don't want to fall behind.|저는 뒤처지고 싶지 않아요.
+live up to|~에 부응하다|The product lived up to our expectations.|그 제품은 우리 기대에 부응했습니다.
+# 협상과 의견 차이
+go along with|~에 따르다, 동의하다|I can't go along with this plan.|저는 이 계획에 따를 수 없습니다.
+back down|물러서다|Neither side wants to back down.|양쪽 다 물러서려 하지 않습니다.
+give in|마지못해 받아들이다|He finally gave in to our request.|그가 결국 우리 요청을 받아들였어요.
+meet halfway|서로 양보하다, 절충하다|Can we meet halfway on the price?|가격을 서로 조금씩 양보할 수 있을까요?
+rule out|배제하다, 제외하다|We can't rule out that possibility.|그 가능성을 배제할 수 없습니다.
+stick to|~을 고수하다, 지키다|Let's stick to the original plan.|원래 계획대로 갑시다.
+settle on|~으로 결정하다|We settled on the blue design.|우리는 파란색 디자인으로 정했습니다.
+turn down an offer|제안을 거절하다|He turned down the job offer.|그는 그 일자리 제안을 거절했습니다.
+see eye to eye|의견이 같다|We don't always see eye to eye.|우리는 늘 의견이 같지는 않아요.
+play it by ear|상황을 봐 가며 하다|Let's play it by ear tomorrow.|내일은 상황을 봐 가며 합시다.
+# 원인과 결과
+lead to|~으로 이어지다|Stress can lead to health problems.|스트레스는 건강 문제로 이어질 수 있습니다.
+result in|~을 낳다, 초래하다|The mistake resulted in a delay.|그 실수로 일정이 늦어졌습니다.
+due to|~ 때문에|The flight was canceled due to snow.|눈 때문에 항공편이 취소됐습니다.
+thanks to|~ 덕분에|Thanks to you, we finished early.|덕분에 일찍 끝났습니다.
+account for|~을 차지하다, 설명하다|Exports account for half of our sales.|수출이 우리 매출의 절반을 차지합니다.
+turn out|~으로 드러나다|The rumor turned out to be false.|그 소문은 거짓으로 드러났습니다.
+end up|결국 ~하게 되다|We ended up taking a taxi.|우리는 결국 택시를 탔어요.
+bring about|가져오다, 일으키다|The new law brought about big changes.|새 법은 큰 변화를 가져왔습니다.
+stem from|~에서 비롯되다|The problem stems from poor planning.|그 문제는 부실한 계획에서 비롯됩니다.
+in the long run|길게 보면, 결국에는|It saves money in the long run.|길게 보면 돈이 절약됩니다.
+# 변화와 추세
+go up|오르다|Prices went up again this month.|이번 달에 물가가 또 올랐습니다.
+go down|내리다|Sales went down last quarter.|지난 분기에 매출이 내렸습니다.
+level off|안정되다, 평평해지다|Growth is starting to level off.|성장세가 안정되기 시작했습니다.
+pick up speed|속도가 붙다|The project is picking up speed.|프로젝트에 속도가 붙고 있습니다.
+phase out|단계적으로 없애다|They will phase out plastic bags.|그들은 비닐봉지를 단계적으로 없앨 겁니다.
+catch on|유행하다, 인기를 얻다|The new app caught on quickly.|새 앱은 금방 인기를 얻었습니다.
+die down|잦아들다|The noise died down after midnight.|자정이 지나자 소음이 잦아들었어요.
+go through the roof|가격이 치솟다|Rent went through the roof last year.|작년에 월세가 치솟았습니다.
+cut back on|~을 줄이다, 삭감하다|We cut back on travel costs.|우리는 출장비를 줄였습니다.
+be on the rise|증가하는 추세다|Online shopping is on the rise.|온라인 쇼핑이 증가하는 추세입니다.
+# 사람과 관계 깊이
+look up to|존경하다|I look up to my father.|저는 아버지를 존경해요.
+look down on|얕보다|Never look down on other people.|절대 다른 사람을 얕보지 마세요.
+take after|닮다 (가족)|She takes after her mother.|그녀는 어머니를 닮았어요.
+count on|믿고 의지하다|You can count on me.|저를 믿으셔도 돼요.
+open up|마음을 터놓다|He finally opened up to me.|그가 마침내 저에게 마음을 터놓았어요.
+fall out with|~와 사이가 틀어지다|She fell out with her roommate.|그녀는 룸메이트와 사이가 틀어졌어요.
+make up with|~와 화해하다|Did you make up with your brother?|형이랑 화해했어요?
+stand up for|~의 편을 들다, 옹호하다|Thank you for standing up for me.|제 편을 들어 주셔서 고마워요.
+put up with|참다, 견디다|I can't put up with the noise.|그 소음을 참을 수가 없어요.
+drift apart|차츰 멀어지다|We drifted apart after college.|우리는 대학 졸업 후 차츰 멀어졌어요.
+# 일상에서 쓰는 관용 표현
+a piece of cake|아주 쉬운 일|The test was a piece of cake.|그 시험은 아주 쉬웠어요.
+under the weather|몸이 좀 안 좋은|I'm feeling under the weather today.|오늘 몸이 좀 안 좋아요.
+once in a blue moon|아주 드물게|He calls me once in a blue moon.|그는 아주 드물게 전화해요.
+cost an arm and a leg|엄청나게 비싸다|The repair cost an arm and a leg.|수리비가 엄청나게 비쌌어요.
+hit the road|길을 나서다|It's late. Let's hit the road.|늦었네요. 이제 출발합시다.
+break the ice|어색한 분위기를 풀다|He told a joke to break the ice.|그는 어색한 분위기를 풀려고 농담을 했어요.
+call it a day|오늘 일을 그만하다|I'm tired. Let's call it a day.|피곤하네요. 오늘은 여기까지 합시다.
+on the same page|생각이 같은, 이해가 같은|Let's make sure we're on the same page.|우리 이해가 같은지 확인합시다.
+out of the blue|갑자기, 뜬금없이|She called me out of the blue.|그녀가 갑자기 전화했어요.
+keep an eye on|지켜보다|Could you keep an eye on my bag?|제 가방 좀 봐 주시겠어요?
+# 생각을 더 섬세하게
+take into account|고려하다|We must take the cost into account.|비용을 고려해야 합니다.
+take for granted|당연하게 여기다|Don't take your health for granted.|건강을 당연하게 여기지 마세요.
+boil down to|결국 ~으로 요약되다|It all boils down to money.|결국은 돈 문제예요.
+when it comes to|~에 관해서라면|When it comes to cooking, he's the best.|요리에 관해서라면 그가 최고예요.
+as long as|~하는 한, ~하기만 하면|You can stay as long as you're quiet.|조용히 하기만 하면 있어도 돼요.
+in case|~할 경우에 대비해|Take an umbrella in case it rains.|비가 올지 모르니 우산을 가져가세요.
+no matter what|무슨 일이 있어도|I'll be there no matter what.|무슨 일이 있어도 갈게요.
+at the same time|동시에|I can't do both at the same time.|둘 다 동시에 할 수는 없어요.
+for the time being|당분간|I'm staying here for the time being.|당분간 여기 있을 거예요.
+it's worth it|그럴 만한 가치가 있다|It's expensive, but it's worth it.|비싸지만 그만한 가치가 있어요.
+# 위기와 마무리
+run into|우연히 만나다, 부딪히다|I ran into my old teacher.|옛날 선생님을 우연히 만났어요.
+get away with|벌을 안 받고 넘어가다|He won't get away with lying.|그는 거짓말을 하고 그냥 넘어가지 못할 거예요.
+come down with|병에 걸리다|I'm coming down with something.|몸살이 오는 것 같아요.
+fall through|계획이 무산되다|Our plans fell through at the last minute.|우리 계획은 막판에 무산됐어요.
+make up for|보충하다, 만회하다|I'll make up for the lost time.|잃어버린 시간을 만회할게요.
+pull off|어려운 일을 해내다|I can't believe we pulled it off.|우리가 그걸 해냈다니 믿기지 않아요.
+burn out|지쳐 버리다|Take a break before you burn out.|지치기 전에 쉬세요.
+see through|끝까지 해내다|I want to see this project through.|이 프로젝트를 끝까지 해내고 싶어요.
+bounce back|회복하다, 다시 일어서다|She always bounces back quickly.|그녀는 언제나 빨리 다시 일어서요.
+so far so good|지금까지는 순조로워요|How's the new job? So far so good.|새 직장은 어때요? 지금까지는 순조로워요.
+# 나와 일 소개하기
+work for|~에서 일하다 (회사)|I work for a small company.|저는 작은 회사에서 일합니다.
+major in|~을 전공하다|I majored in chemistry.|저는 화학을 전공했습니다.
+specialize in|~을 전문으로 하다|We specialize in phone repairs.|저희는 휴대전화 수리를 전문으로 합니다.
+be good at|~을 잘하다|I'm good at solving problems.|저는 문제 해결을 잘합니다.
+be used to|~에 익숙하다|I'm used to working in teams.|저는 팀으로 일하는 데 익숙합니다.
+take on|일을 맡다|I'd like to take on a bigger role.|더 큰 역할을 맡고 싶습니다.
+come across as|~한 인상을 주다|She comes across as very confident.|그녀는 아주 자신감 있는 인상을 줍니다.
+stand out|돋보이다|Your experience really stands out.|경력이 정말 돋보이시네요.
+step down|자리에서 물러나다|He stepped down as team leader.|그는 팀장 자리에서 물러났습니다.
+be committed to|~에 전념하다|We are committed to quality.|저희는 품질에 전념하고 있습니다.
+`.trim().split("\n").reduce((a,l)=>{if(l[0]==="#")a.t.push(l.slice(2));else{const[w,ko,en,ek]=l.split("|");a.w.push({w,ko,en,ek})}return a},{t:[],w:[]});
+
+</script><script>
 // 게임: 단어(짝 맞추기, 듣고 고르기, 철자 만들기, 스피드), 문법, 회화. 화면 쪽 도구는 index.html이 E로 넘겨준다
 // 단어 기록 st.words["챕터:w번호"] = {r: 연속으로 맞힌 횟수, t: 시각}. r이 3이면 외운 단어로 본다
 const GAMES = [
@@ -9843,6 +10184,7 @@ const GAME = E => {
   const wrong = () => all.filter(w => lv(w) === 0);
   const scope = () => { const s = E.S.scope; return s === "wrong" && wrong().length >= 4 ? "wrong" : by(s) || vSec(s) ? s : ""; };
   const vSec = s => !kids() && /^v\d+$/.test(s || "") ? E.vSec(+s.slice(1)) : null; // 필수 단어 한 구간
+  const phr = () => !!vSec(scope())?.[0]?.en.includes(" "); // 생활 표현 구간인지
   const by = id => PARTS5[E.part()].list.find(l => l.id === id) || (kids() ? null : XSTEP.find(l => l.id === id));
   const range = f => { const s = scope(), w = s === "wrong" ? wrong() : vSec(s) ? vSec(s) : s ? by(s).words.map((_, n) => all.find(w => w.id === s + ":w" + n)) : inPart(); const r = w.filter(f || (() => true)); return r.length >= 4 ? r : inPart().filter(f || (() => true)); };
   // 새 단어가 중심이다. 틀린 단어는 열에 셋, 전날까지 한두 번 맞힌 단어는 열에 둘까지만 섞고,
@@ -9855,7 +10197,7 @@ const GAME = E => {
   const SK = "english-v1-asked", asked = (() => { try { return JSON.parse(localStorage.getItem(SK)) || {}; } catch { return {}; } })();
   const old = (a, k) => mix(a).sort((x, y) => (asked[k(x)] || 0) - (asked[k(y)] || 0));
   const mark = ks => { for (const k of ks || []) asked[k] = Date.now(); try { localStorage.setItem(SK, JSON.stringify(asked)); } catch { } };
-  const opts = (w, n, f) => { const o = [w]; for (const x of mix(inPart().filter(f || (() => true)).concat(mix(all.filter(f || (() => true)))))) if (o.length < n && !o.some(y => clash(x, y))) o.push(x); return mix(o); };
+  const opts = (w, n, f) => { const o = [w]; for (const x of mix(vSec(scope()) || []).concat(mix(inPart().filter(f || (() => true)).concat(mix(all.filter(f || (() => true))))))) if (o.length < n && !o.some(y => clash(x, y))) o.push(x); return mix(o); };
   const pic = w => w.l.st === 4 && !NOPIC.includes(w.en) ? w.pic : ""; // 어린이: 그림만 보고 알 수 있는 말
   const ask = (w, k) => { // 단어 문제 하나
     if (k === "listen") return kids() ? { k: "c", w, say: E.wsay(w.en), opts: opts(w, 4, pic), show: "pic" } : { k: "c", w, say: E.wsay(w.en), opts: opts(w, 4), show: "ko" };
@@ -9866,7 +10208,7 @@ const GAME = E => {
   const make = {
     pair: () => { const n = kids() ? 4 : 5, w = take(n * 2, kids() ? pic : null), q = []; for (let i = 0; i + 2 <= w.length; i += n) { const r = w.slice(i, i + n); q.push({ k: "p", ws: r, tiles: mix(r.flatMap(x => [{ w: x, s: "en" }, { w: x, s: "ko" }])), sel: -1, off: [], bad: [] }); } return q; },
     listen: () => take(kids() ? 8 : 10, kids() ? pic : null).map(w => ask(w, "listen")),
-    spell: () => take(kids() ? 6 : 8, fit("spell")).map(w => build([...w.en], w.ko, w.en, w)),
+    spell: () => phr() ? take(8).map(w => ({ ...build(plain(w.ex).split(" "), w.ek, w.ex, w), sen: true })) : take(kids() ? 6 : 8, fit("spell")).map(w => build([...w.en], w.ko, w.en, w)), // 표현은 철자 대신 예문을 만든다
     speed: () => take(kids() ? 10 : 20, kids() ? pic : null).map(w => ask(w)),
     gram: () => { const gk = l => "g:" + l.g.good, ls = old(PARTS5[E.part()].list.flatMap(l => [{ g: l.g }, { g: l.g2 }]), gk); return mix([...ls.slice(0, 5).map(l => ({ k: "s", l, sk: [gk(l)], say: l.g.good, opts: mix([l.g.good, l.g.bad]), ans: l.g.good, why: l.g.desc })),
       ...ls.slice(5, 10).map(l => [l, old(l.g.ex.filter(x => plain(x.en).split(" ").length > 2), x => "e:" + x.en)[0]]).filter(x => x[1]).map(([l, x]) => ({ ...build(plain(x.en).split(" "), x.ko, x.en), sk: [gk(l), "e:" + x.en] }))]); },
@@ -9894,7 +10236,7 @@ const GAME = E => {
     q.sel = -1; E.draw(); if (q.off.length === q.tiles.length) tm = setTimeout(next, 700); };
 
   // 지금 범위에서 남은 새 단어와, 다 떨어졌을 때 옮겨 갈 곳
-  const fit = g => g === "spell" ? w => kids() ? /^[a-z]{3,6}$/.test(w.en) : /^[A-Za-z]{3,11}$/.test(w.en) : kids() && g ? pic : () => true; // 그 게임에 낼 수 있는 단어
+  const fit = g => g === "spell" && !phr() ? w => kids() ? /^[a-z]{3,6}$/.test(w.en) : /^[A-Za-z]{3,11}$/.test(w.en) : kids() && g ? pic : () => true; // 그 게임에 낼 수 있는 단어
   const left = g => fresh((scope() === "wrong" ? inPart() : range()).filter(fit(g))).length;
   const onward = g => { const i = E.part(), f = fit(g); if (left(g)) return null; if (scope() && scope() !== "wrong" && fresh(inPart().filter(f)).length) return ["단계 전체의 새 단어로", i];
     for (let j = i + 1; j < PARTS5.length; j++) if (PARTS5[j].no !== "어린이" && fresh(all.filter(w => w.l.part === j && f(w))).length) return [`${PARTS5[j].no} 새 단어로`, j]; return null; };
@@ -9902,11 +10244,11 @@ const GAME = E => {
   const home = () => { const p = PARTS5[E.part()], ws = inPart(), k = ws.filter(w => lv(w) >= KNOW).length, s = scope(), wr = wrong().length;
     return `<section class="sec"><div class="w"><h2>게임으로 외우기</h2><p class="note">새 단어부터 나오고, 틀린 단어만 조금씩 다시 섞입니다. 세 번 이어서 맞히면 외운 단어가 됩니다.</p><div style="margin-top:14px">${E.tabs()}</div>
     <h3>${p.name}</h3><p class="note">${left() ? `아직 안 나온 새 단어 <b>${left()}개</b>` : "이 범위의 단어는 모두 한 번씩 나왔습니다. 이제 본 지 오래된 단어부터 나옵니다."}<br>외운 단어 ${k} / ${ws.length}</p><div class="bar"><i style="width:${100 * k / ws.length}%"></i></div>
-    <div class="row"><label>단어 범위 <select id="scope"><option value="">단계 전체, 새 단어부터</option>${p.list.map(l => `<option value="${l.id}" ${s === l.id ? "selected" : ""}>${l.no}. ${esc(l.ko)}</option>`).join("")}${p.no === "어린이" ? "" : [["t", "TOEIC Speaking 단어"], ["o", "OPIc 단어"]].map(([k, n]) => `<optgroup label="${n}">${XSTEP.filter(l => l.x === k).map(l => `<option value="${l.id}" ${s === l.id ? "selected" : ""}>${l.no}단계 ${esc(l.ko)}</option>`).join("")}</optgroup>`).join("") + `<optgroup label="필수 단어 5,000">${[...new Set([E.vNow(), ...(vSec(s) ? [+s.slice(1)] : [])])].map(k => `<option value="v${k}" ${s === "v" + k ? "selected" : ""}>${E.vRange(k * 100, 100)}</option>`).join("")}</optgroup>`}<option value="wrong" ${s === "wrong" ? "selected" : ""} ${wr < 4 ? "disabled" : ""}>틀렸던 단어 ${wr}개</option></select></label></div>
-    <div class="gg">${GAMES.map(([k, n, d, c], i) => { const r = st().game[key(k)], ct = k === "speed" && !kids(); return `<button data-game="${k}" style="--c:${ART[k][0]};--t:${ART[k][1]}"><svg viewBox="0 0 76 58" aria-hidden="true">${ART[k][2]}</svg><b>${k === "speed" && kids() ? "낱말 고르기" : n}</b><small>${kids() ? c : d}</small>${r ? `<em>최고 ${+r.b}${ct ? "개" : "%"}</em>` : ""}</button>`; }).join("")}</div></div></section>`; };
+    <div class="row"><label>단어 범위 <select id="scope"><option value="">단계 전체, 새 단어부터</option>${p.list.map(l => `<option value="${l.id}" ${s === l.id ? "selected" : ""}>${l.no}. ${esc(l.ko)}</option>`).join("")}${p.no === "어린이" ? "" : [["t", "TOEIC Speaking 단어"], ["o", "OPIc 단어"]].map(([k, n]) => `<optgroup label="${n}">${XSTEP.filter(l => l.x === k).map(l => `<option value="${l.id}" ${s === l.id ? "selected" : ""}>${l.no}단계 ${esc(l.ko)}</option>`).join("")}</optgroup>`).join("") + E.vSecs(vSec(s) ? +s.slice(1) : -1).map(([n, ks]) => `<optgroup label="${n}">${ks.map(([k, t]) => `<option value="v${k}" ${s === "v" + k ? "selected" : ""}>${t}</option>`).join("")}</optgroup>`).join("")}<option value="wrong" ${s === "wrong" ? "selected" : ""} ${wr < 4 ? "disabled" : ""}>틀렸던 단어 ${wr}개</option></select></label></div>
+    <div class="gg">${GAMES.map(([k, n, d, c], i) => { const r = st().game[key(k)], ct = k === "speed" && !kids(); return `<button data-game="${k}" style="--c:${ART[k][0]};--t:${ART[k][1]}"><svg viewBox="0 0 76 58" aria-hidden="true">${ART[k][2]}</svg><b>${k === "speed" && kids() ? "낱말 고르기" : k === "spell" && phr() ? "문장 만들기" : n}</b><small>${kids() ? c : k === "spell" && phr() ? "표현이 든 문장을 만듭니다." : d}</small>${r ? `<em>최고 ${+r.b}${ct ? "개" : "%"}</em>` : ""}</button>`; }).join("")}</div></div></section>`; };
   const face = (w, s) => s === "en" ? `<span lang="en">${esc(w.en)}</span>` : s === "pic" || P.kid && P.g === "pair" && pic(w) ? `<span class="pc" role="img" aria-label="${esc(w.ko)}">${pic(w)}</span>` : esc(w.ko);
   const view = () => { if (!P) return home(); const nm = GAMES.find(x => x[0] === P.g), q = cur();
-    const title = P.g === "speed" && P.kid ? "낱말 고르기" : nm[1];
+    const title = P.g === "speed" && P.kid ? "낱말 고르기" : P.qs[0]?.sen ? "문장 만들기" : nm[1];
     const head = `<section class="dh"><div class="w"><div class="r"><h2>${title}</h2><button data-gq>${P.done ? "게임 목록" : "그만하기"}</button></div></div></section>`;
     if (P.done) { const wd = !["gram", "reply"].includes(P.g), go = wd ? onward(P.g) : null, c = GAMES[(GAMES.indexOf(nm) + 1) % GAMES.length];
       return `${head}<div class="w body"><p class="big">${timed() ? `${P.hit}개` : `${P.val}%`}</p><h3>${P.val >= (timed() ? 15 : 90) ? "아주 잘하셨습니다" : P.val >= (timed() ? 8 : 60) ? "잘하셨습니다" : "한 번 더 하면 늘어납니다"}</h3><p class="note">${P.n}문제 중 ${P.hit}문제를 맞혔습니다.${P.top > 2 ? ` 가장 길게 ${P.top}개를 이어서 맞혔습니다.` : ""}${P.rec ? " 새 최고 기록입니다." : ""}</p>${wd ? `<p class="note">처음 만난 단어 ${P.nw}개 · ${left(P.g) ? `아직 안 나온 새 단어 ${left(P.g)}개` : "이 범위의 새 단어를 모두 만났습니다"}</p>` : ""}
@@ -9915,7 +10257,7 @@ const GAME = E => {
     const d = q.ok != null, after = d && !q.ok && !timed() ? `<div role="status"><p class="res">다시 볼 문제입니다</p><p>${q.w ? `${pcOf(q.w)} ${eng(q.w.en)} ${esc(q.w.ko)}` : eng(q.k === "b" ? q.say : q.ans)}</p>${q.why ? `<p class="note">${esc(q.why)}</p>` : ""}</div><div class="row"><button class="main" data-gn>다음</button>${sayBtn(q.w?.en || (q.k === "b" ? q.say : q.ans))}</div>` : d && !timed() ? `<p class="res" role="status">맞았습니다${q.ko && q.k === "s" ? `: ${esc(q.ko)}` : ""}</p>` : "";
     let b = "";
     if (q.k === "p") b = `<p class="note">${P.kid ? "그림과 낱말을 하나씩 누르세요." : "영어와 뜻을 하나씩 누르세요."}</p><div class="tiles">${q.tiles.map((t, i) => `<button data-gt="${i}" class="${q.sel === i ? "r" : ""} ${q.no?.includes(i) ? "no" : ""} ${q.off.includes(i) ? "off" : ""}" ${q.off.includes(i) ? "disabled" : ""}>${face(t.w, t.s)}</button>`).join("")}</div>`;
-    else if (q.k === "b") b = `<p class="ask">${P.kid && q.w && pic(q.w) ? `<span class="pc">${pic(q.w)}</span> ` : ""}${esc(q.ko)}</p><div class="slot ${q.w ? "lt" : ""}" lang="en">${q.ans.map((x, i) => `<span class="${i < q.at ? "" : "em"}">${i < q.at ? esc(x) : q.w ? "_" : ""}</span>`).join("")}</div><div class="bank" lang="en">${q.bank.map((x, i) => `<button data-gl="${i}" class="${q.no === i ? "no" : ""}" ${q.used.includes(i) ? "disabled" : ""}>${esc(x)}</button>`).join("")}</div>${d ? "" : `<div class="row">${sayBtn(q.say)}</div><p class="note">${q.bad ? q.bad === 1 ? "한 번 틀렸습니다. 한 번 더 틀리면 다시 볼 문제가 됩니다." : "끝까지 완성해 보세요." : ""}</p>`}`;
+    else if (q.k === "b") b = `<p class="ask">${P.kid && q.w && pic(q.w) ? `<span class="pc">${pic(q.w)}</span> ` : ""}${esc(q.ko)}</p><div class="slot ${q.w && !q.sen ? "lt" : ""}" lang="en">${q.ans.map((x, i) => `<span class="${i < q.at ? "" : "em"}">${i < q.at ? esc(x) : q.w && !q.sen ? "_" : ""}</span>`).join("")}</div><div class="bank" lang="en">${q.bank.map((x, i) => `<button data-gl="${i}" class="${q.no === i ? "no" : ""}" ${q.used.includes(i) ? "disabled" : ""}>${esc(x)}</button>`).join("")}</div>${d ? "" : `<div class="row">${sayBtn(q.say)}</div><p class="note">${q.bad ? q.bad === 1 ? "한 번 틀렸습니다. 한 번 더 틀리면 다시 볼 문제가 됩니다." : "끝까지 완성해 보세요." : ""}</p>`}`;
     else { const cs = (o, i) => `data-gc="${i}" ${d ? "disabled" : ""} class="${d && o === (q.k === "c" ? q.w : q.ans) ? "r" : d && q.pick === i ? "no" : ""}"`;
       const qh = P.g === "listen" ? `<p class="ask">${P.kid ? "무슨 소리일까요?" : "들린 단어의 뜻을 고르세요"}</p><div class="row"><button data-say="${esc(q.say)}">다시 듣기</button>${d || q.peek ? `<b class="ask" lang="en">${esc(q.w.en)}</b>` : `<button data-gp>글자 보기</button>`}</div>` :
         P.g === "gram" ? `<p class="ask">바르게 말한 문장은?</p><p class="note">${esc(q.l.g.title)}</p>` : P.g === "reply" ? `<p class="note">${esc(q.sit)}</p><p class="ask">${eng(q.q.en)}</p>${d || P.kid ? `<p>${esc(q.q.ko)}</p>` : ""}<div class="row">${sayBtn(q.say)}</div>` : `<p class="ask" ${q.lang ? 'lang="en"' : ""}>${q.p ? `<span class="pc">${q.p}</span> ` : ""}${esc(q.q)}</p>`;
@@ -9930,7 +10272,7 @@ const GAME = E => {
 {
 /* ---------- 공통 도구 ---------- */
 // 내용을 고치면 둘 다 올린다. BUILD가 커져야 설치형 앱이 새 내용으로 본다
-const VER="4.6", BUILD=18;
+const VER="4.7", BUILD=19;
 const APP=!!window.KaiwaApp; // 설치형 앱으로 열렸는지
 document.documentElement.classList.toggle("app",APP);
 const PERM=APP?"휴대전화 설정의 앱 권한에서":"아티팩트의 권한(Permissions) 메뉴에서";
@@ -9958,8 +10300,8 @@ const merge=(a,b)=>{const r=blank();if(!b)return a;
     for(const[k,v]of Object.entries(s.ex||{}))if(!r.ex[k]||v.t>=r.ex[k].t)r.ex[k]={...v};
     if(s.voc?.t>=(r.voc?.t||0))r.voc={...s.voc}}
   r.last=Object.entries(r.done).filter(x=>!x[0].startsWith("x:")).sort((x,y)=>y[1].t-x[1].t)[0]?.[0]||"";return r};
-try{st=merge(JSON.parse(localStorage.getItem(KEY))||st,null)}catch{}
-st=merge(st,blank());
+// 기록이 깨져 읽을 수 없으면 원본을 따로 남기고 새로 시작한다. 화면이 하얗게 멈추지 않게 한다
+try{st=merge(merge(JSON.parse(localStorage.getItem(KEY))||st,null),blank())}catch{try{localStorage.setItem(KEY+"-broken",localStorage.getItem(KEY))}catch{}st=merge(blank(),blank())}
 let ref=null,busy=false,again=false;
 // 필수 단어 기록은 수천 개라 서버에는 글 한 줄로 묶어 보낸다
 const isV=k=>/^v\d/.test(k), cut=(o,v)=>Object.fromEntries(Object.entries(o).filter(([k])=>isV(k)===v));
@@ -9976,16 +10318,18 @@ const ttsP=use("tts").then(t=>{tts=t;t?.onSound?.(({drawn,on})=>{if(drawn&&!on)t
 (async()=>{const[db,user]=await Promise.all([use("db"),use("user")]);if(!db||!user)return;
   try{const id=await user.id();if(!id)return;const d=db.doc("data/users/"+id+"/progress"),s=await d.get();
     if(!s.exists&&s.metadata?.fromCache)return;
-    if(s.exists)st=merge(st,unzip(s.data()));ref=d;save();if(["today","words","voc"].includes(S.view)||S.view==="learn"&&!S.n&&by(S.id)?.v||S.view==="exam"&&!X)draw()}catch(e){console.warn("load",e)}})();
+    if(s.exists)st=merge(st,unzip(s.data()));ref=d;save();if(["today","words",...CIDS].includes(S.view)||S.view==="learn"&&!S.n&&by(S.id)?.v||S.view==="exam"&&!X)draw()}catch(e){console.warn("load",e)}})();
 
 /* ---------- 음성 ---------- */
 window.speechSynthesis?.getVoices(); // 목록은 늦게 채워지므로 미리 불러 둔다
 // 기기 음성: 끝까지 읽으면 "", 실패하면 이유를 돌려준다
-const synth=t=>new Promise(ok=>{const y=window.speechSynthesis;if(APP||!y)return ok(APP?"영어 음성을 쓸 수 없습니다. 휴대전화 설정에서 ‘텍스트 음성 변환(TTS)’을 찾아 영어 음성 데이터를 설치한 다음 앱을 완전히 닫았다가 여세요.":"이 화면은 음성 재생을 지원하지 않습니다.");
-  const vs=y.getVoices(),v=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(vs.length&&!v)return ok("기기에 영어 음성이 없습니다. 기기 설정의 음성(TTS)에서 영어를 추가하세요.");
-  y.cancel();const u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.lang="en-US";u.rate=st.opt.rate;
-  const w=setTimeout(()=>{y.cancel();ok("기기 음성이 시작되지 않았습니다. 무음 모드와 음량을 확인하세요.")},4000);
-  u.onstart=()=>clearTimeout(w);u.onend=()=>{clearTimeout(w);ok("")};u.onerror=e=>{clearTimeout(w);ok(/cancel|interrupt|not-allowed/.test(e.error)?"stop":"기기 음성 재생에 실패했습니다 ("+e.error+").")};y.speak(u)});
+const SND="소리를 내지 못했습니다. 음량과 인터넷을 확인하세요. 계속 안 되면 기기 설정에서 영어 음성(TTS)을 설치하세요.";
+const synth=async t=>{const y=window.speechSynthesis;if(APP||!y)return APP?"영어 음성을 쓸 수 없습니다. 휴대전화 설정에서 ‘텍스트 음성 변환(TTS)’을 찾아 영어 음성 데이터를 설치한 다음 앱을 완전히 닫았다가 여세요.":"이 화면은 음성 재생을 지원하지 않습니다.";
+  const vs=y.getVoices(),en=vs.filter(v=>/^en/i.test(v.lang)),v=en.find(v=>/^en[-_]US/i.test(v.lang))||en[0];if(vs.length&&!v)return "기기에 영어 음성이 없습니다. 기기 설정의 음성(TTS)에서 영어를 추가하세요.";
+  const one=v=>new Promise(ok=>{y.cancel();const u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.lang=v?.lang||"en-US";u.rate=st.opt.rate;
+    const w=setTimeout(()=>{y.cancel();ok("기기 음성이 시작되지 않았습니다. 무음 모드와 음량을 확인하세요.")},4000);
+    u.onstart=()=>clearTimeout(w);u.onend=()=>{clearTimeout(w);ok("")};u.onerror=e=>{clearTimeout(w);if(!/cancel|interrupt|not-allowed/.test(e.error))console.warn("tts",e.error);ok(/cancel|interrupt|not-allowed/.test(e.error)?"stop":SND)};y.speak(u)});
+  const r=await one(v),b=r===SND&&en.find(x=>x!==v&&x.localService);return b?one(b):r}; // 인터넷 음성이 실패하면 기기 안의 다른 영어 음성으로 한 번 더 읽는다
 // 돌려주는 값: "" 완료, "stop" 중단, 그 밖은 실패 이유
 const speak=async(src,quiet)=>{const t=plain(src);let why="";if(APP&&!tts)await ttsP; // 막 열렸을 때는 음성이 연결되기를 기다린다
   if(tts&&!ttsOff){try{await tts.speak(t,{language:"en",rate:st.opt.rate});return ""}catch(e){const c=e?.code;
@@ -10075,7 +10419,7 @@ const shuf=t=>{let b=mix(t);for(let k=0;k<5&&b.join(" ")===t.join(" ");k++)b=mix
 const order=x=>({k:"o",en:x.en,ko:x.ko,bank:shuf(plain(x.en).split(" "))});
 const letters=(w,n)=>{const a=[...plain(w.en)];return {k:"b",en:w.en,ko:w.ko,pic:w.pic,ex:w.ex,ek:w.ek,n,ans:a,bank:shuf(a),used:[],bad:0}};
 // 단어 고르기. how: ko 뜻 고르기, ear 듣고 고르기, en 영어 고르기
-const pickW=(l,w,n,how)=>{const o=[w];for(const x of [...mix(l.words),...mix(l.v?VW.slice(Math.max(0,l.v*10-160),l.v*10+150):PARTS5[l.part].list.flatMap(y=>y.words))])if(o.length<4&&!o.some(y=>clash(x,y)))o.push(x);const m=mix(o);
+const pickW=(l,w,n,how)=>{const o=[w];for(const x of [...mix(l.words),...mix(l.v?VW.slice(Math.max(crs(l).a*10,l.v*10-160),Math.min(crs(l).z*10,l.v*10+150)):PARTS5[l.part].list.flatMap(y=>y.words))])if(o.length<4&&!o.some(y=>clash(x,y)))o.push(x);const m=mix(o);
   return {k:"c",how,en:w.en,ko:w.ko,pic:w.pic,ex:w.ex,ek:w.ek,n,a:m.indexOf(w),cue:how!=="en",opts:m.map(x=>how==="en"?`<span lang="en">${esc(plain(x.en))}</span>`:how==="ear"?pcOf(x)+" "+esc(x.ko):esc(x.ko))}};
 const pickS=(x,all)=>{const o=[x];for(const y of mix(all))if(o.length<3&&!o.some(z=>z.ko===y.ko))o.push(y);const m=mix(o);return {k:"c",how:"ko",long:true,en:x.en,ko:x.ko,a:m.indexOf(x),cue:true,opts:m.map(y=>esc(y.ko))}};
 const pickX=g=>{const m=mix([g.good,g.bad]);return {k:"c",how:"xo",long:true,en:g.good,ko:"",why:g.desc,a:m.indexOf(g.good),opts:m.map(y=>`<span lang="en">${esc(plain(y))}</span>`)}};
@@ -10085,9 +10429,11 @@ const quiz=l=>{const ws=mix(l.words.map((w,n)=>[w,n])).slice(0,5).map(([w,n],i)=
   return start0([...ws,pickX(mix([l.g,l.g2])[0]),...[...mix(mine).slice(0,2),...mix([...l.g.ex.slice(0,3),...l.g2.ex])].filter((x,i,a)=>a.findIndex(y=>y.en===x.en)===i).slice(0,4).map(order)])};
 /* 단계: 단어는 여섯 개 안팎씩 묶어 다섯 단계, 문법은 포인트마다 네 단계. 마친 단계 수를 st.steps[챕터].w1·g1에 남긴다 */
 const WST=[["보기","그림과 소리로 익힙니다"],["뜻","영어를 보고 뜻을 고릅니다"],["듣기","소리만 듣고 고릅니다"],["철자","글자를 눌러 영어를 만듭니다"],["떠올리기","뜻만 보고 영어로 말합니다"]];
+// 표현은 철자 대신, 그 표현이 든 문장을 만든다
+const PST=WST.map((x,i)=>i===3?["문장","단어를 눌러 그 표현이 든 문장을 만듭니다"]:i?x:["보기","예문과 소리로 익힙니다"]);
 const GST=[["이해","설명과 예문을 봅니다"],["고르기","맞는 문장과 뜻을 고릅니다"],["만들기","단어를 눌러 문장을 만듭니다"],["말하기","뜻만 보고 영어로 말합니다"]];
 const sets=l=>{if(l.v)return [l.words.map((w,n)=>[w,n]).filter(([,n])=>!vSkip(l,n))];const n=l.words.length,k=Math.max(1,(n+3)/6|0);return [...Array(k)].map((_,i)=>l.words.map((w,n)=>[w,n]).slice(i*6,i===k-1?n:i*6+6))};
-const units=(l,k)=>k==="w"?sets(l).length:2, STG=k=>k==="w"?WST:GST, lvl=(id,k)=>st.steps[id]?.[k]||0;
+const units=(l,k)=>k==="w"?sets(l).length:2, STG=(k,l)=>k==="w"?l?.v&&crs(l).sen?PST:WST:GST, lvl=(id,k)=>st.steps[id]?.[k]||0;
 // 단어 기록. 틀리면 내일 복습에, 세 번 이어 맞히면 외운 단어로 보고 사흘 뒤 확인하도록 카드를 만든다
 const note=(id,ok)=>{const o=st.words[id]||{r:0},t=Date.now(),r=ok?Math.min(3,o.r+1):0;st.words[id]={r,t};
   if(!ok)st.cards[id]={b:0,d:dayKey(1),t};else if(r===3&&!st.cards[id])st.cards[id]={b:1,d:dayKey(3),t}};
@@ -10097,7 +10443,7 @@ const met=()=>{const s=new Set([...AW,...VW].filter(w=>st.words[w.id]).map(w=>pl
 const newest=a=>{const m=met(),t=w=>st.words[w.id]?.t||0;return [...a.filter(w=>!m(w)),...a.filter(m).sort((x,y)=>t(x)-t(y))]};
 const setLv=(id,k,v)=>{const o=st.steps[id]||={};o[k]=Math.max(o[k]||0,v);o.t=Date.now();today().n++;save()};
 const begStage=n=>{const l=by(S.id),w=S.step==="w";S.stg=n;stopMic(true);hush();let q=[];
-  if(w){const s=sets(l)[S.n-1];q=n===1?s.map(([w,n])=>({k:"v",...w,n,cue:true})):mix(s).map(([w,i])=>n===2?pickW(l,w,i,"ko"):n===3?pickW(l,w,i,"ear"):n===4?/^[A-Za-z]{2,10}$/.test(plain(w.en))?letters(w,i):pickW(l,w,i,"en"):{k:"r",...w,n:i})}
+  if(w){const s=sets(l)[S.n-1];q=n===1?s.map(([w,n])=>({k:"v",...w,n,cue:true})):mix(s).map(([w,i])=>n===2?pickW(l,w,i,"ko"):n===3?pickW(l,w,i,"ear"):n===4?STG("w",l)===PST?{...order({en:w.ex,ko:w.ek}),n:i}:/^[A-Za-z]{2,10}$/.test(plain(w.en))?letters(w,i):pickW(l,w,i,"en"):{k:"r",...w,n:i})}
   else{const g=S.n===1?l.g:l.g2,all=[...l.g.ex,...l.g2.ex];q=n===1?[]:n===2?[pickX(g),...mix(g.ex).map(x=>pickS(x,all))]:n===3?mix(g.ex).map(order):mix(g.ex).map(x=>({k:"r",en:x.en,ko:x.ko}))}
   S.z=start0(q);S.z.run=true;S.z.view=!w&&n===1;draw();scrollTo(0,0);cue()};
 const cue=()=>{const z=S.z,it=z?.items[z.i];if(it?.cue&&z.ok==null&&(it.how==="ear"||z.run&&st.opt.auto))speak(wsay(it.en),it.how!=="ear")};
@@ -10152,14 +10498,14 @@ const due=()=>{const c=st.cards,d=dayKey();return Object.keys(c).filter(k=>c[k].
 const RN=20; // 복습은 스무 장마다 쉬어 간다
 const reset=()=>{stopMic(true);return Object.assign(S,{hr:0,voice:false,kbv:false,i:0,draft:"",res:null,bad:[],chat:[],wait:false,err:"",show:false})};
 const route=()=>{let m;const h=location.hash.slice(1);xStop();X=null;G.stop();fStop();hush();stopMic(true);
-  if(updNew&&["","today","more","words","voc"].includes(h)){location.reload();return}
+  if(updNew&&["","today","more","words",...CIDS].includes(h)){location.reload();return}
   if(h.startsWith("s-")&&by(h.slice(2))?.lines){const id=h.slice(2);if(S.view!=="talk"||S.id!==id||S.topic){reset();S.topic=null;S.id=id;S.mode=TST[Math.min(sLv(by(id)),3)][0];S.view="talk";setTimeout(begin)}}
   else if((m=/^([wgq])-([a-z]+|v\d+)(?:-(\d))?$/.exec(h))&&by(m[2])&&!(by(m[2]).v&&m[1]!=="w")){const[,k,id,n]=m;S.topic=null;S.id=id;S.step=k;S.hide=false;S.view="learn";S.z=k==="q"?quiz(by(id)):null;
     S.n=k!=="q"&&+n>0&&+n<=units(by(id),k)?+n:0;if(S.n){const v=lvl(id,k+S.n);return begStage(v<STG(k).length?v+1:1)}}
   else if((m=/^x-([a-z]+)$/.exec(h))&&by(m[1])?.x){S.topic=null;S.id=m[1];S.view="exam";xStep(by(m[1]));return}
   else if(/^flash(-([a-z]+|v\d+))?$/.test(h)){S.view="flash";S.F=null;S.fl=by(h.slice(6))||null;if(S.fl)st.opt.flash.src=S.vsecF?"p":"c";S.vsecF=false}
   else if(h==="free"&&S.topic){S.view="talk"}
-  else{S.vsec=S.D=null;S.rn=0;S.view=["review","words","voc","vt","exam","play","more"].includes(h)?h:"today";S.show=false}
+  else{S.vsec=S.D=null;S.rn=S.wn=0;S.view=["review","words",...CIDS,"vt","exam","play","more"].includes(h)?h:"today";S.show=false}
   draw();scrollTo(0,0)};
 const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
 const lesson=()=>S.topic||by(S.id);
@@ -10218,7 +10564,7 @@ const sRow=x=>`<li>${eng(x.en)}<span>${esc(x.ko)}</span>${sayBtn(wsay(x.en))}</l
 const unitRow=(l,k,n,title,sub,pics)=>{const m=STG(k).length,v=Math.min(m,lvl(l.id,k+n)),cur=[...Array(units(l,k))].findIndex((_,i)=>lvl(l.id,k+(i+1))<m)+1===n;
   return `<button class="un ${cur?"on":""}" data-go="${k}-${l.id}-${n}"><b>${title}</b>${pics?`<span class="pcs" aria-hidden="true">${pics}</span>`:""}<small>${sub}</small><i class="dt" aria-hidden="true">${[...Array(m)].map((_,i)=>`<u class="${i<v?"y":""}"></u>`).join("")}</i><em>${v===m?"다시 하기":v?`이어서: ${STG(k)[v][0]}`:"시작하기"}</em></button>`};
 const expl=g=>`<p>${esc(g.desc)}</p><div class="form">${esc(g.form)}</div><div class="xo"><p class="x"><span>틀림</span>${eng(g.bad)}</p><p class="o"><span>맞음</span>${eng(g.good)}</p></div>`;
-const viewLearn=()=>{const l=by(S.id),z=S.z,k=S.step,nx=(t,d)=>l.v?VL[l.v]?`다음 칸: ${VL[l.v].ko}`:"길로 돌아가기":l.x?(t==="w"?"표현으로":"실전 연습으로"):st.opt.track===t&&nextIn(l)?"다음 챕터: "+esc(nextIn(l).ko):d;let b="";if(S.n)return viewRun(l,k,nx);if(l.v)return viewStop(l);
+const viewLearn=()=>{const l=by(S.id),z=S.z,k=S.step,nx=(t,d)=>l.v?nextV(l)?`다음 칸: ${nextV(l).ko}`:"길로 돌아가기":l.x?(t==="w"?"표현으로":"실전 연습으로"):st.opt.track===t&&nextIn(l)?"다음 챕터: "+esc(nextIn(l).ko):d;let b="";if(S.n)return viewRun(l,k,nx);if(l.v)return viewStop(l);
   const all=k==="q"||[...Array(units(l,k))].every((_,i)=>lvl(l.id,k+(i+1))>=STG(k).length);
   if(k==="w"){const ss=sets(l);b=`<h3>단어 ${l.words.length}개, ${ss.length}묶음</h3><p class="note">한 묶음을 ${WST.map(x=>x[0]).join(", ")} 순서로 외웁니다.</p>
     <div class="uns">${ss.map((s,i)=>unitRow(l,k,i+1,`${i+1}묶음`,s.map(([w])=>esc(plain(w.en))).join(", "),s.map(([w])=>w.pic).filter(Boolean).slice(0,6).join(" "))).join("")}</div>
@@ -10234,7 +10580,7 @@ const viewLearn=()=>{const l=by(S.id),z=S.z,k=S.step,nx=(t,d)=>l.v?VL[l.v]?`다�
     <div class="end row">${left?`<button class="main" data-go="${goS(l,left[0])}">남은 단계: ${left[1]}</button>`:n?`<button class="main" data-go="${on(n)}">다음 챕터: ${esc(n.ko)}</button>`:""}<button data-a="zre">다시 풀기</button></div>`}
   return `${chHead(l,k)}<div class="w body">${b}</div>`};
 // 한 묶음(포인트)을 단계별로 진행하는 화면
-const viewRun=(l,k,nx)=>{const z=S.z,T=STG(k),n=S.stg,v=lvl(l.id,k+S.n),g=S.n===1?l.g:l.g2,name=l.v?`${l.no}번째 칸`:k==="w"?`${S.n}묶음`:esc(g.title);
+const viewRun=(l,k,nx)=>{const z=S.z,T=STG(k,l),n=S.stg,v=lvl(l.id,k+S.n),g=S.n===1?l.g:l.g2,name=l.v?`${l.no}번째 칸`:k==="w"?`${S.n}묶음`:esc(g.title);
   const head=`<section class="dh"><div class="w"><div class="r"><h2>${name}</h2><button data-go="${k}-${l.id}">그만하기</button></div><nav class="stg" style="--n:${T.length}" aria-label="단계">${T.map(([t],i)=>`<button data-stg="${i+1}" class="${i<v?"ok":""}" ${i+1===n?'aria-current="step"':""}><i>${i+1}</i>${t}</button>`).join("")}</nav></div></section>`;let b;
   if(z.view&&!z.end)b=expl(g)+`<h3>예문</h3><p class="note">듣고 따라 말해 보세요.</p><ul class="list">${g.ex.map(sRow).join("")}</ul><div class="end"><button class="main" data-a="sdone">이해했어요</button></div>`;
   else if(!z.end)b=(z.i||n===1?"":`<p>${T[n-1][1]}.</p>`)+zBox();
@@ -10247,34 +10593,40 @@ const viewRun=(l,k,nx)=>{const z=S.z,T=STG(k),n=S.stg,v=lvl(l.id,k+S.n),g=S.n===
 const FS={slow:["천천히",2300],mid:["보통",1500],fast:["빠르게",950]}, FR=[["en","익히기",1],["en","빠르게",.65],["ko","영어 떠올리기",1]];
 const AW=[...LESSONS,...XSTEP].flatMap(l=>l.words.map((w,n)=>({...w,id:l.id+":w"+n,l})));
 const uniqW=a=>{const s=new Set();return a.filter(w=>{const k=plain(w.en).toLowerCase();return !s.has(k)&&s.add(k)})};
-const fSrc=()=>{if(S.fl?.v){const k=S.fl.v-1,s=k/10|0,own=w=>st.words[w.id];return [["c","이 칸",VW.slice(k*10,k*10+10).filter((w,n)=>!vSkip(S.fl,n)),S.fl.ko+" 단어"],["p","이 구간",newest(VW.slice(s*100,s*100+100)),`${vRange(s*100,100)} 단어. 아직 안 나온 새 단어부터 나옵니다.`],["x","틀린 단어",newest(VW.filter(w=>own(w)?.r===0)),"필수 단어에서 틀린 단어입니다."],["k","배운 단어",mix(VW.filter(own)),"지금까지 공부한 필수 단어를 섞어서 냅니다."]]}
+const fSrc=()=>{if(S.fl?.v){const c=crs(S.fl),t=c.kind,V=VW.slice(c.a*10,c.z*10),k=S.fl.v-1,s=k/10|0,own=w=>st.words[w.id];return [["c","이 칸",VW.slice(k*10,k*10+10).filter((w,n)=>!vSkip(S.fl,n)),S.fl.ko+(c.a?"":" 단어")],["p","이 구간",newest(VW.slice(s*100,s*100+100)),`${vSecName(s)}${c.a?"":" 단어"}. 아직 안 나온 것부터 나옵니다.`],["x","틀린 "+t,newest(V.filter(w=>own(w)?.r===0)),`${c.name}에서 틀린 것입니다.`],["k","배운 "+t,mix(V.filter(own)),`${c.name}에서 지금까지 공부한 것을 섞어서 냅니다.`]]}
   const l=S.fl||nextL(),p=S.fl?S.fl.part:part(),r=w=>st.words[w.id]?.r;
   return [["c","이 챕터",newest(AW.filter(w=>w.l===l)),`${l.no}. ${l.ko}`],["p",PARTS5[p].no+" 전체",newest(AW.filter(w=>!w.l.x&&w.l.part===p)),PARTS5[p].name+". 아직 안 나온 새 단어부터 나옵니다."],["x","틀린 단어",newest(AW.filter(w=>r(w)===0||st.cards[w.id]?.b===0)),"문제나 복습에서 틀린 단어입니다."],["k","배운 단어",mix(AW.filter(w=>r(w)!=null||st.cards[w.id])),"지금까지 공부한 단어를 섞어서 냅니다."]].map(x=>[x[0],x[1],uniqW(x[2]),x[3]])};
-/* ---------- 필수 단어 5,000: 열 개가 한 칸, 열 칸이 한 구간이다 ----------
-   칸 하나가 챕터처럼 움직인다. id는 v1~v500, 단어 기록은 "v칸:w번호". 진단 결과는 st.voc = {s 시작할 칸, n 짐작한 단어 수, b 구간마다 맞힌 수, t} */
-const vRange=(a,n)=>`${(a+1).toLocaleString()}~${(a+n).toLocaleString()}번`, VLV=[["초급",0,150],["중급",150,320],["고급",320,500]];
+/* ---------- 필수 단어와 생활 표현: 열 개가 한 칸, 열 칸이 한 구간이다 ----------
+   칸 하나가 챕터처럼 움직인다. id는 v1~v500(단어), v501~v530(표현), 단어 기록은 "v칸:w번호". 진단 결과는 st.voc = {s 시작할 칸, n 짐작한 단어 수, b 구간마다 맞힌 수, t} */
+const vRange=(a,n)=>`${(a+1).toLocaleString()}~${(a+n).toLocaleString()}번`, COURSE=[
+  {id:"voc",name:"필수 단어 5,000",kind:"단어",a:0,z:500,lv:[["초급",0,150],["중급",150,320],["고급",320,500]],d:"영어에서 자주 쓰는 순서입니다. 단어마다 짧은 예문이 있고, 한 칸에 10개씩 외웁니다.",new:"자주 쓰는 순서로 하루 10개씩"},
+  {id:"phr",name:"생활 표현 300",kind:"표현",t:PHRASE.t,sen:true,a:500,z:530,lv:[["초급",500,510],["중급",510,520],["고급",520,530]],d:"get up, run out of처럼 쉬운 단어 두세 개가 모여 새 뜻이 되는 표현입니다. 상황별로 한 칸에 10개씩 외웁니다.",new:"get up, run out of 같은 표현"}];
+// 과정을 더하려면 위에 한 줄을 붙이고 아래 VSRC 끝에 단어를 잇는다. a~z는 v번호의 범위, t는 칸마다의 제목, sen은 철자 대신 문장 만들기. 이미 있는 번호는 바꾸지 않는다
+const VSRC=[...VOC,...PHRASE.w], crs=l=>COURSE.find(c=>l.v>c.a&&l.v<=c.z), CIDS=COURSE.map(c=>c.id);
 const VAPP=new Map();for(const w of AW){const k=plain(w.en).toLowerCase();VAPP.has(k)?VAPP.get(k).push(w):VAPP.set(k,[w])}
 const VPIC={lot:"",store:"🏪",volume:"🔊",suit:"🤵",resolution:"",resist:"",developer:"🧑‍💻",development:"",process:"",formula:"🧮",uniform:"👮",capacity:"",log:"🪵",light:"💡",position:"",held:"",minutes:"🕐",remain:"",noise:"🔊",block:"🏘️",mostly:"",single:""};
-const VL=[...Array(VOC.length/10)].map((_,k)=>({id:"v"+(k+1),v:k+1,no:k+1,ko:vRange(k*10,10),words:VOC.slice(k*10,k*10+10).map(x=>({en:x.w,ko:x.ko,ex:x.en,ek:x.ek,pic:VPIC[x.w]??VAPP.get(x.w.toLowerCase())?.find(w=>w.pic)?.pic}))}));
+const VL=[...Array(VSRC.length/10)].map((_,k)=>{const c=crs({v:k+1}),n=k-c.a;return {id:"v"+(k+1),v:k+1,no:n+1,ko:c.t?c.t[n]:vRange(n*10,10),words:VSRC.slice(k*10,k*10+10).map(x=>({en:x.w,ko:x.ko,ex:x.en,ek:x.ek,pic:VPIC[x.w]??VAPP.get(x.w.toLowerCase())?.find(w=>w.pic)?.pic}))}});
+const vSecName=s=>{const c=crs({v:s*10+1});return c.t?`${c.lv.find(x=>s*10<x[2])[0]} 표현`:vRange(s*100-c.a*10,100)};
 const VW=VL.flatMap(l=>l.words.map((w,n)=>({...w,id:l.id+":w"+n,l})));
 // 이미 아는 단어: 직접 표시했거나, 챕터에서 같은 단어를 외운 것. 문제에서 뺀다
 const vSkip=(l,n)=>{const o=st.words[l.id+":w"+n];return o?!!o.k:!!VAPP.get(l.words[n].en.toLowerCase())?.some(w=>st.words[w.id]?.r===3)};
 const vOut=l=>l.v<=(st.voc?.s||0)&&!lvl(l.id,"w1"), vP=l=>did(l.id,"w")||vOut(l)||l.words.every((_,n)=>vSkip(l,n))?1:Math.min(lvl(l.id,"w1"),4)/5;
-const vNow=()=>{let a=st.voc?.s||0,t=st.voc?.t||0;for(const l of VL){const x=st.steps[l.id]?.t||0;if(x>t){t=x;a=l.v-1}}const f=i=>vP(VL[i])<1;for(let i=a;i<VL.length;i++)if(f(i))return i;return Math.max(0,VL.findIndex(l=>vP(l)<1))};
+const vNow=(c=COURSE[0])=>{let a=c.a,t=0;if(!c.a){a=st.voc?.s||0;t=st.voc?.t||0}for(const l of VL.slice(c.a,c.z)){const x=st.steps[l.id]?.t||0;if(x>t){t=x;a=l.v-1}}for(let i=a;i<c.z;i++)if(vP(VL[i])<1)return i;return c.a+Math.max(0,VL.slice(c.a,c.z).findIndex(l=>vP(l)<1))};
 const vEx=(w,snd)=>w.ex?`<p class="vx">${eng(w.ex)}<small>${esc(w.ek)}</small>${snd?`<button data-say="${esc(w.ex)}">예문 듣기</button>`:""}</p>`:"";
-const vCard=()=>{const k=vNow(),l=VL[k],n=VL.filter(l=>vP(l)===1).length;return `<button class="vcard" data-go="voc"><span><b>필수 단어 5,000</b><small>${n===VL.length?"500칸을 모두 마쳤습니다":n||lvl(l.id,"w1")?`${k+1}번째 칸 차례 · ${l.ko}`:"자주 쓰는 순서로 하루 10개씩"}</small></span><em>${n===VL.length?"다시 보기":n||lvl(l.id,"w1")?"이어서 하기":"시작하기"}</em><i style="--p:${n/5}%"></i></button>`};
-const vDay=()=>{const d=new Date().setHours(0,0,0,0);return VL.filter(l=>did(l.id,"w")&&st.steps[l.id].t>=d).length}; // 오늘 마친 칸
-const viewVoc=()=>{const td=vDay(),now=vNow(),L=VL[now],s=S.vsec??(now/10|0),ls=VL.slice(s*10,s*10+10),lv=VLV.findIndex(x=>s*10<x[2]),ok=VL.map(vP),n=ok.filter(p=>p===1).length,out=VL.filter(vOut).length,left=VL.length-n,[,a,z]=VLV[lv];
-  return `<section class="sec"><div class="w"><div class="hd"><h2>필수 단어 5,000</h2><button data-go="vt">${st.voc?.n!=null?"다시 진단":"단어 진단"}</button></div><p class="note">영어에서 자주 쓰는 순서입니다. 단어마다 짧은 예문이 있고, 한 칸에 10개씩 외웁니다.</p>
-  ${st.voc?.n==null&&!n&&!lvl(L.id,"w1")?`<div class="fix vnow"><b>아는 단어는 건너뛰세요</b><div>3분쯤 걸리는 진단으로 어디서 시작할지 찾아 드립니다.</div><div class="row"><button class="main" data-go="vt">단어 진단 시작</button><button data-go="w-${L.id}">첫 칸부터 하기</button></div><p class="note">모두 500칸입니다. 하루 한 칸이면 500일, 두 칸이면 250일 걸립니다.</p></div>`:
-  `<div class="fix vnow"><b>${left?`지금 ${now+1}번째 칸 · ${VLV.find(x=>now<x[2])[0]}`:"500칸을 모두 마쳤습니다"}</b><div lang="en">${L.words.slice(0,5).map(w=>esc(w.en)).join(", ")} …</div><div class="row"><button class="main" data-go="w-${L.id}">${!left?"첫 칸부터 다시 보기":lvl(L.id,"w1")?"이어서 하기":"10개 외우기"}</button></div><p class="note">${td?`<b>오늘 ${td}칸을 마쳤습니다.</b> `:""}${left?`남은 칸 ${left}개. 하루 한 칸이면 ${left}일, 두 칸이면 ${Math.ceil(left/2)}일 걸립니다.`:"복습은 계속 나옵니다."}${out?` 진단으로 ${out}칸을 건너뛰었습니다.`:""}</p></div>`}
-  ${lvTabs(VLV.map(([t,a,z])=>[t,ok.slice(a,z).filter(p=>p===1).length,z-a]),lv,i=>`data-vs="${now>=VLV[i][1]&&now<VLV[i][2]?now/10|0:VLV[i][1]/10}"`)}
-  <div class="vsec"><button data-vs="${s-1}" ${s?"":"disabled"} aria-label="앞 구간">←</button><select id="vsel" aria-label="구간 고르기">${[...Array((z-a)/10|0||1)].map((_,i)=>{const k=a/10+i|0;return `<option value="${k}" ${k===s?"selected":""}>${vRange(k*100,100)}</option>`}).join("")}</select><button data-vs="${s+1}" ${s<49?"":"disabled"} aria-label="다음 구간">→</button></div>
-  ${road(ls.map(l=>({t:(l.words.find(w=>w.en.length<11)||l.words[0]).en+" …",n:l.no,p:ok[l.v-1],hr:vOut(l)?"건너뜀":"",a:`data-go="w-${l.id}"`})),ls.indexOf(L))}
+const vCard=(c=COURSE[0])=>{const k=vNow(c),l=VL[k],all=c.z-c.a,n=VL.slice(c.a,c.z).filter(l=>vP(l)===1).length,go=n||lvl(l.id,"w1");return `<button class="vcard ${c.id}" data-go="${c.id}"><span><b>${c.name}</b><small>${n===all?`${all}칸을 모두 마쳤습니다`:go?`${l.no}번째 칸 차례 · ${l.ko}`:c.new}</small></span><em>${n===all?"다시 보기":go?"이어서 하기":"시작하기"}</em><i style="--p:${n/all*100}%"></i></button>`};
+const vDay=(c=COURSE[0])=>{const d=new Date().setHours(0,0,0,0);return VL.slice(c.a,c.z).filter(l=>did(l.id,"w")&&st.steps[l.id].t>=d).length}; // 오늘 마친 칸
+const viewVoc=()=>{const c=COURSE.find(c=>c.id===S.view),voc=!c.a,all=c.z-c.a,td=vDay(c),now=vNow(c),L=VL[now],s=S.vsec??(now/10|0),ls=VL.slice(s*10,s*10+10),lv=c.lv.findIndex(x=>s*10<x[2]),ok=VL.map((l,i)=>i<c.a||i>=c.z?0:vP(l)),n=ok.filter(p=>p===1).length,out=voc?VL.filter(vOut).length:0,left=all-n,[,a,z]=c.lv[lv];
+  return `<section class="sec"><div class="w"><div class="hd"><h2>${c.name}</h2>${voc?`<button data-go="vt">${st.voc?.n!=null?"다시 진단":"단어 진단"}</button>`:""}</div><p class="note">${c.d}</p>
+  ${voc&&st.voc?.n==null&&!n&&!lvl(L.id,"w1")?`<div class="fix vnow"><b>아는 단어는 건너뛰세요</b><div>3분쯤 걸리는 진단으로 어디서 시작할지 찾아 드립니다.</div><div class="row"><button class="main" data-go="vt">단어 진단 시작</button><button data-go="w-${L.id}">첫 칸부터 하기</button></div><p class="note">모두 500칸입니다. 하루 한 칸이면 500일, 두 칸이면 250일 걸립니다.</p></div>`:
+  `<div class="fix vnow"><b>${left?`지금 ${L.no}번째 칸 · ${voc?c.lv.find(x=>now<x[2])[0]:L.ko}`:`${all}칸을 모두 마쳤습니다`}</b><div lang="en">${L.words.slice(0,5).map(w=>esc(w.en)).join(", ")} …</div><div class="row"><button class="main" data-go="w-${L.id}">${!left?"첫 칸부터 다시 보기":lvl(L.id,"w1")?"이어서 하기":"10개 외우기"}</button></div><p class="note">${td?`<b>오늘 ${td}칸을 마쳤습니다.</b> `:""}${left?`남은 칸 ${left}개. 하루 한 칸이면 ${left}일, 두 칸이면 ${Math.ceil(left/2)}일 걸립니다.`:"복습은 계속 나옵니다."}${out?` 진단으로 ${out}칸을 건너뛰었습니다.`:""}</p></div>`}
+  ${lvTabs(c.lv.map(([t,a,z])=>[t,ok.slice(a,z).filter(p=>p===1).length,z-a]),lv,i=>`data-vs="${now>=c.lv[i][1]&&now<c.lv[i][2]?now/10|0:c.lv[i][1]/10}"`)}
+  ${z-a>10?`<div class="vsec"><button data-vs="${s-1}" ${s*10>c.a?"":"disabled"} aria-label="앞 구간">←</button><select id="vsel" aria-label="구간 고르기">${[...Array((z-a)/10)].map((_,i)=>{const k=a/10+i;return `<option value="${k}" ${k===s?"selected":""}>${vSecName(k)}</option>`}).join("")}</select><button data-vs="${s+1}" ${s*10+10<c.z?"":"disabled"} aria-label="다음 구간">→</button></div>`:""}
+  ${road(ls.map(l=>({t:voc?(l.words.find(w=>w.en.length<11)||l.words[0]).en+" …":l.ko,n:l.no,p:ok[l.v-1],hr:vOut(l)?"건너뜀":"",a:`data-go="w-${l.id}"`})),ls.indexOf(L))}
   <div class="end row"><button data-vg="${s}">이 구간 100개로 게임하기</button><button data-vf="${ls[0].id}">이 구간 깜빡이</button></div></div></section>`};
-const viewStop=l=>{const v=lvl(l.id,"w1"),k=l.words.filter((_,n)=>vSkip(l,n)).length,all=k===l.words.length,m=WST.length,nx=VL[l.v],lv=VLV.find(x=>l.v<=x[2])[0];
-  return `<section class="ch"><div class="w"><a class="back" href="#voc">← 필수 단어 길</a><h2>${l.no}번째 칸<span>${lv} · ${l.ko}</span></h2></div></section><div class="w body"><p class="note">${all?"모두 아는 단어입니다. 다음 칸으로 가세요.":"아는 단어는 ‘알아요’를 눌러 빼고 시작하세요."}</p>
-    <div class="row vgo">${all?`<button class="main" data-done="w">${nx?`다음 칸: ${nx.ko}`:"길로 돌아가기"}</button>`:`<button class="main" data-go="w-${l.id}-1">${l.words.length-k}개 ${v>=m?"다시 하기":v?`이어서: ${WST[v][0]}`:"외우기 시작"}</button><button data-go="flash-${l.id}">깜빡이</button>`}</div>
+const nextV=l=>l.v<crs(l).z?VL[l.v]:null; // 같은 과정의 다음 칸
+const viewStop=l=>{const v=lvl(l.id,"w1"),k=l.words.filter((_,n)=>vSkip(l,n)).length,all=k===l.words.length,m=WST.length,c=crs(l),nx=nextV(l),lv=c.lv.find(x=>l.v<=x[2])[0],T=STG("w",l);
+  return `<section class="ch"><div class="w"><a class="back" href="#${c.id}">← ${c.name} 길</a><h2>${l.no}번째 칸<span>${lv} · ${l.ko}</span></h2></div></section><div class="w body"><p class="note">${all?"모두 아는 것입니다. 다음 칸으로 가세요.":`아는 ${c.kind==="표현"?"표현은":c.kind+"는"} ‘알아요’를 눌러 빼고 시작하세요.`}</p>
+    <div class="row vgo">${all?`<button class="main" data-done="w">${nx?`다음 칸: ${nx.ko}`:"길로 돌아가기"}</button>`:`<button class="main" data-go="w-${l.id}-1">${l.words.length-k}개 ${v>=m?"다시 하기":v?`이어서: ${T[v][0]}`:"외우기 시작"}</button><button data-go="flash-${l.id}">깜빡이</button>`}</div>
     <ul class="list vl">${l.words.map((w,n)=>{const o=vSkip(l,n);return `<li class="${o?"kn":""}"><div><p class="vw">${eng(w.en)}<span>${esc(w.ko)}</span></p>${vEx(w)}</div>${sayBtn(wsay(w.en)+". "+w.ex)}<button data-vk="${n}" aria-pressed="${o}">알아요</button></li>`}).join("")}</ul></div>`};
 /* 단어 진단: 500개씩 열 구간에서 다섯 개씩 묻는다. 두 구간을 이어서 거의 모르면 멈춘다 */
 const DN=5, dAsk=()=>{const D=S.D,w=D.q[D.i],o=[w];for(const x of mix(VW.slice(D.b*500,D.b*500+500)))if(o.length<4&&!o.some(y=>clash(x,y)))o.push(x);D.o=mix(o).map(x=>[x.ko,x===w])};
@@ -10374,24 +10726,25 @@ const viewReview=()=>{const q=due(),id=q.find(k=>!S.again.includes(k))||q[0];if(
   if(id&&S.rn>=RN)return `<section class="sec"><div class="w"><h2>${RN}장을 복습했습니다</h2><p class="note">남은 카드는 ${q.length}장입니다. 한꺼번에 다 하지 않아도 됩니다. 남은 카드는 내일도 그대로 있고, 틀린 것과 오래 밀린 것부터 나옵니다.</p><div class="row"><button class="main" data-a="rmore">${Math.min(RN,q.length)}장 더 하기</button><button data-go="today">오늘은 여기까지</button></div></div></section>`;
   if(!id)return `<section class="sec"><div class="w"><h2>오늘 복습을 마쳤습니다</h2>${nextDue()}<p class="note">회화를 마친 문장과 문제와 게임에서 틀린 단어, 문장이 다음 날부터 1일, 3일, 7일, 14일, 30일 간격으로 다시 나옵니다. 지금까지 모은 카드는 ${Object.keys(st.cards).length}개입니다.</p><div class="row"><button class="main" data-go="${on(nextL())}">이어서 배우기</button></div></div></section>`;
   const c=cardOf(id);
-  return `<section class="sec"><div class="w"><h2>남은 카드 ${q.length}개</h2>${q.length>RN||S.rn?`<p class="note">이번 묶음 ${(S.rn||0)+1} / ${Math.min(RN,(S.rn||0)+q.length)}</p>`:""}${opts()}<div class="flash"><p class="note">${c.l.v?"필수 단어 ":""}${esc(c.l.ko)}</p>${pcOf(c)}${rvCue(id,c)}<b>${esc(c.ko)}</b>${S.show?`<div>${enBlock(c.en)}</div>${vEx(c,1)}`:`<p class="note">영어로 소리 내어 말한 다음 확인하세요.</p>`}</div>
+  return `<section class="sec"><div class="w"><h2>남은 카드 ${q.length}개</h2>${q.length>RN||S.rn?`<p class="note">이번 묶음 ${(S.rn||0)+1} / ${Math.min(RN,(S.rn||0)+q.length)}</p>`:""}${opts()}<div class="flash"><p class="note">${c.l.v?crs(c.l).name+" · ":""}${esc(c.l.ko)}</p>${pcOf(c)}${rvCue(id,c)}<b>${esc(c.ko)}</b>${S.show?`<div>${enBlock(c.en)}</div>${vEx(c,1)}`:`<p class="note">영어로 소리 내어 말한 다음 확인하세요.</p>`}</div>
   <div class="row">${S.show?`<button data-g="0">다시</button><button data-g="1" class="main">떠올렸어요</button><button data-g="2">쉬웠어요</button><button data-say="${esc(wsay(c.en))}">듣기</button>`:`<button class="main" data-a="flip">영어 확인</button>`}</div></div></section>`};
 
+const WN=40; // 단어장은 마흔 개씩 편다
 const wordRows=()=>{const q=find(S.q),all=(q?[...LESSONS,...XSTEP]:LESSONS).flatMap(l=>l.words.map(w=>({...w,l})));if(q)all.push(...VW.filter(w=>!VAPP.has(w.en.toLowerCase())));
   const sc=w=>{const e=find(w.en),k=bits(w.ko).map(find);return e===q||k.includes(q)?0:e.startsWith(q)||k.some(x=>x.startsWith(q))?1:(e+"|"+find(w.ko)).includes(q)?2:3},seen=new Set();
-  const r=!q?all:all.filter(w=>find(w.en+"|"+w.ko+"|"+w.l.ko).includes(q)).filter(w=>{const k=find(w.en+"|"+w.ko);return !seen.has(k)&&seen.add(k)}).map(w=>[sc(w),w]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  return r.length?`<ul class="list pw">${(q?r.slice(0,100):r.filter(w=>w.l.part===part())).map(wRow).join("")}</ul>${q&&r.length>100?`<p class="note">${r.length}개 가운데 100개만 보입니다. 더 길게 적으면 좁혀집니다.</p>`:""}`:`<p class="note">찾는 단어가 없습니다. 다른 말로 검색해 보세요.</p>`};
+  let r=!q?all:all.filter(w=>find(w.en+"|"+w.ko+"|"+w.l.ko).includes(q)).filter(w=>{const k=find(w.en+"|"+w.ko);return !seen.has(k)&&seen.add(k)}).map(w=>[sc(w),w]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  return r.length?`<ul class="list pw">${(q?r.slice(0,100):(r=r.filter(w=>w.l.part===part())).slice(0,S.wn||WN)).map(wRow).join("")}</ul>${!q&&r.length>(S.wn||WN)?`<div class="end"><button data-a="wmore">${Math.min(WN,r.length-(S.wn||WN))}개 더 보기 (${S.wn||WN} / ${r.length})</button></div>`:""}${q&&r.length>100?`<p class="note">${r.length}개 가운데 100개만 보입니다. 더 길게 적으면 좁혀집니다.</p>`:""}`:`<p class="note">찾는 단어가 없습니다. 다른 말로 검색해 보세요.</p>`};
 const WART=[["flash","#ffcbdb","#3a0d1e","깜빡이","단어와 뜻이 저절로 번갈아 나옵니다.",'<rect x="3" y="14" width="44" height="40" rx="10" fill="#fff" transform="rotate(-7 25 34)"/><rect x="24" y="6" width="48" height="42" rx="10" fill="#f2492f"/><path d="M51 12 38 30h10l-4 13 14-19H48z" fill="#fff"/>'],
   ["step","#2340e8","#fff","단계별로 외우기","",'<rect y="42" width="13" height="14" rx="4" fill="#fff"/><rect x="16" y="33" width="13" height="23" rx="4" fill="#fff"/><rect x="32" y="23" width="13" height="33" rx="4" fill="#fff"/><rect x="48" y="13" width="13" height="43" rx="4" fill="#fff"/><rect x="64" y="2" width="12" height="54" rx="4" fill="#ffcbdb"/>']];
 const viewWords=()=>{const a=nextL(),g=group(a),l=[...g.slice(g.indexOf(a)),...g].find(x=>!did(x.id,"w"))||a,k=AW.filter(w=>st.words[w.id]?.r===3).length;
-  return `<section class="sec"><div class="w"><h2>단어 외우기</h2>${vCard()}<h3 class="lh">챕터 단어</h3><p class="note">외운 단어 ${k} / ${AW.length}. 세 번 이어서 맞히면 외운 단어가 됩니다.</p><div class="bar"><i style="width:${100*k/AW.length}%"></i></div>
+  return `<section class="sec"><div class="w"><h2>단어 외우기</h2><div class="vcs">${COURSE.map(vCard).join("")}</div><h3 class="lh">챕터 단어</h3><p class="note">외운 단어 ${k} / ${AW.length}. 세 번 이어서 맞히면 외운 단어가 됩니다.</p><div class="bar"><i style="width:${100*k/AW.length}%"></i></div>
   <div class="gg">${WART.map(([h,c,t,n,d,s])=>`<button data-go="${h==="step"?"w-"+l.id:h}" style="--c:${c};--t:${t}"><svg viewBox="0 0 76 58" aria-hidden="true">${s}</svg><b>${n}</b><small>${d||`${l.no}. ${esc(l.ko)}`}</small></button>`).join("")}</div>
   <h3 class="lh">단어장</h3><div class="row"><input type="text" id="q" value="${esc(S.q)}" placeholder="한국어나 영어로 검색" aria-label="단어 검색"></div><div style="margin-top:14px">${tabs()}</div><div id="wr">${wordRows()}</div></div></section>`};
 
 /* ---------- 설정: 기록 옮기기, 앱 업데이트와 백업 ---------- */
 const nat=(f,...a)=>{try{return JSON.parse(window.KaiwaApp[f](...a))}catch{return null}};
 let updNew=false,updAsk=false;
-const updOk=()=>["today","words","voc","more"].includes(S.view);
+const updOk=()=>["today","words",...CIDS,"more"].includes(S.view);
 const pack=()=>JSON.stringify({app:"english-kaiwa",v:1,st});
 const take=t=>{try{const x=JSON.parse(t),d=x?.st||x;if(!d||typeof d!=="object"||!d.cards&&!d.done)throw 0;st=merge(st,d);save();toast("기록을 합쳤습니다.");draw()}catch{toast("기록을 읽지 못했습니다. 복사한 글 전체를 붙여 넣었는지 확인하세요.")}};
 const TESTM="Nice to *meet you.";
@@ -10409,13 +10762,13 @@ if(APP){window.__note=m=>{if(m.startsWith("마이크를 쓸 수")){dOff=false;mi
   window.__upd=r=>{const q=updAsk;updAsk=false;if(r==="new"){updNew=true;if(updOk())return location.reload();return toast("새 내용을 받았습니다. 배우기 화면으로 가면 바뀝니다.")}
     if(q)toast(r==="same"?"이미 최신입니다.":r==="app"?"새 앱을 설치해야 받을 수 있는 내용입니다.":"확인하지 못했습니다. 인터넷 연결을 확인하세요.");if(S.view==="more")draw()};
   window.__file=(t,k)=>{if(k==="text")take(t);else{toast(k==="saved"?"백업했습니다.":"파일을 읽거나 쓰지 못했습니다.");if(S.view==="more")draw()}}}
-G=GAME({vSec:s=>VW.slice(s*100,s*100+100),vRange,vNow:()=>vNow()/10|0,met,noteS,esc,plain,eng,mix,clash,note,pcOf,wsay,speak,hush,sayBtn,dayKey,toast,tabs,part,today,save,S,st:()=>st,draw:()=>draw()});
+G=GAME({vSec:s=>VW.slice(s*100,s*100+100),vSecs:k=>COURSE.map(c=>[c.name,[...new Set([...(c.a?c.lv.map(x=>x[1]/10):[vNow()/10|0]),...(k>=c.a/10&&k<c.z/10?[k]:[])])].map(s=>[s,vSecName(s)])]),met,noteS,esc,plain,eng,mix,clash,note,pcOf,wsay,speak,hush,sayBtn,dayKey,toast,tabs,part,today,save,S,st:()=>st,draw:()=>draw()});
 
 const draw=()=>{const f=document.activeElement?.id==="say";
   document.body.classList.toggle("nostress",!st.opt.stress);const z=SIZE[st.opt.size-1]?.[2]||1;document.body.style.setProperty("--z",z);document.body.classList.toggle("z3",z>1.2);document.body.classList.toggle("focus",S.view==="talk"||S.view==="learn"||S.view==="play"&&G.on()||S.view==="flash"||S.view==="vt"||S.view==="exam"&&!!X);
   if(S.view==="talk"&&S.mode==="pick")choices();
-  app.innerHTML={today:viewToday,learn:viewLearn,talk:viewTalk,review:viewReview,words:viewWords,voc:viewVoc,vt:viewVt,flash:viewFlash,exam:viewX,play:G.view,more:viewMore}[S.view]();
-  document.querySelectorAll(".top nav a,.gear").forEach(a=>!a.closest(".steps")&&a.hash==="#"+({learn:by(S.id)?.v?"words":"today",talk:"today",flash:"words",voc:"words",vt:"words"}[S.view]||S.view)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  app.innerHTML={today:viewToday,learn:viewLearn,talk:viewTalk,review:viewReview,words:viewWords,vt:viewVt,flash:viewFlash,exam:viewX,play:G.view,more:viewMore,...Object.fromEntries(CIDS.map(c=>[c,viewVoc]))}[S.view]();
+  document.querySelectorAll(".top nav a,.gear").forEach(a=>!a.closest(".steps")&&a.hash==="#"+({learn:by(S.id)?.v?"words":"today",talk:"today",flash:"words",vt:"words"}[S.view]||(CIDS.includes(S.view)?"words":S.view))?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   if(f||S.kbv&&!engine())$("#say")?.focus();paint()};
 const choices=()=>{const l=lesson(),k=l.lines[S.i]?S.i:-1;if(k<0||S.pickFor===l.id+k)return;S.pickFor=l.id+k;
   const o=l.lines.map((x,j)=>j).filter(j=>l.lines[j].me&&j!==k).sort(()=>Math.random()-.5).slice(0,2);S.pick=[k,...o].sort(()=>Math.random()-.5)};
@@ -10601,8 +10954,8 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
   else if(d.xk){st.opt.xk=d.xk;S.xl=null;save();draw();app.querySelector(`[data-xk="${d.xk}"]`)?.focus({preventScroll:true})}
   else if(d.xl!=null){S.xl=+d.xl;draw();app.querySelector(`[data-xl="${d.xl}"]`)?.focus({preventScroll:true})}
   else if(d.road!=null){st.opt.road=d.road==="1";save();draw();app.querySelector(`[data-road="${d.road}"]`)?.focus({preventScroll:true})}
-  else if(d.part!=null){S.part=+d.part;S.q="";S.scope="";draw();app.querySelector(`[data-part="${d.part}"]`)?.focus({preventScroll:true})}
-  else if(d.done&&by(S.id).v){mark(S.id,"w");go(VL[by(S.id).v]?"w-"+VL[by(S.id).v].id:"voc")}
+  else if(d.part!=null){S.part=+d.part;S.wn=0;S.q="";S.scope="";draw();app.querySelector(`[data-part="${d.part}"]`)?.focus({preventScroll:true})}
+  else if(d.done&&by(S.id).v){mark(S.id,"w");const l=by(S.id),n=nextV(l);go(n?"w-"+n.id:crs(l).id)}
   else if(d.done){mark(S.id,d.done);const l=by(S.id),n=!l.x&&st.opt.track===d.done&&nextIn(l);go(n?d.done+"-"+n.id:goS(l,d.done==="w"?"g":l.x?"x":"s"))}
   else if(d.track!=null){st.opt.track=d.track;save();draw();app.querySelector(`[data-track="${d.track}"]`)?.focus({preventScroll:true})}
   else if(d.c!=null){const it=S.z.items[S.z.i];S.z.pick=+d.c;zDone(+d.c===it.a)}
@@ -10627,6 +10980,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
   else if(d.a==="fagain")fGo(S.F.no);
   else if(d.a==="hpause"){if(S.hr){S.hr=0;hush();draw()}else hearRun()}
   else if(d.a==="hskip"){S.hr=0;hush();S.i=lesson().lines.length;endTalk();draw();down()}
+  else if(d.a==="wmore"){const n=S.wn||WN;S.wn=n+WN;$("#wr").innerHTML=wordRows();$("#wr").querySelectorAll("li")[n]?.querySelector("button")?.focus({preventScroll:true})}
   else if(d.a==="rmore"){S.rn=0;draw();scrollTo(0,0)}
   else if(d.a==="hide"){S.hide=!S.hide;draw()}
 
