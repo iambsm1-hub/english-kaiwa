@@ -6,7 +6,7 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const f of fs.readdirSync(root).filter(f => f.endsWith(".js"))) try { new vm.Script(fs.readFileSync(path.join(root, f), "utf8"), { filename: f }); } catch (e) { console.error(`${f}: 코드가 잘못됨\n${e.stack.split("\n").slice(0, 3).join("\n").slice(0, 300)}`); process.exit(1); }
 for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) try { new vm.Script(m[1], { filename: "index.html" }); } catch (e) { console.error("index.html: 코드가 잘못됨 " + e.message); process.exit(1); }
 const js = [...html.matchAll(/<script src="([\w.]+)"><\/script>/g)].map(m => m[1]).filter(f => f !== "game.js").map(f => fs.readFileSync(path.join(root, f), "utf8")).join("\n");
-const [LS, XS, VOC, PH] = new Function(js + ";return [LESSONS,XSTEP,VOC,PHRASE]")();
+const [LS, XS, VOC, PH, NW] = new Function(js + ";return [LESSONS,XSTEP,VOC,PHRASE,NEWS]")();
 const bad = [], plain = s => String(s ?? "").replace(/\*/g, ""), need = (ok, m) => ok || bad.push(m);
 const now = { words: {}, lines: {}, ex: {}, v: [...VOC, ...PH.w].map(x => x.w) };
 
@@ -22,6 +22,7 @@ for (const l of LS) for (const t of [l, l.two]) {
   need(t?.lines?.some(x => x.me) && t.lines.some(x => !x.me), `${l.id}: 대화가 없거나 한 사람만 말함`);
   now.lines[t.id] = t.lines.map(x => plain(x.en)); for (const x of t.lines) need(x.en && x.ko, `${t.id}: 대사 뜻이 없음 (${x.en})`);
 }
+const VER = /const VER="([^"]+)"/.exec(html)[1]; need(NW[0].v === VER && NW[0].items.length, `news.js의 맨 위가 ${VER}이 아님: 바뀐 내용을 적어야 함`);
 need(VOC.length === 5000, `필수 단어가 5,000개가 아님: ${VOC.length}`);
 need(PH.w.length === PH.t.length * 10, `생활 표현은 한 칸이 열 개여야 함: ${PH.t.length}칸 ${PH.w.length}개`);
 const seen = new Set(); for (const x of [...VOC, ...PH.w]) { need(x.w && x.ko && x.en && x.ek, `${x.w}: 빈칸이 있음`); need(!seen.has(x.w), `${x.w}: 두 번 나옴`); seen.add(x.w); }

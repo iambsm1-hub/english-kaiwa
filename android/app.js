@@ -7,7 +7,7 @@
     async speak(t, o) {
       const my = ++n, id = "u" + my;
       for (let i = 0; ; i++) {
-        const p = new Promise((ok, no) => wait[id] = { ok, no }), r = A.speak(t, o.rate || 1, id);
+        const p = new Promise((ok, no) => wait[id] = { ok, no }), r = A.say ? A.say(t, o.rate || 1, o.who === 1, id) : A.speak(t, o.rate || 1, id); // say는 앱 1.3부터: 대화에서 내 말은 다른 음성으로 읽는다
         if (r === "ok") return p;
         delete wait[id];
         if (r !== "wait" || i > 40) throw { code: "unavailable" };

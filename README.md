@@ -4,7 +4,7 @@
 
 **앱 설치:** 휴대전화에서 [english-kaiwa.apk](https://github.com/iambsm1-hub/english-kaiwa/raw/main/release/english-kaiwa.apk)를 받아 엽니다. 한 번 설치하면 새 내용은 앱을 열 때 자동으로 받습니다.
 
-- `index.html`: 학습 화면. `dialogs.js` 회화, `chapters.js` 챕터 순서와 단어·문법, `more.js` 챕터마다 더한 단어·두 번째 문법·응용 대화와 단어 그림, `plus.js` 뒤에 더한 챕터·단어·예문과 시험 학습 단계, `exam.js` 말하기 시험과 그림(`toeic.js` TOEIC Speaking 형식 6~20회 문제), `opic.js` OPIc 형식 20회 문제, `voca.js` 필수 단어 5,000개(자주 쓰는 순서, 뜻과 예문), `phrase.js` 생활 표현 300개(구동사와 관용 표현, 상황별 30칸), `game.js` 게임
+- `index.html`: 학습 화면. `dialogs.js` 회화, `chapters.js` 챕터 순서와 단어·문법, `more.js` 챕터마다 더한 단어·두 번째 문법·응용 대화와 단어 그림, `plus.js` 뒤에 더한 챕터·단어·예문과 시험 학습 단계, `exam.js` 말하기 시험과 그림(`toeic.js` TOEIC Speaking 형식 6~20회 문제), `opic.js` OPIc 형식 20회 문제, `voca.js` 필수 단어 5,000개(자주 쓰는 순서, 뜻과 예문), `phrase.js` 생활 표현 300개(구동사와 관용 표현, 상황별 30칸), `game.js` 게임, `news.js` 바뀐 내용 창에 나오는 글
 - `android/`: 앱 소스. `check.js`는 올리기 전 내용 검사, `ids.json`은 지난번에 올린 단어와 문장의 순서
 - `release/`: 앱이 내려받는 파일. `update.json`(번호와 검사값), `app.html`(학습 화면), `english-kaiwa.apk`(설치 파일)
 
@@ -12,7 +12,7 @@
 
 ## 내용만 고칠 때 (앱에 자동 반영)
 
-1. 고친 뒤 `index.html`의 `VER`와 `BUILD`를 올립니다. `BUILD`가 커져야 앱이 새 내용으로 봅니다.
+1. 고친 뒤 `index.html`의 `VER`와 `BUILD`를 올리고, `news.js` 맨 위에 같은 버전으로 바뀐 내용을 적습니다. 사용자가 새 버전을 처음 열 때 창으로 나옵니다. `BUILD`가 커져야 앱이 새 내용으로 봅니다.
 2. `bash android/release.sh`를 실행합니다. 서명 열쇠는 필요 없습니다. 먼저 내용 검사(`android/check.js`, Node.js 필요)가 돌아가, 코드 오류, 빠진 뜻, 겹친 id, 바뀐 순서가 있으면 멈춥니다.
 3. `node android/smoke.js`로 모든 화면을 여러 폭과 글자 크기로 열어 오류, 넘침, 가려짐이 없는지 봅니다(Playwright 필요).
 4. `main`에 올립니다.

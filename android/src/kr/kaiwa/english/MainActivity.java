@@ -178,6 +178,22 @@ public class MainActivity extends Activity {
     }}).start();
   }
 
+  private android.speech.tts.Voice main, second; // 상대 음성과 내 음성
+  /** 기기에 이미 설치된 다른 미국 영어 음성. 남자 목소리로 알려진 것을 먼저 고른다. */
+  private android.speech.tts.Voice other() {
+    android.speech.tts.Voice best = null;
+    int top = -1;
+    java.util.Set<android.speech.tts.Voice> all = tts.getVoices();
+    if (all == null) return null;
+    for (android.speech.tts.Voice v : all) {
+      if (v.getName().equals(main.getName()) || v.isNetworkConnectionRequired() || !v.getLocale().getLanguage().equals("en")
+        || v.getFeatures() != null && v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
+      int p = (v.getLocale().getCountry().equals("US") ? 2 : 0) + (v.getName().matches(".*-x-(iom|iol|tpd)-.*") ? 4 : 0) + (v.getName().endsWith("language") ? 0 : 1);
+      if (p > top || p == top && v.getName().compareTo(best.getName()) < 0) { top = p; best = v; }
+    }
+    return best;
+  }
+
   private class Bridge {
     @JavascriptInterface public String backup(String cmd, String data) { return MainActivity.this.backup(cmd, data); }
     /** 화면에 펼칠 내용: 내려받은 새 내용 또는 앱에 든 내용. */
@@ -197,6 +213,20 @@ public class MainActivity extends Activity {
       tts.setSpeechRate(rate);
       return tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) == TextToSpeech.SUCCESS ? "ok" : "none";
     }
+    /** 대화용. me가 참이면 다른 음성으로 읽고, 음성이 하나뿐이면 낮은 소리로 읽는다. */
+    @JavascriptInterface public String say(String text, float rate, boolean me, String id) {
+      if (ttsState != 1) return ttsState == 0 ? "wait" : "none";
+      try {
+        if (main == null) { main = tts.getVoice(); second = other(); }
+        if (main != null && second != null) tts.setVoice(me ? second : main);
+        tts.setPitch(!me ? 1f : second != null ? 0.95f : 0.75f);
+      } catch (RuntimeException e) { second = null; } // 음성 목록을 못 읽는 기기에서는 기본 음성으로 읽는다
+      return speak(text, rate, id);
+    }
+    /** 듣거나 시험을 보는 동안 화면을 켜 둔다. */
+    @JavascriptInterface public void awake(final boolean on) { ui.post(new Runnable() { @Override public void run() {
+      if (on) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    } }); }
     @JavascriptInterface public void hush() { if (tts != null) tts.stop(); }
     @JavascriptInterface public void listen() { listenFor(""); }
     @JavascriptInterface public void listenFor(final String hint) { ui.post(new Runnable() { @Override public void run() { startListening(hint); } }); }
