@@ -23,6 +23,7 @@ for (const l of LS) for (const t of [l, l.two]) {
   now.lines[t.id] = t.lines.map(x => plain(x.en)); for (const x of t.lines) need(x.en && x.ko, `${t.id}: 대사 뜻이 없음 (${x.en})`);
 }
 const VER = /const VER="([^"]+)"/.exec(html)[1]; need(NW[0].v === VER && NW[0].items.length, `news.js의 맨 위가 ${VER}이 아님: 바뀐 내용을 적어야 함`);
+for (const n of NW) for (const [t, m, go] of n.items) need(t && m && (!go || !/^[wgqs]-/.test(go) || ids.has(go.slice(2))), `news.js ${n.v}: 열어 볼 화면이 없음 (${go})`);
 need(VOC.length === 5000, `필수 단어가 5,000개가 아님: ${VOC.length}`);
 need(PH.w.length === PH.t.length * 10, `생활 표현은 한 칸이 열 개여야 함: ${PH.t.length}칸 ${PH.w.length}개`);
 const seen = new Set(); for (const x of [...VOC, ...PH.w]) { need(x.w && x.ko && x.en && x.ek, `${x.w}: 빈칸이 있음`); need(!seen.has(x.w), `${x.w}: 두 번 나옴`); seen.add(x.w); }

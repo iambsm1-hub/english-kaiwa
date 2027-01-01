@@ -442,6 +442,187 @@ e She's *quiet, whereas her sister is *loud.|그녀는 조용한 반면 언니�
 e I'm used to getting up *early.|일찍 일어나는 데 익숙해요.
 e Are you used to the *weather yet?|이제 날씨에 익숙해졌어요?
 e *Koreans use metal chopsticks, whereas the *Japanese use wooden ones.|한국인은 쇠젓가락을 쓰는 반면 일본인은 나무젓가락을 써요.
+# border|2여행·음식|I'm Here on Vacation|입국 심사 받기|심사관|공항 입국 심사관|비행기에서 내려 입국 심사대 앞에 섰습니다.|2
+A Good *morning. May I see your *passport?|안녕하세요. 여권 좀 보여 주시겠어요?
+B *Sure. Here you *are.|네, 여기 있습니다.
+A What's the *purpose of your visit?|방문 목적이 무엇입니까?
+B I'm here on *vacation.|휴가로 왔습니다.
+A How *long will you be staying?|얼마나 머무르실 예정입니까?
+B For *ten days. I leave on the *twentieth.|열흘이요. 20일에 떠납니다.
+A Where will you be *staying?|어디에 묵으실 겁니까?
+B At the *Park Hotel, near the *station.|역 근처 파크 호텔이요.
+T 짧고 정확하게 답하면 됩니다. 못 알아들었으면 "Sorry, could you say that again?"이라고 다시 묻습니다.
+D 세관에서 답하기|짐을 찾은 뒤 세관 직원이 가방에 대해 묻습니다.
+a Do you have anything to *declare?|신고할 물건이 있습니까?
+b *No, just *clothes and some *gifts.|아니요, 옷이랑 선물 조금뿐이에요.
+a Are you carrying any *food?|음식을 가지고 계십니까?
+b *Yes, I have some dried *seaweed.|네, 말린 김이 조금 있어요.
+a Could you *open your bag, please?|가방을 열어 주시겠어요?
+b *Of course. It's in the *side pocket.|그럼요. 옆 주머니에 있어요.
+a That's *fine. Enjoy your *stay.|괜찮습니다. 즐겁게 지내세요.
+W immigration=입국 심사=🛂;passport=여권=📘;visa=비자=📄;purpose=목적=🎯;vacation=휴가=🏖️;business trip=출장=💼;declare=신고하다=📝;customs=세관=🛃;officer=심사관, 담당 직원=👮;fingerprint=지문=👆;return ticket=돌아가는 표=🎫;baggage claim=짐 찾는 곳=🧳;arrival card=입국 신고서=📋;relative=친척=👪;stay=머무르다=🏨;foreigner=외국인=🌍
+G 온 이유 말하기: I'm here on ~, to ~|I'm here on + vacation / business   ·   I'm here to + 동사원형|휴가나 출장이면 on, 하려는 일을 말할 때는 to를 씁니다. 관광은 for sightseeing이라고 합니다.
+X I'm here for visit my friend.|I'm here to visit my friend.
+E I'm here on *business.|출장으로 왔습니다.
+E I'm here to visit my *sister.|언니를 만나러 왔습니다.
+E I'm here for *sightseeing.|관광하러 왔습니다.
+E She's here to *study English.|그녀는 영어를 공부하러 왔어요.
+g 머무는 예정 말하기: I'll be staying|I'll be staying + for 기간 / at 장소 / with 사람|이미 정해진 일정을 부드럽게 말할 때 will be -ing를 씁니다. 기간 앞에는 for가 옵니다.
+x I'll be staying during ten days.|I'll be staying for ten days.
+e I'll be staying for *two weeks.|2주 동안 머무를 거예요.
+e I'll be staying at a *hotel downtown.|시내 호텔에 묵을 거예요.
+e I'll be staying with a *friend.|친구 집에 묵을 거예요.
+e How long will you be *staying?|얼마나 머무르실 건가요?
+# sim|2쇼핑|I Need a SIM Card|휴대전화 유심 개통하기|직원|통신사 매장 직원|여행지에 도착해 휴대전화를 쓰려고 합니다.|2
+A *Hi there. What can I *do for you?|안녕하세요. 무엇을 도와드릴까요?
+B I need a *SIM card for my *phone.|휴대전화에 넣을 유심이 필요해요.
+A How *long are you staying?|얼마나 계세요?
+B *Two weeks. I need a lot of *data.|2주요. 데이터가 많이 필요해요.
+A This plan comes with *twenty gigabytes.|이 요금제는 20기가바이트가 들어 있어요.
+B Does it include *calls, too?|통화도 포함돼요?
+A *Yes, local calls are *free.|네, 국내 통화는 무료예요.
+B *Great. I'll *take it.|좋아요. 그걸로 할게요.
+T 요금제는 plan이라고 합니다. "20기가바이트가 들어 있다"는 comes with로 말합니다.
+D 인터넷이 안 될 때|유심을 넣었는데 인터넷이 되지 않아 다시 왔습니다.
+b *Excuse me. My *data isn't working.|실례합니다. 데이터가 안 돼요.
+a Let me *see. Did you *restart your phone?|한번 볼게요. 전화기를 껐다 켜 보셨어요?
+b *Yes, twice. There's still no *signal.|네, 두 번이요. 아직도 신호가 없어요.
+a *Ah, you need to turn on *roaming here.|아, 여기서 로밍을 켜셔야 해요.
+b Oh, *now it works! What happens if I run *out of data?|오, 이제 돼요! 데이터를 다 쓰면 어떻게 돼요?
+a You can *add more in the *app.|앱에서 더 충전하시면 돼요.
+W SIM card=유심 카드=📶;plan=요금제, 계획=📋;data=데이터=📊;signal=신호=📡;roaming=로밍=🌐;prepaid=선불의=💵;contract=계약=✍️;local call=국내 통화=📞;text message=문자 메시지=💬;activate=개통하다, 켜다=✅;restart=다시 켜다=🔄;unlock=잠금을 풀다=🔓;include=포함하다=🧺;unlimited=무제한의=♾️;settings=설정=⚙️;top up=충전하다=🔋
+G 무엇이 들어 있나요: come with ~|상품 + comes with + 딸려 오는 것|물건이나 요금제에 함께 들어 있는 것을 말합니다. 주어가 하나이면 comes로 바뀝니다.
+X This plan is come with free calls.|This plan comes with free calls.
+E This plan comes with free *texts.|이 요금제에는 무료 문자가 들어 있어요.
+E Does it come with a *charger?|충전기도 같이 줘요?
+E The *room comes with *breakfast.|그 방은 아침 식사가 포함돼 있어요.
+E It doesn't come with *batteries.|건전지는 들어 있지 않아요.
+g 다 떨어졌어요: run out of ~|run out of + 떨어진 것|쓰던 것이 다 없어졌을 때 씁니다. 지금 거의 없어지는 중이면 I'm running out of라고 합니다.
+x I ran out data.|I ran out of data.
+e I ran out of *data.|데이터를 다 썼어요.
+e We're running out of *time.|시간이 얼마 안 남았어요.
+e My *phone ran out of *battery.|전화기 배터리가 다 됐어요.
+e Don't run out of *water.|물이 떨어지지 않게 하세요.
+# emergency|2일상|Please Send an Ambulance|응급 상황 신고하기|상황실|응급 전화 상담원|길에서 쓰러진 사람을 보고 응급 전화를 걸었습니다.|2
+A *Emergency services. What's your *location?|응급 센터입니다. 위치가 어디십니까?
+B I'm at *Green Park, by the main *gate.|그린 공원 정문 옆이에요.
+A What *happened?|무슨 일입니까?
+B A man has *fallen. He isn't *moving.|남자분이 쓰러졌어요. 움직이지 않아요.
+A Is he *breathing?|숨을 쉬고 있습니까?
+B *Yes, but he's *bleeding.|네, 그런데 피를 흘리고 있어요.
+A An *ambulance is on the way. Stay on the *line.|구급차가 가고 있습니다. 전화를 끊지 마세요.
+B *OK. Please *hurry.|네. 빨리 와 주세요.
+T 위치를 가장 먼저 말합니다. 미국은 911, 영국은 999, 유럽 연합은 112로 겁니다. 여행 전에 그 나라 번호를 확인하세요.
+D 도둑맞은 일 신고하기|경찰서에 가서 가방을 도둑맞았다고 말합니다.
+b I'd like to *report a *theft.|도난 신고를 하고 싶어요.
+a What was *stolen?|무엇을 도둑맞았습니까?
+b My *bag was stolen on the *subway.|지하철에서 가방을 도둑맞았어요.
+a Did you *see the person?|그 사람을 보셨습니까?
+b *No. I need a police *report for my *insurance.|아니요. 보험 때문에 경찰 신고서가 필요해요.
+a *Certainly. Please fill out this *form.|알겠습니다. 이 양식을 써 주세요.
+W emergency=응급 상황=🚨;ambulance=구급차=🚑;police=경찰=🚓;fire=불, 화재=🔥;accident=사고=💥;location=위치=📍;bleed=피가 나다=🩸;unconscious=의식이 없는=😵;hurt=다친, 아프다=🤕;rescue=구조하다=🛟;steal=훔치다=🦹;thief=도둑=🦹;report=신고하다, 보고서=📝;hurry=서두르다=🏃;calm=침착한=😌;first aid=응급 처치=⛑️
+G 방금 일어난 일: has fallen, has happened|사람 / 일 + has + 과거분사|방금 일어나서 지금도 영향이 있는 일은 has + 과거분사로 말합니다. 신고할 때 자주 씁니다.
+X There have been an accident.|There has been an accident.
+E There has been an *accident.|사고가 났어요.
+E Someone has *fallen on the *stairs.|누가 계단에서 넘어졌어요.
+E My *friend has *fainted.|친구가 기절했어요.
+E A *fire has *started in the kitchen.|부엌에 불이 났어요.
+g 당했어요: was stolen, was hit|당한 것 + was / were + 과거분사|누가 했는지 모르거나 중요하지 않을 때 씁니다. 도둑맞은 물건이 주어가 됩니다.
+x I was stolen my bag.|My bag was stolen.
+e My *wallet was *stolen.|지갑을 도둑맞았어요.
+e He was *hit by a *bike.|그는 자전거에 치였어요.
+e The *window was *broken.|창문이 깨져 있었어요.
+e *Nobody was *hurt.|다친 사람은 없어요.
+# gym|2취미|I'd Like to Sign Up|헬스장 등록하기|트레이너|동네 헬스장 트레이너|운동을 시작하려고 헬스장에 왔습니다.|3
+A *Welcome! Have you been to a *gym before?|어서 오세요! 헬스장에 다녀 보신 적 있으세요?
+B *Not really. I'd like to sign *up, but I'm a *beginner.|별로요. 등록하고 싶은데 초보예요.
+A No *problem. How *often do you want to come?|괜찮아요. 얼마나 자주 오고 싶으세요?
+B About *three times a *week, after work.|일주일에 세 번쯤, 퇴근하고요.
+A Then the *monthly membership is *best.|그럼 월 회원권이 가장 좋아요.
+B Is there a *joining fee?|가입비가 있나요?
+A *Not this month. And the first *lesson is free.|이번 달은 없어요. 첫 수업도 무료예요.
+B *Perfect. Can I start *today?|잘됐네요. 오늘 시작해도 되나요?
+T "일주일에 세 번"은 three times a week입니다. a가 "~마다"라는 뜻을 합니다.
+D 기구 쓰는 법 묻기|처음 보는 운동 기구 앞에서 트레이너를 불렀습니다.
+b Could you show me *how to use this *machine?|이 기구 쓰는 법 좀 보여 주시겠어요?
+a *Sure. Sit *down and keep your back *straight.|그럼요. 앉아서 허리를 곧게 펴세요.
+b Like *this? It feels a bit *heavy.|이렇게요? 조금 무거운 것 같아요.
+a Let's *lower the weight. *Breathe out as you push.|무게를 줄이죠. 밀면서 숨을 내쉬세요.
+b *Much better. How many should I *do?|훨씬 낫네요. 몇 번 해야 해요?
+a *Three sets of *ten. Don't forget to *stretch after.|열 번씩 세 세트요. 끝나고 스트레칭하는 것 잊지 마세요.
+W membership=회원권=💳;beginner=초보자=🔰;trainer=트레이너=🧑‍🏫;locker=사물함=🔐;treadmill=러닝머신=🏃;weight=무게, 체중=🏋️;muscle=근육=💪;stretch=스트레칭하다=🧘;warm up=준비 운동을 하다=🔥;push-up=팔 굽혀 펴기=🤸;sweat=땀, 땀 흘리다=💦;towel=수건=🧻;joining fee=가입비=💵;set=세트, 묶음=🔢;straight=곧은, 똑바로=📏;sore=근육이 아픈=😣
+G 하려고 해요, 잊지 마세요: try to, forget to|try to / forget to / decide to + 동사원형|노력, 결심, 깜빡한 일을 말하는 동사 뒤에는 to + 동사를 씁니다. 안 하려고 할 때는 try not to입니다.
+X Don't forget stretch after.|Don't forget to stretch after.
+E I try to *walk every *day.|매일 걸으려고 해요.
+E Don't forget to drink *water.|물 마시는 것 잊지 마세요.
+E I *decided to *start today.|오늘 시작하기로 했어요.
+E I'm trying not to eat *late at night.|밤늦게 안 먹으려고 하고 있어요.
+g 하는 법 묻기: how to ~|show me / know / learn + how to + 동사원형|방법을 묻거나 배울 때 씁니다. how to 뒤에는 동사를 그대로 둡니다.
+x Show me how use this.|Show me how to use this.
+e Do you know how to *use it?|이거 쓰는 법 아세요?
+e I'm learning how to *swim.|수영하는 법을 배우고 있어요.
+e Can you show me how to *stretch?|스트레칭하는 법을 보여 주실래요?
+e I don't know how to *cancel.|취소하는 법을 모르겠어요.
+# school|3일상|How Is She Doing in Class?|아이 학교 상담하기|선생님|아이의 담임 선생님|외국 학교에 다니는 딸의 학부모 상담 날입니다.|4
+A *Thank you for coming. Please, have a *seat.|와 주셔서 감사합니다. 앉으세요.
+B Thank you for your *time. How is she *doing in class?|시간 내 주셔서 감사합니다. 수업 시간에 어떻게 지내나요?
+A She's *bright, and she gets *along with everyone.|똑똑하고 모두와 잘 지내요.
+B I'm *glad to hear that. Is she having *trouble with anything?|다행이네요. 힘들어하는 것은 없나요?
+A She seems *nervous about speaking in front of the *class.|반 친구들 앞에서 말하는 것을 긴장하는 것 같아요.
+B I *see. Is there anything we can do at *home?|그렇군요. 집에서 할 수 있는 일이 있을까요?
+A *Yes. Let her read *aloud for ten minutes a day.|네. 하루 10분씩 소리 내어 읽게 해 주세요.
+B We'll *start tonight. Thank you for the *advice.|오늘 밤부터 해 볼게요. 조언 감사합니다.
+T 걱정을 말할 때 seem을 쓰면 단정하지 않아 부드럽습니다. "She is nervous"보다 "She seems nervous"가 조심스러운 말입니다.
+D 결석 알리기|아이가 아파서 학교에 전화했습니다.
+b *Hello, this is *Mina's mother. She won't be in school *today.|안녕하세요, 미나 엄마예요. 미나가 오늘 학교에 못 가요.
+a I'm *sorry to hear that. Is she *ill?|안타깝네요. 아픈가요?
+b *Yes, she has a *fever. She might be out *tomorrow as well.|네, 열이 나요. 내일도 못 갈 수 있어요.
+a *Understood. Do you need her *homework?|알겠습니다. 숙제가 필요하세요?
+b *Please. I don't want her to fall *behind.|부탁드려요. 뒤처지지 않았으면 해서요.
+a I'll *email it this afternoon. I hope she feels *better soon.|오늘 오후에 이메일로 보낼게요. 빨리 낫기를 바랍니다.
+W grade=성적, 학년=💯;behavior=행동, 태도=🙋;classmate=반 친구=👫;attendance=출석=✅;absent=결석한=🛏️;report card=성적표=📄;strength=강점=💪;weakness=약점=🩹;shy=수줍은=🙈;encourage=격려하다=📣;improve=나아지다=📈;concentrate=집중하다=🧠;field trip=현장 학습=🚌;permission slip=동의서=📝;bully=괴롭히다=😠;fall behind=뒤처지다=🐢
+G 하게 해 주다, 돕다: let, help|let + 사람 + 동사원형   ·   help + 사람 + 동사원형|let은 하게 해 주는 것, help는 도와주는 것입니다. 사람 뒤에 오는 동사에는 to나 -s를 붙이지 않습니다.
+X Let her to read aloud.|Let her read aloud.
+E Let him *try it by *himself.|그 애가 혼자 해 보게 두세요.
+E I help my son *do his *homework.|아들이 숙제하는 것을 도와줘요.
+E We don't let her use her *phone at *dinner.|저녁 먹을 때는 휴대전화를 못 쓰게 해요.
+E Reading *helps children *learn new words.|읽기는 아이들이 새 단어를 배우는 데 도움이 돼요.
+g 어려워하고 있어요: have trouble -ing|have trouble + -ing   ·   have trouble with + 명사|하기 힘든 일을 말할 때 씁니다. 동사는 -ing로, 과목이나 물건은 with로 잇습니다.
+x He has trouble to make friends.|He has trouble making friends.
+e He has trouble making *friends.|그 애는 친구 사귀는 것을 힘들어해요.
+e I'm having trouble *sleeping.|잠을 잘 못 자고 있어요.
+e She has trouble with *math.|그 애는 수학을 어려워해요.
+e Did you have trouble *finding us?|찾아오시기 힘들었나요?
+# noise|3일상|Would You Mind Turning It Down?|이웃과 소음 문제 풀기|이웃|윗집에 사는 이웃|밤마다 들리는 음악 소리 때문에 윗집 문을 두드렸습니다.|4
+A *Hi. Can I *help you?|안녕하세요. 무슨 일이세요?
+B *Hi, I live *downstairs. I'm sorry to *bother you.|안녕하세요, 아래층에 살아요. 귀찮게 해서 죄송해요.
+A *Not at all. Is something *wrong?|아니에요. 무슨 문제가 있나요?
+B I can hear your *music in my *bedroom at night.|밤에 제 침실까지 음악 소리가 들려요.
+A Oh, I'm *so sorry. I had no *idea.|아, 정말 죄송해요. 전혀 몰랐어요.
+B Would you mind turning it *down after *ten?|10시 이후에는 소리를 줄여 주시겠어요?
+A *Of course not. I'll use *headphones from now on.|그럼요. 이제부터 헤드폰을 쓸게요.
+B I really *appreciate it. Have a good *night.|정말 고맙습니다. 안녕히 주무세요.
+T Would you mind는 "꺼리시나요?"라는 뜻이라서, 들어줄 때는 "No, not at all." 또는 "Of course not."이라고 답합니다.
+D 내가 사과하는 쪽일 때|이웃이 우리 집 아이 소리 때문에 찾아왔습니다.
+a I *hate to complain, but it's been quite *loud upstairs.|불평하고 싶지 않지만 위층이 꽤 시끄러웠어요.
+b I'm really *sorry. My kids were *running around.|정말 죄송해요. 아이들이 뛰어다녔어요.
+a I *understand. It's just that I work *nights.|이해해요. 다만 제가 밤에 일을 해서요.
+b I didn't *realize. We'll put down a thick *rug.|몰랐어요. 두꺼운 깔개를 깔게요.
+a That would be *great. Thanks for being so *understanding.|그러면 좋겠네요. 이해해 주셔서 고마워요.
+b Please let me *know if it happens *again.|또 그러면 꼭 알려 주세요.
+W neighbor=이웃=🏘️;upstairs=위층에=⬆️;downstairs=아래층에=⬇️;loud=시끄러운=🔊;complain=불평하다=😤;bother=귀찮게 하다=🙄;thin wall=얇은 벽=🧱;turn down=줄이다, 거절하다=🔉;headphones=헤드폰=🎧;apologize=사과하다=🙇;rug=깔개=🟫;landlord=집주인=🧑‍💼;quiet hours=조용히 해야 하는 시간=🌙;renovation=집수리=🔨;considerate=배려하는=🤝;bark=짖다=🐕
+G 미안하다고 말하기: sorry to, for, about|sorry to + 동사   ·   sorry for + -ing   ·   sorry about + 명사|지금 하려는 일은 to, 이미 한 일은 for + -ing, 문제가 된 일은 about으로 잇습니다.
+X I'm sorry for make noise.|I'm sorry for making noise.
+E I'm sorry to *bother you.|귀찮게 해서 죄송해요.
+E I'm sorry for calling so *late.|너무 늦게 전화해서 죄송해요.
+E *Sorry about the *noise last night.|어젯밤 시끄러웠던 것 죄송해요.
+E I'm sorry to hear *that.|그 말을 들으니 안타깝네요.
+g 소리가 들려요: hear + 사람 + -ing|can hear / see + 누구 + -ing|지금 하고 있는 일이 들리거나 보일 때 씁니다. 사람 뒤에 -ing를 그대로 붙입니다.
+x I can hear them to talk.|I can hear them talking.
+e I can hear them *talking all *night.|그 사람들이 밤새 이야기하는 소리가 들려요.
+e I heard your *dog *barking.|그 집 개가 짖는 소리를 들었어요.
+e I saw someone *knocking on your *door.|누가 그 집 문을 두드리는 걸 봤어요.
+e Can you hear the *baby *crying?|아기 우는 소리 들려요?
 ! toa|0|t|끊어 읽기와 억양|1|준비 시간에는 쉼표와 마침표마다 끊을 자리를 눈으로 정하세요. 빨리 읽는 것보다 또렷하게 끝까지 읽는 편이 낫습니다.
 W welcome to=~에 오신 것을 환영합니다=👋;attention=주목, 안내 말씀=📢;customer=손님, 고객=🧑;available=이용할 수 있는=✅;located=위치한=📍;special=특별한=⭐;opening hours=영업시간=🕘;during=~ 동안=⏳;throughout=~ 내내=🔁;enjoy=즐기다=😊
 G 쉼표와 마침표에서 끊기|말 덩어리 / 말 덩어리 / 마침표에서 내리기|쉼표에서는 짧게, 마침표에서는 길게 쉽니다. 문장 끝은 소리를 내리고, 뜻이 이어지는 말은 한 번에 읽습니다.

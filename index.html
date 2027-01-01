@@ -147,7 +147,7 @@ body{zoom:var(--z,1)}.z3 .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.z3
 {
 /* ---------- 공통 도구 ---------- */
 // 내용을 고치면 둘 다 올린다. BUILD가 커져야 설치형 앱이 새 내용으로 본다
-const VER="5.0", BUILD=22;
+const VER="5.1", BUILD=23;
 const APP=!!window.KaiwaApp; // 설치형 앱으로 열렸는지
 document.documentElement.classList.toggle("app",APP);
 const PERM=APP?"휴대전화 설정의 앱 권한에서":"아티팩트의 권한(Permissions) 메뉴에서";
@@ -698,7 +698,7 @@ if(APP){window.__note=m=>{if(m.startsWith("마이크를 쓸 수")){dOff=false;mi
   window.__file=(t,k)=>{if(k==="text")take(t);else{toast(k==="saved"?"백업했습니다.":"파일을 읽거나 쓰지 못했습니다.");if(S.view==="more")draw()}}}
 /* 바뀐 내용 창: 새 버전으로 처음 열었을 때 한 번 띄운다. 공부하는 중이면 마치고 나왔을 때 보여 준다 */
 let newsDue=null;const newsOpen=a=>{const n=$("#news");if(!n.showModal||n.open)return;
-  n.innerHTML=`<div class="nwt"><h2 id="nwh">${a===NEWS?"바뀐 내용":`버전 ${VER}으로 바뀌었습니다`}</h2></div><div class="nwb" tabindex="0">${a.map(x=>`<h3>버전 ${x.v}<small>${x.d}</small></h3><ul>${x.items.map(([t,m,go])=>`<li><b>${t}</b><span>${esc(m)}${go?` <button data-nw="${go}">열어 보기</button>`:""}</span></li>`).join("")}</ul>`).join("")}${APP&&nat("update","status")?.apk?`<p class="note">앱을 새로 설치해야 쓸 수 있는 기능이 있습니다. 설정의 ‘업데이트’에서 설치 파일을 받으세요. 기록은 그대로 남습니다.</p>`:""}</div><div class="nwf"><button class="main" data-nw="">확인</button></div>`;n.showModal();n.querySelector(".nwf .main").focus();n.querySelector(".nwb").scrollTop=0};
+  n.innerHTML=`<div class="nwt"><h2 id="nwh">${a===NEWS?"바뀐 내용":`버전 ${VER}${/[036]$/.test(VER)?"으로":"로"} 바뀌었습니다`}</h2></div><div class="nwb" tabindex="0">${a.map(x=>`<h3>버전 ${x.v}<small>${x.d}</small></h3><ul>${x.items.map(([t,m,go])=>`<li><b>${t}</b><span>${esc(m)}${go?` <button data-nw="${go}">열어 보기</button>`:""}</span></li>`).join("")}</ul>`).join("")}${APP&&nat("update","status")?.apk?`<p class="note">앱을 새로 설치해야 쓸 수 있는 기능이 있습니다. 설정의 ‘업데이트’에서 설치 파일을 받으세요. 기록은 그대로 남습니다.</p>`:""}</div><div class="nwf"><button class="main" data-nw="">확인</button></div>`;n.showModal();n.querySelector(".nwf .main").focus();n.querySelector(".nwb").scrollTop=0};
 $("#news").addEventListener("click",e=>{const b=e.target.closest("[data-nw]");if(b||e.target===e.currentTarget){e.currentTarget.close();if(b?.dataset.nw)go(b.dataset.nw)}});
 const newsSeen=()=>{try{const v=localStorage.getItem("english-ver");localStorage.setItem("english-ver",VER);if(v===VER||!v&&!Object.keys(st.days).length)return;const i=NEWS.findIndex(x=>x.v===v);newsDue=NEWS.slice(0,i<0?1:i);if(newsDue.length)newsTry()}catch{}};
 const newsTry=()=>{if(newsDue?.length&&updOk()){const a=newsDue;newsDue=null;newsOpen(a)}};
