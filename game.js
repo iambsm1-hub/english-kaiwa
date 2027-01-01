@@ -9,6 +9,15 @@ const GAMES = [
   ["gram", "문법 고치기", "맞는 문장을 고르고, 흩어진 단어로 문장을 만듭니다.", "바르게 말한 문장을 찾아요."],
   ["reply", "대답 고르기", "상대의 말을 듣고 어울리는 대답을 고릅니다.", "친구 말에 어울리는 대답을 골라요."]
 ];
+// 게임 판: 바탕색, 글자색, 그림
+const ART = {
+  pair: ["#2340e8", "#fff", '<rect x="2" y="12" width="36" height="44" rx="8" fill="#fff" opacity=".35" transform="rotate(-8 20 34)"/><rect x="30" y="6" width="36" height="46" rx="8" fill="#fff"/><circle cx="48" cy="29" r="9" fill="#ffcbdb"/>'],
+  listen: ["#ffcbdb", "#3a0d1e", '<path d="M2 20v18h13l17 14V6L15 20z" fill="#f2492f"/><path d="M42 18a15 15 0 0 1 0 22M52 9a28 28 0 0 1 0 40" fill="none" stroke="#3a0d1e" stroke-width="6" stroke-linecap="round"/>'],
+  spell: ["light-dark(#16161b,#34343c)", "#fff", '<g font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="20" text-anchor="middle"><rect y="26" width="26" height="30" rx="7" fill="#fff"/><text x="13" y="48" fill="#16161b">a</text><rect x="25" y="4" width="26" height="30" rx="7" fill="#2340e8"/><text x="38" y="26" fill="#fff">b</text><rect x="50" y="26" width="26" height="30" rx="7" fill="#ffcbdb"/><text x="63" y="48" fill="#16161b">c</text></g>'],
+  speed: ["#ff7a5f", "#2b0a04", '<circle cx="30" cy="31" r="26" fill="#fff"/><path d="M30 31V5a26 26 0 0 1 22 40z" fill="#2b0a04"/><circle cx="30" cy="31" r="5" fill="#ff7a5f"/>'],
+  gram: ["#d5dcff", "#131c5c", '<rect y="6" width="64" height="18" rx="9" fill="#fff"/><path d="M8 15h48" stroke="#f2492f" stroke-width="4" stroke-linecap="round"/><rect x="10" y="34" width="66" height="20" rx="10" fill="#2340e8"/><path d="m22 44 5 5 10-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'],
+  reply: ["#ececf1", "#16161b", '<path d="M12 2h30a12 12 0 0 1 0 24H12L0 34V14A12 12 0 0 1 12 2z" fill="#2340e8"/><path d="M34 24h30a12 12 0 0 1 12 12v20l-12-8H34a12 12 0 0 1 0-24z" fill="#ffcbdb" stroke="#ececf1" stroke-width="3"/>']
+};
 const GAME = E => {
   const { esc, plain, eng, mix, speak, sayBtn, dayKey } = E, KNOW = 3;
   let P = null, tm = 0, iv = 0;
@@ -71,7 +80,7 @@ const GAME = E => {
     return `<section class="sec"><div class="w"><h2>게임으로 외우기</h2><p class="note">한 단어를 세 번 이어서 맞히면 외운 단어가 됩니다. 틀린 단어는 내일 복습에 나옵니다.</p><div style="margin-top:14px">${E.tabs()}</div>
     <h3>${p.name}</h3><p class="note">외운 단어 ${k} / ${ws.length}</p><div class="bar"><i style="width:${100 * k / ws.length}%"></i></div>
     <div class="row"><label>단어 범위 <select id="scope"><option value="">단계 전체, 앞에서부터</option>${p.list.map(l => `<option value="${l.id}" ${s === l.id ? "selected" : ""}>${l.no}. ${esc(l.ko)}</option>`).join("")}<option value="wrong" ${s === "wrong" ? "selected" : ""} ${wr < 4 ? "disabled" : ""}>틀렸던 단어 ${wr}개</option></select></label></div>
-    ${[["단어", 0, 4], ["문법", 4, 5], ["회화", 5, 6]].map(([t, a, b]) => `<h3 class="gh">${t}</h3><ul class="toc">${GAMES.slice(a, b).map(([g, n, d, c]) => { const r = st().game[key(g)], ct = g === "speed" && !kids(); return `<li><button data-game="${g}"><i></i><span><b>${g === "speed" && kids() ? "낱말 고르기" : n}</b><small>${kids() ? c : d}</small></span><em>${r ? `최고 ${+r.b}${ct ? "개" : "%"}` : ""}</em></button></li>`; }).join("")}</ul>`).join("")}</div></section>`; };
+    <div class="gg">${GAMES.map(([k, n, d, c], i) => { const r = st().game[key(k)], ct = k === "speed" && !kids(); return `<button data-game="${k}" style="--c:${ART[k][0]};--t:${ART[k][1]}"><svg viewBox="0 0 76 58" aria-hidden="true">${ART[k][2]}</svg><b>${k === "speed" && kids() ? "낱말 고르기" : n}</b><small>${kids() ? c : d}</small>${r ? `<em>최고 ${+r.b}${ct ? "개" : "%"}</em>` : ""}</button>`; }).join("")}</div></div></section>`; };
   const face = (w, s) => s === "en" ? `<span lang="en">${esc(w.en)}</span>` : s === "pic" || P.kid && P.g === "pair" && pic(w) ? `<span class="pc" role="img" aria-label="${esc(w.ko)}">${pic(w)}</span>` : esc(w.ko);
   const view = () => { if (!P) return home(); const nm = GAMES.find(x => x[0] === P.g), q = cur();
     const title = P.g === "speed" && P.kid ? "낱말 고르기" : nm[1];

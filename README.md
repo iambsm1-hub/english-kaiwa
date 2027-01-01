@@ -8,6 +8,8 @@
 - `android/`: 앱 소스
 - `release/`: 앱이 내려받는 파일. `update.json`(번호와 검사값), `app.html`(학습 화면), `english-kaiwa.apk`(설치 파일)
 
+영어 글꼴은 [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk)(Copyright 2023 The Schibsted-Grotesk Project Authors, [SIL OFL 1.1](https://scripts.sil.org/OFL))를 `index.html`에 넣어 씁니다.
+
 ## 내용만 고칠 때 (앱에 자동 반영)
 
 1. 고친 뒤 `index.html`의 `VER`와 `BUILD`를 올립니다. `BUILD`가 커져야 앱이 새 내용으로 봅니다.
