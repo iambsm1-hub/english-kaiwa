@@ -111,7 +111,7 @@ body{zoom:var(--z,1)}.z3 .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.z3
 {
 /* ---------- 공통 도구 ---------- */
 // 내용을 고치면 둘 다 올린다. BUILD가 커져야 설치형 앱이 새 내용으로 본다
-const VER="2.3", BUILD=6;
+const VER="2.4", BUILD=7;
 const APP=!!window.KaiwaApp; // 설치형 앱으로 열렸는지
 document.documentElement.classList.toggle("app",APP);
 const PERM=APP?"휴대전화 설정의 앱 권한에서":"아티팩트의 권한(Permissions) 메뉴에서";
@@ -259,6 +259,10 @@ const units=(l,k)=>k==="w"?sets(l).length:2, STG=k=>k==="w"?WST:GST, lvl=(id,k)=
 // 단어 기록. 틀리면 내일 복습에, 세 번 이어 맞히면 외운 단어로 보고 사흘 뒤 확인하도록 카드를 만든다
 const note=(id,ok)=>{const o=st.words[id]||{r:0},t=Date.now(),r=ok?Math.min(3,o.r+1):0;st.words[id]={r,t};
   if(!ok)st.cards[id]={b:0,d:dayKey(1),t};else if(r===3&&!st.cards[id])st.cards[id]={b:1,d:dayKey(3),t}};
+// 한 번이라도 나온 단어인지. 다른 챕터에 또 있는 같은 말도 나온 것으로 본다
+const met=()=>{const s=new Set(AW.filter(w=>st.words[w.id]).map(w=>plain(w.en).toLowerCase()));return w=>s.has(plain(w.en).toLowerCase())};
+// 새 단어부터, 그다음은 본 지 오래된 순서
+const newest=a=>{const m=met(),t=w=>st.words[w.id]?.t||0;return [...a.filter(w=>!m(w)),...a.filter(m).sort((x,y)=>t(x)-t(y))]};
 const setLv=(id,k,v)=>{const o=st.steps[id]||={};o[k]=Math.max(o[k]||0,v);o.t=Date.now();today().n++;save()};
 const begStage=n=>{const l=by(S.id),w=S.step==="w";S.stg=n;stopMic(true);hush();let q=[];
   if(w){const s=sets(l)[S.n-1];q=n===1?s.map(([w,n])=>({k:"v",...w,n,cue:true})):mix(s).map(([w,i])=>n===2?pickW(l,w,i,"ko"):n===3?pickW(l,w,i,"ear"):n===4?/^[A-Za-z]{2,10}$/.test(plain(w.en))?letters(w,i):pickW(l,w,i,"en"):{k:"r",...w,n:i})}
@@ -390,8 +394,8 @@ const viewRun=(l,k,nx)=>{const z=S.z,T=STG(k),n=S.stg,v=lvl(l.id,k+S.n),g=S.n===
 const FS={slow:["천천히",2300],mid:["보통",1500],fast:["빠르게",950]}, FR=[["en","익히기",1],["en","빠르게",.65],["ko","영어 떠올리기",1]];
 const AW=LESSONS.flatMap(l=>l.words.map((w,n)=>({...w,id:l.id+":w"+n,l})));
 const uniqW=a=>{const s=new Set();return a.filter(w=>{const k=plain(w.en).toLowerCase();return !s.has(k)&&s.add(k)})};
-const fSrc=()=>{const l=S.fl||nextL(),p=S.fl?S.fl.part:part(),r=w=>st.words[w.id]?.r,un=a=>[...a.filter(w=>r(w)!==3),...mix(a.filter(w=>r(w)===3))];
-  return [["c","이 챕터",AW.filter(w=>w.l===l),`${l.no}. ${l.ko}`],["p",PARTS5[p].no+" 전체",un(AW.filter(w=>w.l.part===p)),PARTS5[p].name+". 아직 못 외운 단어부터 나옵니다."],["x","틀린 단어",AW.filter(w=>r(w)===0||st.cards[w.id]?.b===0),"문제나 복습에서 틀린 단어입니다."],["k","배운 단어",mix(AW.filter(w=>r(w)!=null||st.cards[w.id])),"지금까지 공부한 단어를 섞어서 냅니다."]].map(x=>[x[0],x[1],uniqW(x[2]),x[3]])};
+const fSrc=()=>{const l=S.fl||nextL(),p=S.fl?S.fl.part:part(),r=w=>st.words[w.id]?.r;
+  return [["c","이 챕터",newest(AW.filter(w=>w.l===l)),`${l.no}. ${l.ko}`],["p",PARTS5[p].no+" 전체",newest(AW.filter(w=>w.l.part===p)),PARTS5[p].name+". 아직 안 나온 새 단어부터 나옵니다."],["x","틀린 단어",newest(AW.filter(w=>r(w)===0||st.cards[w.id]?.b===0)),"문제나 복습에서 틀린 단어입니다."],["k","배운 단어",mix(AW.filter(w=>r(w)!=null||st.cards[w.id])),"지금까지 공부한 단어를 섞어서 냅니다."]].map(x=>[x[0],x[1],uniqW(x[2]),x[3]])};
 const fStop=()=>{if(S.F)S.F.run=0};
 const fGo=k=>{hush();S.F={k,r:0,i:0,side:0,ph:"run",run:0,no:[],all:S.F?.ph==="end"?S.F.all:k};draw();scrollTo(0,0);fRun()};
 // 돌아가는 동안에는 카드와 진행 표시만 바꿔, 버튼을 누르는 순간 화면이 바뀌지 않게 한다
@@ -503,7 +507,7 @@ if(APP){window.__note=m=>{if(m.startsWith("마이크를 쓸 수")){dOff=false;mi
   window.__upd=r=>{const q=updAsk;updAsk=false;if(r==="new"){updNew=true;if(updOk())return location.reload();return toast("새 내용을 받았습니다. 배우기 화면으로 가면 바뀝니다.")}
     if(q)toast(r==="same"?"이미 최신입니다.":r==="app"?"새 앱을 설치해야 받을 수 있는 내용입니다.":"확인하지 못했습니다. 인터넷 연결을 확인하세요.");if(S.view==="more")draw()};
   window.__file=(t,k)=>{if(k==="text")take(t);else{toast(k==="saved"?"백업했습니다.":"파일을 읽거나 쓰지 못했습니다.");if(S.view==="more")draw()}}}
-G=GAME({esc,plain,eng,mix,clash,note,pcOf,wsay,speak,hush,sayBtn,dayKey,toast,tabs,part,today,save,S,st:()=>st,draw:()=>draw()});
+G=GAME({met,esc,plain,eng,mix,clash,note,pcOf,wsay,speak,hush,sayBtn,dayKey,toast,tabs,part,today,save,S,st:()=>st,draw:()=>draw()});
 
 const draw=()=>{const f=document.activeElement?.id==="say";
   document.body.classList.toggle("nostress",!st.opt.stress);const z=SIZE[st.opt.size-1]?.[2]||1;document.body.style.setProperty("--z",z);document.body.classList.toggle("z3",z>1.2);document.body.classList.toggle("focus",S.view==="talk"||S.view==="learn"||S.view==="play"&&G.on()||S.view==="flash"||S.view==="exam"&&!!X);
