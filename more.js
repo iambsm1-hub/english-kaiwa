@@ -134,7 +134,7 @@ A Does he speak *English?|영어를 하나요?
 B *Yes. He *studies every day after work.|네. 퇴근하고 매일 공부해요.
 @ cost
 W orange=오렌지=🍊;banana=바나나=🍌;egg=달걀=🥚;tomato=토마토=🍅;bottle=병=🍾;money=돈=💰;hundred=백, 100=💯;sell=팔다=🏪;count=세다=🧮
-E How *much is this *bottle?|이 병은 얼마예요?
+E How *many *bottles do you need?|병이 몇 개 필요하세요?
 E How *many *eggs do you want?|달걀 몇 개 드릴까요?
 G 조금, 몇 개: some, any|some (있다·주세요)   /   any (없다·있나요?)|정확한 수를 말하지 않을 때 씁니다. 보통 긍정문에는 some, 부정문과 질문에는 any를 씁니다. 부탁하거나 권할 때는 질문에도 some을 씁니다.
 X I don't have some money.|I don't have any money.
@@ -247,7 +247,7 @@ B *Yes, a *lot. You'll need a *scarf.|네, 많이요. 목도리가 필요할 거
 @ sick
 W stomachache=복통=🤢;tooth=이, 치아=🦷;back=등, 허리=🧍;hurt=아프다, 다치다=🤕;see a doctor=진찰받다=🧑‍⚕️;thermometer=체온계=🌡️;soup=수프, 국=🍲;better=나아진, 더 좋은=📈;stay in bed=누워서 쉬다=🛌
 E You *shouldn't *drink coffee.|커피는 마시지 않는 게 좋아요.
-E I *have a *stomachache.|배가 아파요.
+E Do you *have a *stomachache?|배가 아프세요?
 G 너무, 아주: too, very|very + 형용사 (아주)   /   too + 형용사 (지나치게)|very는 정도가 큰 것이고, too는 지나쳐서 문제가 된다는 뜻입니다. too tired to work는 너무 피곤해서 일할 수 없다는 말입니다.
 X I'm too happy to meet you.|I'm very happy to meet you.
 F I'm *too *tired to cook.|너무 피곤해서 요리를 못 하겠어요.
@@ -346,7 +346,7 @@ B *Thanks for your *help.|도와주셔서 고맙습니다.
 @ clothes
 W pants=바지=👖;dress=원피스, 드레스=👗;jacket=재킷=🧥;socks=양말=🧦;sneakers=운동화=👟;tie=넥타이=👔;mirror=거울=🪞;tight=꽉 끼는=😣;loose=헐렁한=👚;black=검은=⚫
 E These *pants are *longer than those.|이 바지가 저 바지보다 길어요.
-E This jacket is *more *expensive.|이 재킷이 더 비싸요.
+E This *jacket is *warmer than my *coat.|이 재킷이 제 코트보다 따뜻해요.
 G ~만큼: as ~ as|as + 형용사 + as   /   not as + 형용사 + as|둘이 비슷하면 as ~ as, 하나가 못 미치면 not as ~ as를 씁니다. as 사이에는 -er를 붙이지 않은 원래 모양을 넣습니다.
 X This is as bigger as that one.|This is as big as that one.
 F It's as *warm as a *coat.|코트만큼 따뜻해요.
@@ -409,7 +409,7 @@ A *Ha! Let's *stretch first and then *practice.|하하! 먼저 몸을 풀고 연
 B *Sounds good. Please go *easy on me.|좋아요. 살살 해 주세요.
 @ card
 W sales=영업, 판매=📈;engineer=엔지니어=👷;team leader=팀장=🧑‍💼;department=부서=🏢;email=이메일=📧;handshake=악수=🤝;office=사무실=🖥️;factory=공장=🏭;introduce=소개하다=🙋
-E Thank you for your *email.|이메일 감사합니다.
+E *Thanks for *answering my *email.|제 이메일에 답해 주셔서 감사합니다.
 E *Thanks for *meeting with us.|만나 주셔서 감사합니다.
 G 맡은 일 말하기: in charge of|I'm in charge of + 일   /   I work in + 부서|무슨 일을 맡고 있는지 말할 때 씁니다. 회사는 work for, 부서는 work in, 담당은 be in charge of입니다.
 X I'm charge of sales.|I'm in charge of sales.
@@ -441,7 +441,7 @@ A How many *copies do you *need?|몇 부 필요해요?
 B *Five, please. I'll *buy you a *coffee later.|다섯 부요. 나중에 커피 살게요.
 @ clean
 W mask=마스크=😷;suit=방진복=🥼;button=버튼=🔘;screen=화면=🖥️;sample=샘플, 시료=🧪;temperature=온도=🌡️;speed=속도=💨;thickness=두께=📏;spin=회전하다=🌀;check=확인하다=✅
-E I'll *check the *screen.|제가 화면을 확인할게요.
+E The *screen is *off. I'll turn it *on.|화면이 꺼졌네요. 제가 켤게요.
 E I'll *load the next *wafer.|다음 웨이퍼를 넣을게요.
 G 순서대로 말하기: first, then, after that|First, ~   ·   Then ~   ·   After that, ~   ·   Finally, ~|작업 순서를 말할 때 문장 앞에 붙입니다. 시키는 말이면 뒤에 동사원형을 바로 씁니다.
 X First, to load the wafer.|First, load the wafer.
@@ -685,7 +685,7 @@ B *So do *I! I go there every *summer.|저도요! 저는 매년 여름에 가요
 @ sample
 W box=상자=📦;dry ice=드라이아이스=🧊;label=라벨=🏷️;truck=트럭=🚚;liter=리터=🧴;tracking number=운송장 번호=🔢;fragile=깨지기 쉬운=🥚;customs=세관=🛃;expiration date=유효 기한=📅
 E We need *two *bottles of resist.|레지스트 두 병이 필요합니다.
-E How *much *information do you need?|정보가 얼마나 필요하세요?
+E There's too *much *information on this *page.|이 페이지에는 정보가 너무 많습니다.
 G 보내질 것입니다: will be sent|will be + 과거분사|누가 하는지보다 무엇이 처리되는지가 중요할 때 씁니다. 업무 메일에서 일정 안내에 자주 나옵니다.
 X The sample will send tomorrow.|The sample will be sent tomorrow.
 F The *bottles will be *shipped on *Monday.|병은 월요일에 발송됩니다.
@@ -750,8 +750,8 @@ A *Hmm, you almost *convinced me. But who picks the *days?|음, 거의 설득됐
 B Each *team should. That keeps it *flexible.|팀마다 정하면 돼요. 그래야 유연하죠.
 @ comfort
 W worry=걱정하다=😟;advice=조언=💡;salary=급여=💵;courage=용기=🦁;tear=눈물=😢;hug=안아 주다, 포옹=🤗;future=미래=🔮;stress=스트레스=😫;choice=선택=🔀
-E If I were you, I'd *talk to your *boss.|저라면 상사와 이야기해 보겠어요.
-E If I *had more *time, I'd help you.|시간이 더 있다면 도와줄 텐데요.
+E If my *boss were *nicer, I'd *stay.|상사가 더 친절하면 계속 다닐 텐데요.
+E If I *knew the *answer, I'd *tell you.|답을 안다면 말해 줄 텐데요.
 G 그때 ~했더라면: should have + 과거분사|I should have + 과거분사   /   I shouldn't have + 과거분사|하지 않은 일을 뒤늦게 아쉬워할 때 씁니다. 말할 때는 should've로 줄입니다. 상대에게 쓰면 나무라는 말이 되니 조심하세요.
 X I should told you earlier.|I should have told you earlier.
 F I should have *called you *sooner.|더 일찍 전화했어야 했는데.
@@ -766,7 +766,7 @@ A *Maybe. I just keep *thinking about it.|그럴까. 자꾸 그 생각만 나.
 B Let's go for a *walk. You can *tell me everything.|산책하러 가자. 나한테 다 얘기해.
 @ film
 W actor=배우=🎭;director=감독=🎬;plot=줄거리=📖;comedy=코미디=😂;horror movie=공포 영화=👻;soundtrack=영화 음악=🎵;review=평, 후기=⭐;character=등장인물=🦸;touching=감동적인=💗;popcorn=팝콘=🍿
-E The *story was *confusing.|이야기가 헷갈렸어요.
+E I was *confused by the *story.|저는 이야기가 헷갈렸어요.
 E The *kids were *bored.|아이들은 지루해했어요.
 G ~인 것 같다: seem, look like, sound like|seem + 형용사   ·   look / sound like + 명사|확실하지 않은 느낌을 말할 때 씁니다. 형용사 앞에는 like를 넣지 않습니다.
 X It looks like interesting.|It looks interesting.
@@ -1015,7 +1015,7 @@ B *Not yet. I'd like to *propose a small *trial with *three lots first.|아직 �
 A *Three lots is *fair. Let's *do it.|세 개면 적당하네요. 합시다.
 @ kidhi
 W boy=남자아이=👦;girl=여자아이=👧;cat=고양이=🐱;dog=강아지, 개=🐶;school=학교=🏫;bag=가방=🎒;eight=여덟, 8=8️⃣;bye=잘 가=👋
-E I'm *Korean.|나는 한국 사람이야.
+E I'm *eight.|나는 여덟 살이야.
 E I'm a *girl.|나는 여자아이야.
 G 얘는 내 친구야: This is ~|This is + 이름.|옆에 있는 친구나 물건을 알려 줄 때 This is라고 해요.
 X This Mina.|This is Mina.

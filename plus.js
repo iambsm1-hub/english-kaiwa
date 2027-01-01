@@ -804,7 +804,7 @@ E I *come home at *seven.|저는 7시에 집에 와요.
 e She *never *eats *breakfast.|그녀는 아침을 절대 안 먹어요.
 + like
 W meat=고기=🥩;fruit=과일=🍎;noodles=면, 국수=🍜;soup=수프, 국=🍲;cheese=치즈=🧀;sour=신=🍋;bitter=쓴=☕;favorite=가장 좋아하는=❤️
-E Do you *like *cheese?|치즈 좋아해요?
+E I don't *like *cheese.|저는 치즈를 안 좋아해요.
 e These *noodles are *good. I *like them.|이 국수 맛있네요. 마음에 들어요.
 + she
 W lawyer=변호사=⚖️;chef=요리사=👨‍🍳;firefighter=소방관=🧑‍🚒;pilot=조종사=🧑‍✈️;bakery=빵집=🥖;wake up=일어나다=⏰;Chinese=중국어=🇨🇳;café=카페=☕
@@ -812,7 +812,7 @@ E He *speaks *Chinese *well.|그는 중국어를 잘해요.
 e Does she *work at a *bakery?|그녀는 빵집에서 일해요?
 + cost
 W cent=센트=🪙;thousand=천=🔢;pair=한 켤레, 한 쌍=👟;bag=봉지, 가방=🛍️;potato=감자=🥔;onion=양파=🧅;strawberry=딸기=🍓;carrot=당근=🥕
-E How *much is this *bag?|이 가방은 얼마예요?
+E How *much are these *bags?|이 가방들은 얼마예요?
 e I need some *potatoes.|감자가 좀 필요해요.
 + there
 W hospital=병원=🏥;gym=체육관=🏋️;market=시장=🛒;hotel=호텔=🏨;parking lot=주차장=🅿️;river=강=🏞️;noisy=시끄러운=📢;around here=이 근처에=📍
@@ -840,7 +840,7 @@ E It's *twenty *degrees today.|오늘은 20도예요.
 e It's getting *dry.|건조해지고 있어요.
 + sick
 W cough=기침하다=😷;runny nose=콧물=🤧;throat=목구멍=🗣️;ear=귀=👂;leg=다리=🦵;pill=알약=💊;sleep well=푹 자다=😴;drink tea=차를 마시다=🍵
-E You should *drink some *tea.|차를 좀 마시는 게 좋겠어요.
+E You should *try some *hot *tea.|따뜻한 차를 드셔 보세요.
 e My *leg is *too *tired.|다리가 너무 피곤해요.
 + meet
 W first floor=1층=1️⃣;roommate=룸메이트=👥;single=미혼의=🧍;hobby=취미=🎨;Nice to meet you.=만나서 반가워요.=🤝;last week=지난주=📅;hallway=복도=🚪;key=열쇠=🔑
@@ -893,14 +893,14 @@ e *First, *rinse the wafer. *Then, *dry it.|먼저 웨이퍼를 헹구고, 그�
 + safety
 W apron=앞치마=🦺;mask=마스크=😷;breathe in=들이마시다=🌬️;alarm=경보=🚨;first aid kit=구급상자=🩹;throw away=버리다=🗑️;sink=싱크대=🚰;report=보고하다=📢
 E You have to *report every *spill.|흘린 것은 모두 보고해야 합니다.
-e *Wash your hands *after using this.|이것을 쓴 뒤에 손을 씻으세요.
+e *Close the *bottle after *taking a *sample.|샘플을 뜬 뒤에 병을 닫으세요.
 + chat
 W get together=모이다=👥;fall asleep=잠들다=😴;rest=쉬다=🛋️;funny story=재미있는 이야기=😂;by the way=그런데=💬;playground=놀이터=🛝;elementary school=초등학교=🏫;miss=그리워하다=💭
 E I *fell *asleep on the *sofa.|소파에서 잠들었어요.
 e We used to *play at this *playground.|우리는 이 놀이터에서 놀곤 했어요.
 + dine
 W appetizer=전채=🥗;main course=주요리=🍽️;medium rare=미디엄 레어=🥩;dressing=드레싱=🥫;side dish=곁들임 요리=🥔;order=주문하다=📝;split the bill=나눠 내다=💳;leftovers=남은 음식=🥡
-E I'm *full of *bread already.|벌써 빵으로 배가 불러요.
+E This *bread is *full of *nuts.|이 빵에는 견과류가 가득해요.
 e Do you have *anything *light?|가벼운 음식 있나요?
 + hotel
 W front desk=프런트=🛎️;double room=더블룸=🛏️;extra towel=추가 수건=🧺;bathtub=욕조=🛁;safe=금고=🔐;floor plan=평면도=🗺️;stay=묵다, 숙박=🏨;checkout time=퇴실 시각=🕛
@@ -929,14 +929,14 @@ e Would you mind *pulling *over *here?|여기 세워 주시겠어요?
 + transfer
 W fall asleep=잠들다=😴;across the platform=승강장 맞은편=↔️;route=노선=🗺️;transfer gate=환승 통로=🚪;get on=타다=🚇;direct train=직행열차=🚄;seat=자리=💺;on schedule=예정대로=🕐
 E If the *train is *late, *call me.|기차가 늦으면 전화 주세요.
-e I'll *text you when I get *off.|내리면 문자할게요.
+e *Don't get *off unless I *tell you.|제가 말하기 전에는 내리지 마세요.
 + club
 W hobbyist=취미로 하는 사람=🎨;meetup=모임=👥;edit photos=사진을 편집하다=🖥️;sunrise=일출=🌅;black and white=흑백=⚫;take turns=번갈아 하다=🔁;sign up=신청하다=📝;share=공유하다=📤
 E I've been *using this *camera for a *year.|이 카메라를 1년째 쓰고 있어요.
 e It's *hard to take photos at *night.|밤에는 사진 찍기가 어려워요.
 + phone
 W transfer a call=전화를 돌려주다=🔀;out of the office=자리를 비운=🚪;speak up=크게 말하다=📢;cut off=끊긴=✂️;leave a message=메시지를 남기다=📝;reach=연락이 닿다=📞;mobile number=휴대전화 번호=📱;on another line=통화 중인=☎️
-E Could you *ask him to *email me?|저에게 이메일을 보내 달라고 전해 주시겠어요?
+E Please *tell her to *email the *report.|그녀에게 보고서를 이메일로 보내 달라고 전해 주세요.
 e He said he was on *another *line.|그는 통화 중이라고 했어요.
 + plan
 W attend=참석하다=🙋;time slot=시간대=🕐;time zone=시간대(지역)=🌍;move up=앞당기다=⏪;push back=미루다=⏩;minutes=회의록=📝;double-check=다시 확인하다=✅;works for everyone=모두에게 괜찮다=👌
@@ -944,7 +944,7 @@ E Please *reply by *noon.|정오까지 답해 주세요.
 e Why don't we *move it *up an *hour?|한 시간 앞당기면 어떨까요?
 + party
 W snack=안주, 간식=🥜;pour=따르다=🫗;non-alcoholic=무알코올의=🚫;coworker=동료=🧑‍💼;celebrate=축하하다=🎉;next round=다음 차례(술자리)=🍻;taxi home=집에 가는 택시=🚕;have fun=즐기다=🥳
-E She's *gone *home already.|그녀는 벌써 집에 갔어요.
+E *Everyone has *gone to *bed.|모두 자러 갔어요.
 e I *love this *place. *So do *I.|여기 정말 좋아요. 저도요.
 + sample
 W gallon=갤런=🪣;leak-proof=새지 않는=💧;carton=상자=📦;invoice=송장, 청구서=🧾;batch=한 번에 만든 분량=🧪;store=보관하다=❄️;light-sensitive=빛에 민감한=💡;arrival=도착=🛬
@@ -968,12 +968,12 @@ E If I were *you, I'd *take a *break.|저라면 좀 쉬겠어요.
 e You should have *told me *sooner.|더 일찍 말해 주지 그랬어요.
 + film
 W twist=반전=🌀;subtitle=자막=💬;sequel=속편=2️⃣;based on a true story=실화를 바탕으로 한=📖;moving=감동적인=😢;predictable=뻔한=🥱;spoiler=스포일러=🤐;main character=주인공=🦸
-E The *ending was *confusing.|결말이 혼란스러웠어요.
-e It *sounds like a *sad *movie.|슬픈 영화인 것 같네요.
+E *Everyone was *shocked by the *ending.|모두 결말에 충격을 받았어요.
+e That *sounds like a *fun *movie.|재미있는 영화 같네요.
 + camp
 W set up=설치하다=⛺;firewood=장작=🪵;stove=휴대용 가스레인지=🍳;trail=산길=🥾;mosquito=모기=🦟;lantern=손전등, 랜턴=🏮;campsite=야영지=🏕️;starry=별이 가득한=🌌
 E I'd *rather *cook over a *fire.|차라리 모닥불에 요리하겠어요.
-e Bring a *lantern in case it gets *dark.|어두워질 경우를 대비해 랜턴을 가져와요.
+e Take a *lantern in case the *power goes *out.|전기가 나갈 경우를 대비해 랜턴을 가져가요.
 + delivery
 W ship=발송하다=🚢;estimate=예상하다=🔮;out for delivery=배달 중인=🚚;crushed=찌그러진=📦;signature=서명=✍️;inconvenience=불편=😣;resend=다시 보내다=🔁;claim number=접수 번호=🔢
 E It was *supposed to be *here *yesterday.|어제 도착했어야 해요.
@@ -997,7 +997,7 @@ e I *wish the *room had a *bathtub.|방에 욕조가 있으면 좋겠어요.
 + claim
 W traceability=이력 추적=🔗;batch record=제조 기록=📒;recur=다시 일어나다=🔁;containment=확산 방지 조치=🧱;on-site=현장에서=🏭;dispatch=보내다, 파견하다=🚚;reassure=안심시키다=😌;verify=확인하다, 검증하다=✔️
 E The *filter must be *damaged.|필터가 손상된 것이 틀림없습니다.
-e The *bottle may have been *opened.|병이 열렸을 수도 있습니다.
+e We *may have *used the *wrong *filter.|저희가 필터를 잘못 썼을 수도 있습니다.
 + due
 W lead time=조달 기간=⏳;expedite=빨리 처리하다=⚡;shortage=부족=📉;buffer stock=여유 재고=📦;commit=약속하다=🤞;feasible=실행 가능한=✅;extension=연장=📅;backlog=밀린 일=🗂️
 E *If we start *today, we could finish by *Friday.|오늘 시작하면 금요일까지 끝낼 수 있습니다.
@@ -1005,7 +1005,7 @@ e That's *fine as long as you *tell us *early.|일찍 알려 주신다면 괜찮
 + price
 W markup=가격 인상분=📈;bulk order=대량 주문=📦;counteroffer=수정 제안=↩️;margin=이윤=💹;long-term=장기의=🛣️;valid until=~까지 유효한=📅;match a price=가격을 맞추다=🟰;walk away=협상을 접다=🚶
 E Your *offer is *five *percent *lower.|제안 가격이 5퍼센트 더 낮습니다.
-e If you *order *more, we can *match that *price.|더 주문하시면 그 가격에 맞추겠습니다.
+e If you *pay in *advance, we can *match that *price.|선불로 내시면 그 가격에 맞추겠습니다.
 + change
 W phase out=단계적으로 없애다=🌒;alternative=대안=🔀;side-by-side=나란히 비교한=👯;regulation=규정=📜;impact=영향=💥;transition period=전환 기간=⏳;feedback=의견, 반응=💬;trial lot=시험 생산 로트=🧪
 E We need *data that *proves it's *safe.|안전을 입증하는 자료가 필요합니다.
@@ -1020,7 +1020,7 @@ E It's *likely to *happen *again.|다시 일어날 가능성이 높습니다.
 e *Each *wafer was *inspected *twice.|웨이퍼마다 두 번씩 검사했습니다.
 + window
 W under-dose=노광량 부족=🌑;over-dose=노광량 과다=🌕;nominal=기준의=📌;contour=등고선=🗺️;usable=쓸 수 있는=✅;isolated line=고립 라인=➖;dense line=밀집 라인=📶;shrink=줄어들다=🤏
-E The *curve is *flat, which means it's *stable.|곡선이 평평한데, 이는 안정적이라는 뜻입니다.
+E The *curve *drops here, which means the *focus is *off.|여기서 곡선이 떨어지는데, 이는 초점이 어긋났다는 뜻입니다.
 e As this *map *shows, the *center is *safe.|이 지도에서 보듯 중앙은 안전합니다.
 + lwr
 W line edge=라인 가장자리=📏;diffusion=확산=🌫️;sensitivity=감도=⚡;blur=흐려짐=🌁;etch=식각하다=🪓;additive=첨가제=🧂;compromise=절충하다=🤝;noise=잡음=📻

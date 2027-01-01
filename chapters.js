@@ -241,7 +241,7 @@ E I've *lived here since *2020.|2020년부터 여기 살고 있습니다.
 E She's been *sick since *Monday.|그녀는 월요일부터 아픕니다.
 W pharmacy=약국;cough=기침;tablet=알약;meal=식사;sleepy=졸린
 @ repair
-G 고장 말하기: isn't working, won't|is not working   ·   won't + 동사|"작동이 안 된다"는 isn't working, "아무리 해도 안 된다"는 won't를 씁니다(The door won't open). broken은 완전히 망가진 상태입니다.
+G 고장 말하기: isn't working, won't|is not working   ·   won't + 동사|"작동이 안 된다"는 isn't working, "아무리 해도 안 된다"는 won't를 씁니다(The door won't open). broken은 고장 난 것에도, 부서진 것에도 씁니다.
 X My air conditioner is not work.|My air conditioner isn't working.
 E The *printer isn't *working.|프린터가 작동하지 않습니다.
 E The *window won't *close.|창문이 안 닫힙니다.
