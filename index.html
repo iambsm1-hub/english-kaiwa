@@ -127,7 +127,7 @@ body{zoom:var(--z,1)}.z3 .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.z3
 {
 /* ---------- 공통 도구 ---------- */
 // 내용을 고치면 둘 다 올린다. BUILD가 커져야 설치형 앱이 새 내용으로 본다
-const VER="4.1", BUILD=13;
+const VER="4.2", BUILD=14;
 const APP=!!window.KaiwaApp; // 설치형 앱으로 열렸는지
 document.documentElement.classList.toggle("app",APP);
 const PERM=APP?"휴대전화 설정의 앱 권한에서":"아티팩트의 권한(Permissions) 메뉴에서";
@@ -459,10 +459,11 @@ const vOut=l=>l.v<=(st.voc?.s||0)&&!lvl(l.id,"w1"), vP=l=>did(l.id,"w")||vOut(l)
 const vNow=()=>{let a=st.voc?.s||0,t=st.voc?.t||0;for(const l of VL){const x=st.steps[l.id]?.t||0;if(x>t){t=x;a=l.v-1}}const f=i=>vP(VL[i])<1;for(let i=a;i<VL.length;i++)if(f(i))return i;return Math.max(0,VL.findIndex(l=>vP(l)<1))};
 const vEx=(w,snd)=>w.ex?`<p class="vx">${eng(w.ex)}<small>${esc(w.ek)}</small>${snd?`<button data-say="${esc(w.ex)}">예문 듣기</button>`:""}</p>`:"";
 const vCard=()=>{const k=vNow(),l=VL[k],n=VL.filter(l=>vP(l)===1).length;return `<button class="vcard" data-go="voc"><span><b>필수 단어 5,000</b><small>${n||lvl(l.id,"w1")?`${k+1}번째 칸 차례 · ${l.ko}`:"자주 쓰는 순서로 하루 10개씩"}</small></span><em>${n||lvl(l.id,"w1")?"이어서 하기":"시작하기"}</em><i style="--p:${n/5}%"></i></button>`};
-const viewVoc=()=>{const now=vNow(),L=VL[now],s=S.vsec??(now/10|0),ls=VL.slice(s*10,s*10+10),lv=VLV.findIndex(x=>s*10<x[2]),ok=VL.map(vP),n=ok.filter(p=>p===1).length,out=VL.filter(vOut).length,left=VL.length-n,[,a,z]=VLV[lv];
+const vDay=()=>{const d=new Date().setHours(0,0,0,0);return VL.filter(l=>did(l.id,"w")&&st.steps[l.id].t>=d).length}; // 오늘 마친 칸
+const viewVoc=()=>{const td=vDay(),now=vNow(),L=VL[now],s=S.vsec??(now/10|0),ls=VL.slice(s*10,s*10+10),lv=VLV.findIndex(x=>s*10<x[2]),ok=VL.map(vP),n=ok.filter(p=>p===1).length,out=VL.filter(vOut).length,left=VL.length-n,[,a,z]=VLV[lv];
   return `<section class="sec"><div class="w"><div class="hd"><h2>필수 단어 5,000</h2><button data-go="vt">${st.voc?.n!=null?"다시 진단":"단어 진단"}</button></div><p class="note">영어에서 자주 쓰는 순서입니다. 단어마다 짧은 예문이 있고, 한 칸에 10개씩 외웁니다.</p>
   ${st.voc?.n==null&&!n&&!lvl(L.id,"w1")?`<div class="fix vnow"><b>아는 단어는 건너뛰세요</b><div>3분쯤 걸리는 진단으로 어디서 시작할지 찾아 드립니다.</div><div class="row"><button class="main" data-go="vt">단어 진단 시작</button><button data-go="w-${L.id}">첫 칸부터 하기</button></div><p class="note">모두 500칸입니다. 하루 한 칸이면 500일, 두 칸이면 250일 걸립니다.</p></div>`:
-  `<div class="fix vnow"><b>지금 ${now+1}번째 칸 · ${VLV.find(x=>now<x[2])[0]}</b><div lang="en">${L.words.slice(0,5).map(w=>esc(w.en)).join(", ")} …</div><div class="row"><button class="main" data-go="w-${L.id}">${lvl(L.id,"w1")?"이어서 하기":"10개 외우기"}</button></div><p class="note">${left?`남은 칸 ${left}개. 하루 한 칸이면 ${left}일, 두 칸이면 ${Math.ceil(left/2)}일 걸립니다.`:"모든 칸을 마쳤습니다."}${out?` 진단으로 ${out}칸을 건너뛰었습니다.`:""}</p></div>`}
+  `<div class="fix vnow"><b>지금 ${now+1}번째 칸 · ${VLV.find(x=>now<x[2])[0]}</b><div lang="en">${L.words.slice(0,5).map(w=>esc(w.en)).join(", ")} …</div><div class="row"><button class="main" data-go="w-${L.id}">${lvl(L.id,"w1")?"이어서 하기":"10개 외우기"}</button></div><p class="note">${td?`<b>오늘 ${td}칸을 마쳤습니다.</b> `:""}${left?`남은 칸 ${left}개. 하루 한 칸이면 ${left}일, 두 칸이면 ${Math.ceil(left/2)}일 걸립니다.`:"모든 칸을 마쳤습니다."}${out?` 진단으로 ${out}칸을 건너뛰었습니다.`:""}</p></div>`}
   ${lvTabs(VLV.map(([t,a,z])=>[t,ok.slice(a,z).filter(p=>p===1).length,z-a]),lv,i=>`data-vs="${now>=VLV[i][1]&&now<VLV[i][2]?now/10|0:VLV[i][1]/10}"`)}
   <div class="vsec"><button data-vs="${s-1}" ${s?"":"disabled"} aria-label="앞 구간">←</button><select id="vsel" aria-label="구간 고르기">${[...Array((z-a)/10|0||1)].map((_,i)=>{const k=a/10+i|0;return `<option value="${k}" ${k===s?"selected":""}>${vRange(k*100,100)}</option>`}).join("")}</select><button data-vs="${s+1}" ${s<49?"":"disabled"} aria-label="다음 구간">→</button></div>
   ${road(ls.map(l=>({t:(l.words.find(w=>w.en.length<11)||l.words[0]).en+" …",n:l.no,p:ok[l.v-1],hr:vOut(l)?"건너뜀":"",a:`data-go="w-${l.id}"`})),ls.indexOf(L))}

@@ -13,7 +13,7 @@ more|더 많은|I need more time.|시간이 더 필요해요.
 had|가졌다, 먹었다 (have의 과거)|We had lunch together.|우리는 함께 점심을 먹었습니다.
 time|시간|What time do you open?|몇 시에 여나요?
 get|얻다, 받다|Did you get my message?|제 메시지 받았어요?
-new|새로운|No, it's new.|아니요, 새 거예요.
+new|새로운|I got a new phone.|새 휴대폰을 샀어요.
 people|사람들|How many people are there?|몇 명 있나요?
 some|조금, 몇몇|I bought some fruit.|과일을 좀 샀어요.
 now|지금|I'm busy now.|저는 지금 바빠요.
@@ -58,16 +58,16 @@ never|결코 ~ 않다|I never drink coffee.|저는 커피를 절대 안 마셔�
 say|말하다|What did you say?|뭐라고 했어요?
 life|삶, 생활|Life is short.|인생은 짧아요.
 world|세계|I want to travel the world.|세계를 여행하고 싶어요.
-great|아주 좋은|Great. Thank you.|좋네요. 감사합니다.
+great|아주 좋은|That's a great idea.|정말 좋은 생각이에요.
 down|아래로|Please sit down.|앉으세요.
 through|~을 통해|We walked through the park.|우리는 공원을 가로질러 걸었어요.
 while|~하는 동안|I listen to music while I cook.|요리하는 동안 음악을 들어요.
 last|지난, 지속되다|I saw him last week.|지난주에 그를 봤어요.
-best|최고의|You're my best friend.|넌 내 가장 친한 친구야.
+best|최고의|She's my best friend.|그녀는 제 가장 친한 친구예요.
 such|그런, 정말 ~한|It was such a long day.|정말 긴 하루였어요.
 love|사랑하다, 아주 좋아하다|I love this song.|이 노래 정말 좋아해요.
 man|남자|Who is that man?|저 남자는 누구예요?
-home|집, 집으로|Is she home now?|엄마 지금 집에 있어?
+home|집, 집으로|Is he home now?|그는 지금 집에 있나요?
 use|사용하다|Can I use your phone?|전화 좀 써도 될까요?
 long|긴|How long does it take?|얼마나 걸려요?
 look|보다, ~해 보이다|Look at this!|이것 좀 봐요!
@@ -87,7 +87,7 @@ old|오래된|Is it old?|오래된 거예요?
 help|돕다|How can I help?|무엇을 도와드릴까요?
 high|높은|The price is too high.|가격이 너무 높아요.
 little|작은, 조금|I speak a little English.|영어를 조금 해요.
-own|자신의|No, thanks. I have my own.|아니요, 괜찮아요. 제 것이 있어요.
+own|자신의|I want my own room.|제 방을 갖고 싶어요.
 another|하나 더|Can I get you another beer?|맥주 한 잔 더 하실래요?
 under|~ 아래에|It's under the bed.|침대 아래에 있어요.
 game|경기, 게임|We lost the game.|우리는 경기에 졌어요.
@@ -117,7 +117,7 @@ please|~ 주세요 (부탁할 때)|Water, please.|물 주세요.
 money|돈|I'd like to send some money.|송금하고 싶습니다.
 second|두 번째의|This is my second visit.|두 번째 방문이에요.
 someone|누군가|Someone is at the door.|문 앞에 누가 있어요.
-free|시간이 있는|Are you free this Saturday?|이번 토요일에 시간 있어?
+free|시간이 있는|Are you free this Sunday?|이번 일요일에 시간 있으세요?
 away|떨어져, 멀리|Is it far away?|멀리 있나요?
 left|왼쪽|It's on your left.|왼쪽에 있어요.
 number|번호, 수|What's your phone number?|전화번호가 뭐예요?
@@ -125,7 +125,7 @@ name|이름|My name is Jun.|제 이름은 준이에요.
 night|밤|I'm home at night.|저는 밤에는 집에 있어요.
 city|도시|I live in a small city.|저는 작은 도시에 살아요.
 lot|많음|I have a lot of work.|할 일이 많아요.
-play|놀다|Me too! Let's play!|나도! 같이 놀자!
+play|놀다|The kids are playing in the park.|아이들이 공원에서 놀고 있어요.
 few|몇 안 되는|I have a few friends here.|여기 친구가 몇 명 있어요.
 let|~하게 하다|Let me help you.|제가 도와드릴게요.
 real|진짜의|Is this a real diamond?|이거 진짜 다이아몬드예요?
@@ -201,7 +201,7 @@ area|지역, 구역|This is a quiet area.|여기는 조용한 지역이에요.
 law|법|It's against the law.|그건 법에 어긋나요.
 war|전쟁|My grandfather remembers the war.|할아버지는 전쟁을 기억하세요.
 whole|전체의|I slept the whole day.|하루 종일 잤어요.
-black|검은|It's black and white.|검은색이랑 하얀색이야.
+black|검은|I have a black coat.|저는 검은 코트가 있어요.
 kind|친절한|You're very kind.|당신은 아주 친절하시네요.
 maybe|아마, 어쩌면|Maybe I'll stay home.|아마 집에 있을 것 같아요.
 face|얼굴|Wash your face first.|먼저 세수하세요.
@@ -227,14 +227,14 @@ video|영상|Watch this short video.|이 짧은 영상을 보세요.
 talk|이야기하다|Can we talk?|얘기 좀 할 수 있어요?
 ago|~ 전에|I arrived an hour ago.|한 시간 전에 도착했어요.
 social|사회적인|She's very social.|그녀는 아주 사교적이에요.
-half|반, 절반|How about half past one?|1시 반 어때?
+half|반, 절반|Cut it in half.|반으로 자르세요.
 court|법정, 경기장|The tennis court is free.|테니스장이 비어 있어요.
 fact|사실|In fact, I agree with you.|사실 저도 동의해요.
 level|수준|What level is this class?|이 수업은 어느 수준이에요?
 mind|마음, 꺼리다|Do you mind if I sit here?|여기 앉아도 될까요?
 single|미혼의, 하나의|Are you single?|미혼이세요?
-often|자주|Hi! Do you come here often?|안녕하세요! 여기 자주 오세요?
-hand|손|No. My hand hurts.|아니. 손이 아파.
+often|자주|Do you come here often?|여기 자주 오세요?
+hand|손|He raised his hand.|그는 손을 들었어요.
 pay|지불하다|I'll pay in cash.|현금으로 낼게요.
 office|사무실|The office is open until six.|사무실은 6시까지 엽니다.
 guy|남자, 녀석|He's a nice guy.|그는 좋은 사람이에요.
@@ -260,14 +260,14 @@ along|~을 따라|We walked along the river.|우리는 강을 따라 걸었어�
 matter|문제, 중요하다|It doesn't matter.|상관없어요.
 pretty|꽤, 예쁜|It's pretty good.|꽤 괜찮아요.
 remember|기억하다|I don't remember his name.|그의 이름이 기억나지 않아요.
-girl|여자아이|I'm a girl.|나는 여자아이야.
-friend|친구|You're a good friend.|넌 좋은 친구야.
+girl|여자아이|The girl is my niece.|그 여자아이는 제 조카예요.
+friend|친구|I met a friend for lunch.|친구를 만나 점심을 먹었어요.
 nice|좋은, 친절한|Everyone is so nice here.|여기 사람들은 다 정말 친절해요.
 air|공기|I need some fresh air.|신선한 공기가 필요해요.
 bit|조금|I'm a bit tired.|조금 피곤해요.
 hit|치다|The ball hit the window.|공이 창문을 쳤어요.
 understand|이해하다|I don't understand.|이해가 안 돼요.
-yeah|응, 그래|Yeah, that's right.|응, 맞아.
+yeah|응, 그래|Yeah, that's right.|네, 맞아요.
 probably|아마|He's probably sleeping.|그는 아마 자고 있을 거예요.
 class|수업|I have a class at ten.|10시에 수업이 있어요.
 close|닫다, 가까운|Please close the door.|문을 닫아 주세요.
@@ -275,7 +275,7 @@ idea|생각|I have no idea.|전혀 모르겠어요.
 international|국제적인|It's an international airport.|그곳은 국제공항이에요.
 past|과거, 지난|I was busy this past week.|지난 한 주는 바빴어요.
 possible|가능한|Is it possible to change it?|바꿀 수 있나요?
-happy|행복한|Are you happy now?|이제 기뻐?
+happy|행복한|I'm happy to see you.|만나서 기뻐요.
 wait|기다리다|You don't have to wait.|기다리지 않아도 돼요.
 due|마감인, 예정된|The report is due Friday.|보고서는 금요일까지예요.
 question|질문|Can I ask a question?|질문해도 될까요?
@@ -294,7 +294,7 @@ ask|묻다, 부탁하다|Can I ask you a question?|질문 하나 해도 돼요?
 data|자료, 데이터|I'm out of data.|데이터를 다 썼어요.
 special|특별한|Today is a special day.|오늘은 특별한 날이에요.
 short|키가 작은, 짧은|I have short hair.|저는 머리가 짧아요.
-morning|아침|Good morning! Egg or bread?|좋은 아침! 달걀, 아니면 빵?
+morning|아침|I drink coffee in the morning.|저는 아침에 커피를 마셔요.
 stay|머무르다|How long are you staying?|얼마나 머무르세요?
 either|둘 중 하나|Either day is fine.|어느 날이든 좋아요.
 low|낮은|The battery is low.|배터리가 얼마 없어요.
@@ -310,7 +310,7 @@ third|세 번째의|It's on the third floor.|3층에 있어요.
 turn|돌다, 차례|Turn left at the corner.|모퉁이에서 왼쪽으로 도세요.
 report|보고서, 보고하다|I finished the report.|보고서를 끝냈어요.
 deal|거래|It's a deal!|그렇게 합시다!
-red|빨간색|I like red.|나는 빨간색이 좋아.
+red|빨간색|Do you have this in red?|이거 빨간색으로 있나요?
 reason|이유|There must be a reason.|틀림없이 이유가 있을 것입니다.
 further|더 멀리, 더|I can't walk any further.|더는 못 걷겠어요.
 heart|심장, 마음|She has a warm heart.|그녀는 마음이 따뜻해요.
@@ -318,7 +318,7 @@ check|확인하다|Let me check.|확인해 볼게요.
 form|양식, 형태|Please fill out this form.|이 양식을 작성해 주세요.
 minutes|분 (여럿), 회의록|I'll be there in ten minutes.|10분 뒤에 도착해요.
 development|개발, 발전|She works in product development.|그녀는 제품 개발 일을 해요.
-phone|휴대폰|Where is my phone?|내 휴대폰 어디 있지?
+phone|휴대폰|I can't find my phone.|제 휴대폰을 못 찾겠어요.
 fun|재미|It was tiring, but fun.|피곤했지만 재미있었어요.
 act|행동하다|Don't act like a child.|아이처럼 굴지 마세요.
 child|아이|The child is sleeping.|아이가 자고 있어요.
@@ -343,7 +343,7 @@ final|마지막의|This is the final step.|이것이 마지막 단계예요.
 former|이전의|He's my former boss.|그는 제 예전 상사예요.
 front|앞|Meet me in front of the bank.|은행 앞에서 만나요.
 list|목록|Make a shopping list.|장보기 목록을 만드세요.
-sometimes|가끔|Sometimes. But he doesn't work on Saturday.|가끔요. 하지만 토요일에는 일하지 않아요.
+sometimes|가끔|I sometimes skip breakfast.|저는 가끔 아침을 걸러요.
 available|시간이 되는, 이용 가능한|Are you available tomorrow?|내일 시간 되세요?
 bring|가져오다|Can I bring something?|뭘 좀 가져갈까요?
 college|대학|We met in college.|우리는 대학에서 만났어요.
@@ -366,7 +366,7 @@ across|~ 건너편에|The bank is across the street.|은행은 길 건너편에 
 action|행동|We need to take action.|우리는 행동해야 해요.
 clear|분명한, 맑은|The instructions are clear.|설명이 분명해요.
 outside|밖에|Let's eat outside.|밖에서 먹어요.
-self|자기 자신|Be your true self.|진짜 네 모습대로 해.
+self|자기 자신|Be your true self.|진짜 자기 모습대로 하세요.
 mother|어머니|She visits her mother on Sundays.|그녀는 일요일마다 어머니를 찾아가요.
 town|마을, 시내|It's a small town.|작은 마을이에요.
 board|판, 탑승하다|We can board the plane now.|이제 비행기에 탈 수 있어요.
@@ -393,7 +393,7 @@ department|부서|Which department are you in?|어느 부서에 계세요?
 energy|에너지|I have no energy today.|오늘은 기운이 없어요.
 issue|문제, 쟁점|That's not the issue.|그게 문제가 아니에요.
 America|미국|I've never been to America.|미국에 가 본 적이 없어요.
-beautiful|아름다운|It's beautiful. Thank you.|예쁘네요. 감사합니다.
+beautiful|아름다운|What a beautiful day!|정말 아름다운 날이에요!
 date|날짜|What's the date today?|오늘 며칠이에요?
 land|땅, 착륙하다|The plane landed safely.|비행기가 안전하게 착륙했어요.
 project|프로젝트, 과제|The project ends in May.|프로젝트는 5월에 끝나요.
@@ -456,7 +456,7 @@ answer|대답|Nobody knows the answer.|아무도 답을 몰라요.
 design|디자인, 설계하다|I like the design of this chair.|이 의자 디자인이 마음에 들어요.
 finally|마침내|We finally found it.|마침내 찾았어요.
 gold|금|Is this ring gold?|이 반지는 금이에요?
-guess|추측하다|Guess what I bought!|내가 뭘 샀는지 맞혀 봐!
+guess|추측하다|Guess what I bought!|제가 뭘 샀는지 맞혀 보세요!
 interest|관심, 이자|I have no interest in golf.|골프에는 관심이 없어요.
 king|왕|The king lived in this palace.|왕이 이 궁에 살았어요.
 society|사회|Our society is changing fast.|우리 사회는 빠르게 변하고 있어요.
@@ -496,7 +496,7 @@ official|공식적인|Is this the official store?|여기가 공식 매장인가�
 rate|비율, 요금|What's the exchange rate today?|오늘 환율이 얼마예요?
 reading|독서|Reading is my hobby.|독서가 제 취미예요.
 round|둥근|We need a round table.|둥근 탁자가 필요해요.
-stuff|물건, 것들|Don't touch my stuff.|내 물건 만지지 마.
+stuff|물건, 것들|Don't touch my stuff.|제 물건 만지지 마세요.
 tax|세금|Does this include tax?|세금이 포함된 가격인가요?
 whatever|무엇이든|Eat whatever you like.|좋아하는 것은 뭐든지 드세요.
 production|생산, 제작|Production starts next week.|생산은 다음 주에 시작해요.
@@ -519,7 +519,7 @@ trust|신뢰|I trust you.|당신을 믿어요.
 long-term|장기의|What are your long-term goals?|장기 목표가 뭐예요?
 blue|파란색|I like blue.|파란색이 좋아요.
 green|초록색|The green one is mine.|초록색이 제 거예요.
-key|열쇠|Your keys are in the box.|네 열쇠는 상자 안에 있어.
+key|열쇠|I left my key at home.|열쇠를 집에 두고 왔어요.
 central|중심의|The hotel is in a central area.|호텔은 중심지에 있어요.
 forward|앞으로|I look forward to meeting you.|만나 뵙기를 기대합니다.
 page|쪽, 페이지|Open your book to page ten.|책 10쪽을 펴세요.
@@ -528,7 +528,7 @@ trade|무역, 거래|The two countries trade a lot.|두 나라는 무역을 많�
 various|다양한|We sell various kinds of tea.|다양한 종류의 차를 팝니다.
 range|범위|What's your price range?|가격대는 얼마로 생각하세요?
 review|평, 후기|The hotel has good reviews.|그 호텔은 후기가 좋아요.
-mom|엄마|I like my mom.|나는 우리 엄마가 좋아.
+mom|엄마|My mom is a good cook.|엄마는 요리를 잘하세요.
 brother|형제|I can't see my brother.|동생이 안 보여요.
 cup|컵|This is a cup made in Korea.|한국에서 만든 컵이에요.
 hate|아주 싫어하다|I hate getting up early.|저는 일찍 일어나는 게 정말 싫어요.
@@ -543,7 +543,7 @@ character|등장인물|Who's your favorite character?|가장 좋아하는 등장
 lower|낮추다, 더 낮은|Can you lower the price?|가격을 낮춰 주실 수 있나요?
 vote|투표하다|Did you vote?|투표했어요?
 attention|주목, 관심|Pay attention, please.|집중해 주세요.
-dog|개|Wow, a dog!|와, 강아지다!
+dog|개|Do you have a dog?|개를 키우세요?
 blood|피|I gave blood yesterday.|어제 헌혈했어요.
 complete|완성하다, 완전한|Please complete this form.|이 서식을 작성해 주세요.
 economic|경제의|Economic growth is slow.|경제 성장이 느려요.
@@ -620,7 +620,7 @@ sea|바다|I can smell the sea.|바다 냄새가 나요.
 success|성공|The show was a big success.|공연은 큰 성공이었어요.
 practice|연습, 연습하다|Practice makes perfect.|연습이 완벽을 만들어요.
 goal|목표|My goal is to speak English well.|제 목표는 영어를 잘하는 거예요.
-table|테이블|Is it on the table?|테이블 위에 있어?
+table|테이블|The table is too small.|탁자가 너무 작아요.
 sleep|자다|I didn't sleep well.|잠을 잘 못 잤습니다.
 base|기초, 바탕|The story is based on facts.|그 이야기는 사실에 바탕을 두고 있어요.
 access|접근, 이용|Do you have internet access?|인터넷을 쓸 수 있나요?
@@ -710,7 +710,7 @@ difference|차이|What's the difference?|차이가 뭐예요?
 double|두 배의, 두 배가 되다|I'd like a double room.|2인실로 주세요.
 expect|예상하다|When can we expect an update?|언제 업데이트를 받을 수 있을까요?
 conference|회의, 학회|I'm here for a conference.|회의 때문에 왔어요.
-hi|안녕|Hi! I'm Mia.|안녕! 나는 미아야.
+hi|안녕|Hi, nice to meet you.|안녕하세요, 만나서 반가워요.
 husband|남편|Is this your sister's husband?|이분이 여동생 남편이에요?
 beginning|시작, 처음|I missed the beginning.|앞부분을 놓쳤어요.
 campaign|캠페인, 운동|They started a new campaign.|그들은 새 캠페인을 시작했어요.
@@ -758,7 +758,7 @@ quick|빠른|Can I ask a quick question?|짧은 질문 하나 해도 돼요?
 extra|추가의|Is there an extra charge?|추가 요금이 있나요?
 significant|상당한|There's a significant difference.|상당한 차이가 있어요.
 Canada|캐나다|She lives in Canada.|그녀는 캐나다에 살아요.
-favorite|가장 좋아하는|What's your favorite color?|제일 좋아하는 색이 뭐니?
+favorite|가장 좋아하는|What's your favorite color?|가장 좋아하는 색이 뭐예요?
 clean|깨끗한|The room is clean.|방이 깨끗해요.
 spend|쓰다, 보내다|I spent too much money.|돈을 너무 많이 썼어요.
 computer|컴퓨터|My computer won't turn on.|컴퓨터가 안 켜져요.
@@ -832,7 +832,7 @@ annual|해마다의|It's our annual meeting.|연례 회의예요.
 image|이미지, 사진|This image is too small.|이 이미지는 너무 작아요.
 majority|다수|The majority said yes.|다수가 찬성했어요.
 dance|춤추다|Let's dance!|춤춰요!
-weekend|주말|Morning! How was your weekend?|좋은 아침! 주말 어땠어요?
+weekend|주말|How was your weekend?|주말 어땠어요?
 active|활동적인|My grandmother is very active.|할머니는 아주 활동적이세요.
 administration|관리, 행정|She works in administration.|그녀는 행정 일을 해요.
 civil|시민의, 예의 바른|He works as a civil engineer.|그는 토목 기사예요.
@@ -867,8 +867,8 @@ cash|현금|I don't have any cash.|현금이 없어요.
 band|밴드|He plays in a band.|그는 밴드에서 연주해요.
 impact|영향|It had a big impact on me.|저에게 큰 영향을 줬어요.
 protect|보호하다|Sunglasses protect your eyes.|선글라스는 눈을 보호해요.
-color|색|What color is it?|무슨 색이야?
-sweet|단|No, I don't. I like sweet food.|아니요. 단 음식을 좋아해요.
+color|색|What color is it?|무슨 색이에요?
+sweet|단|This cake is too sweet.|이 케이크는 너무 달아요.
 yesterday|어제|I called you yesterday.|어제 전화했어요.
 bought|샀다 (buy의 과거)|I bought a new bag.|새 가방을 샀어요.
 finish|끝내다|We need to finish this.|이걸 끝내야 해요.
@@ -885,7 +885,7 @@ literally|말 그대로|I literally ran all the way.|말 그대로 내내 뛰어
 luck|행운|Good luck on your test!|시험 잘 봐요!
 marriage|결혼|They have a happy marriage.|그들은 행복한 결혼 생활을 해요.
 necessary|필요한|Is it necessary to book?|예약이 필요한가요?
-rich|부유한|If I were rich, I'd travel.|부자라면 여행할 텐데.
+rich|부유한|If I were rich, I'd travel.|부자라면 여행할 거예요.
 skin|피부|My skin is dry in winter.|겨울에는 피부가 건조해요.
 thus|그러므로|He was ill and thus stayed home.|그는 아파서 집에 있었어요.
 touch|만지다|Please don't touch.|만지지 마세요.
@@ -965,7 +965,7 @@ camera|카메라|I've been using this camera for a year.|이 카메라를 1년�
 avoid|피하다|I avoid fast food.|저는 패스트푸드를 피해요.
 trial|시험, 시도|Is there a free trial?|무료 체험이 있나요?
 environment|환경|We must protect the environment.|환경을 보호해야 해요.
-evening|저녁|Yes, at seven in the evening.|네, 저녁 7시예요.
+evening|저녁|I study in the evening.|저는 저녁에 공부해요.
 coffee|커피|Do you like coffee?|커피 좋아해요?
 library|도서관|Is there a library near here?|이 근처에 도서관이 있나요?
 activity|활동|What activities do you enjoy?|어떤 활동을 즐기세요?
@@ -1012,7 +1012,7 @@ demand|수요, 요구하다|Demand for masks is high.|마스크 수요가 많아
 engine|엔진|The engine makes a strange noise.|엔진에서 이상한 소리가 나요.
 famous|유명한|This place is famous for noodles.|여기는 국수로 유명해요.
 investment|투자|It's a safe investment.|그건 안전한 투자예요.
-lie|거짓말, 눕다|Don't lie to me.|나한테 거짓말하지 마.
+lie|거짓말, 눕다|Don't lie to me.|저한테 거짓말하지 마세요.
 partner|동료, 짝|Practice with your partner.|짝과 함께 연습하세요.
 southern|남쪽의|We traveled around southern Italy.|이탈리아 남부를 여행했어요.
 structure|구조|The structure of the building is strong.|건물 구조가 튼튼해요.
@@ -1021,9 +1021,9 @@ twice|두 번|I go to the gym twice a week.|일주일에 두 번 헬스장에 �
 wind|바람|The wind is strong today.|오늘 바람이 세요.
 square|광장|We met in the town square.|우리는 마을 광장에서 만났어요.
 airport|공항|How far is the airport?|공항이 얼마나 멀어요?
-worry|걱정하다|Don't worry. What's your name?|걱정하지 마. 이름이 뭐니?
+worry|걱정하다|Don't worry about it.|걱정하지 마세요.
 solution|해결책|We found a solution.|해결책을 찾았어요.
-sad|슬픈|Are you sad?|슬퍼?
+sad|슬픈|Why are you so sad?|왜 그렇게 슬퍼해요?
 begin|시작하다|Let's begin.|시작합시다.
 bus|버스|He drives a bus.|그는 버스를 운전해요.
 smart|똑똑한|Your son is very smart.|아드님이 아주 똑똑하네요.
@@ -1038,7 +1038,7 @@ owner|주인|Who's the owner of this car?|이 차 주인이 누구예요?
 previously|이전에|I previously worked in sales.|저는 전에 영업을 했어요.
 scale|규모, 저울|Step on the scale, please.|저울에 올라가세요.
 separate|분리된, 나누다|Can we get separate checks?|계산서를 따로 받을 수 있나요?
-throw|던지다|Throw me the ball.|공을 던져 줘.
+throw|던지다|Throw me the ball.|공을 던져 주세요.
 totally|완전히|I totally forgot.|완전히 잊어버렸어요.
 wedding|결혼식|The wedding is in June.|결혼식은 6월이에요.
 fourth|네 번째의|This is my fourth visit.|네 번째 방문이에요.
@@ -1089,7 +1089,7 @@ weird|이상한|I had a weird dream.|이상한 꿈을 꿨어요.
 waste|낭비하다, 쓰레기|Don't waste your time.|시간 낭비하지 마세요.
 silver|은|Is it made of real silver?|진짜 은으로 만든 거예요?
 rise|오르다|Prices are rising.|물가가 오르고 있어요.
-animal|동물|What animal do you see?|무슨 동물이 보이니?
+animal|동물|What's your favorite animal?|가장 좋아하는 동물이 뭐예요?
 memory|추억|I have good memories of school.|학교에 대한 좋은 추억이 있어요.
 artist|예술가, 화가|My brother is an artist.|제 형은 예술가예요.
 window|창문|Can I open the window?|창문 열어도 돼요?
@@ -1111,7 +1111,7 @@ wild|야생의|We saw wild animals.|야생 동물을 봤어요.
 winner|승자|The winner gets a free trip.|우승자는 무료 여행을 받아요.
 strength|강점|What is your biggest strength?|가장 큰 강점은 무엇인가요?
 option|선택지|What are my options?|어떤 선택지가 있나요?
-bag|가방|This is my bag.|이건 내 가방이야.
+bag|가방|Is this your bag?|이거 당신 가방이에요?
 bet|내기하다, 장담하다|I bet he's late again.|장담하는데 그는 또 늦을 거예요.
 camp|야영지, 야영하다|We camped by the lake.|호숫가에서 야영했어요.
 cast|출연진, 던지다|The movie has a great cast.|그 영화는 출연진이 좋아요.
@@ -1128,9 +1128,9 @@ till|~까지|I worked till midnight.|자정까지 일했어요.
 trouble|문제, 곤란|I'm in trouble.|곤란한 일이 생겼어요.
 improve|나아지다, 향상시키다|I want to improve my English.|영어 실력을 늘리고 싶어요.
 prevent|막다, 예방하다|Washing your hands prevents colds.|손 씻기는 감기를 예방해요.
-gift|선물|Hi! Are you looking for a gift?|안녕하세요! 선물을 찾으세요?
+gift|선물|I need a gift for my mom.|엄마께 드릴 선물이 필요해요.
 dinner|저녁 식사|We're making dinner.|우리는 저녁을 만들고 있어요.
-cat|고양이|This is my cat.|얘는 내 고양이야.
+cat|고양이|My cat sleeps all day.|제 고양이는 하루 종일 자요.
 produce|생산하다|This farm produces milk.|이 농장은 우유를 생산해요.
 apart|떨어져|They live far apart.|그들은 멀리 떨어져 살아요.
 aware|알고 있는|I wasn't aware of that.|그건 몰랐어요.
@@ -1169,7 +1169,7 @@ patient|환자|The doctor has many patients.|그 의사는 환자가 많아요.
 rare|드문|Snow is rare here.|여기는 눈이 드물어요.
 host|주인, 주최자|Our host was lovely.|집주인이 정말 좋았어요.
 birthday|생일|It's my birthday!|오늘 제 생일이에요!
-apple|사과|How about an apple?|사과는 어때?
+apple|사과|I eat an apple every day.|저는 매일 사과를 먹어요.
 alive|살아 있는|My grandparents are still alive.|조부모님은 아직 살아 계세요.
 connection|연결, 환승|The connection is bad.|연결이 안 좋아요.
 fellow|동료, 친구|My fellow students are friendly.|함께 공부하는 학생들이 친절해요.
@@ -1274,7 +1274,7 @@ festival|축제|The food festival starts today.|음식 축제가 오늘 시작�
 fuel|연료|We're running out of fuel.|연료가 떨어져 가요.
 ill|아픈|She's been ill since Monday.|그녀는 월요일부터 아파요.
 initial|처음의, 머리글자|My initial plan was different.|처음 계획은 달랐어요.
-kick|차다|Kick the ball to me.|나한테 공을 차.
+kick|차다|Kick the ball to me.|저한테 공을 차 주세요.
 mail|우편, 메일|Did the mail come yet?|우편물이 벌써 왔나요?
 massive|거대한|There was a massive line.|줄이 엄청나게 길었어요.
 plane|비행기|The plane leaves at ten.|비행기는 10시에 떠나요.
@@ -1363,15 +1363,15 @@ cook|요리하다, 요리사|I cook dinner every night.|저는 매일 저녁을 
 Korea|한국|Have you ever been to Korea?|한국에 가 본 적 있으세요?
 cute|귀여운|He's so cute!|정말 귀엽다!
 kitchen|부엌|I have a small kitchen.|작은 부엌이 있어요.
-apartment|아파트|No, I live in an apartment.|아니요, 아파트에 살아요.
+apartment|아파트|I live in an apartment.|저는 아파트에 살아요.
 quiet|조용한|Please be quiet.|조용히 해 주세요.
 thousand|천|It costs five thousand won.|5천 원이에요.
-smile|미소 짓다|Smile! I have a candy for you.|웃어 봐! 너 줄 사탕이 있어.
+smile|미소 짓다|You have a nice smile.|미소가 멋지네요.
 chicken|닭고기|How about chicken?|닭고기는 어때요?
 meat|고기|This meat is very tender.|이 고기는 아주 부드러워요.
 Tuesday|화요일|It's Tuesday and Friday.|화요일이랑 금요일이에요.
 Thursday|목요일|It should arrive by Thursday.|목요일까지는 도착할 것입니다.
-orange|오렌지|Orange! And yellow.|주황색이요! 그리고 노란색이요.
+orange|오렌지|I ate two oranges.|오렌지를 두 개 먹었어요.
 breakfast|아침 식사|What did you have for breakfast?|아침에 뭐 먹었어요?
 bright|밝은|The room is warm and bright.|방이 따뜻하고 밝아요.
 ticket|표|Where can I buy a ticket?|표는 어디서 살 수 있나요?
@@ -1393,12 +1393,12 @@ sing|노래하다|She sings well.|그녀는 노래를 잘해요.
 wet|젖은|My shoes are wet.|신발이 젖었어요.
 degrees|도(온도)|It's twenty degrees today.|오늘은 20도예요.
 hat|모자|How much is this hat?|이 모자 얼마예요?
-bike|자전거|I have a red bike.|나 빨간 자전거 있어.
+bike|자전거|I ride my bike to work.|저는 자전거로 출근해요.
 stayed|머물렀다|We stayed at a hotel.|호텔에 묵었어요.
 singer|가수|My sister is a singer.|제 누나는 가수예요.
 tall|키가 큰|Is he tall?|키가 커요?
 pilot|조종사|The pilot made an announcement.|조종사가 안내 방송을 했어요.
-engineer|엔지니어|No, I'm not. I'm an engineer.|아니요. 저는 엔지니어예요.
+engineer|엔지니어|My husband is an engineer.|제 남편은 엔지니어예요.
 bread|빵|I'm full of bread already.|벌써 빵으로 배가 불러요.
 shower|샤워기|Is it OK to take a shower?|샤워해도 되나요?
 smell|냄새가 나다|Something smells good.|맛있는 냄새가 나요.
@@ -1409,18 +1409,18 @@ wash|씻다|Can I wash my hands?|손 씻어도 돼요?
 uncle|삼촌|My uncle lives in Busan.|삼촌은 부산에 사세요.
 clock|시계|Is it a clock?|그것은 시계예요?
 desk|책상|Is it on the desk?|책상 위에 있어요?
-pizza|피자|How about pizza?|피자 어때?
+pizza|피자|Let's order pizza.|피자 시켜요.
 gym|체육관|I go to the gym after work.|퇴근하고 체육관에 가요.
 boring|지루한|The movie was boring.|영화가 지루했어요.
 ear|귀|My left ear hurts.|왼쪽 귀가 아파요.
-flower|꽃|Oh, good. She likes flowers.|아, 좋다. 엄마는 꽃을 좋아해.
+flower|꽃|These flowers are beautiful.|이 꽃들 정말 예뻐요.
 cousin|사촌|My cousin lives in Canada.|사촌이 캐나다에 살아요.
 remote|리모컨|Where's the TV remote?|텔레비전 리모컨 어디 있어요?
-nurse|간호사|She's a nurse. She works at a hospital.|간호사야. 병원에서 일해.
+nurse|간호사|My sister is a nurse.|제 여동생은 간호사예요.
 pen|펜|Is this pen yours?|이 펜은 당신 거예요?
 coat|코트|Put on your coat.|코트를 입으세요.
 glasses|안경|These are my glasses.|이것은 제 안경이에요.
-delicious|맛있는|Yes, please. It looks delicious.|네, 주세요. 맛있어 보여요.
+delicious|맛있는|This soup is delicious.|이 수프 정말 맛있어요.
 ate|먹었다 (eat의 과거)|I ate too much.|너무 많이 먹었어요.
 boots|장화, 부츠|My boots are wet.|부츠가 젖었어요.
 midnight|자정|I went to bed at midnight.|자정에 잤어요.
@@ -1445,17 +1445,17 @@ slept|잤다|I slept for ten hours.|열 시간을 잤어요.
 aunt|이모, 고모|My aunt lives next door.|이모가 옆집에 사세요.
 farmer|농부|His uncle is a farmer.|그의 삼촌은 농부예요.
 wallet|지갑|Where's my wallet?|제 지갑이 어디 있죠?
-vegetables|채소|Eat your vegetables.|채소를 먹으렴.
+vegetables|채소|Eat your vegetables.|채소를 드세요.
 soup|수프, 국|I don't like hot soup.|뜨거운 국은 안 좋아해요.
 grandmother|할머니|My grandmother makes great soup.|할머니는 국을 정말 잘 끓이세요.
 stairs|계단|Let's take the stairs.|계단으로 가요.
 invitation|초대, 초대장|Thanks for the invitation.|초대 감사합니다.
 homework|숙제|Did you do your homework?|숙제했어요?
-noon|정오|How about noon?|정오 어때?
+noon|정오|Let's meet at noon.|정오에 만나요.
 potato|감자|I need some potatoes.|감자가 좀 필요해요.
 tooth|이, 치아|My tooth hurts.|이가 아파요.
 sunny|화창한|It was sunny yesterday.|어제는 화창했어요.
-rainbow|무지개|Let's draw a rainbow!|무지개를 그리자!
+rainbow|무지개|Look, there's a rainbow!|봐요, 무지개예요!
 laundry|빨래|I'll help you with the laundry.|빨래 도와줄게요.
 lamp|램프|The lamp is next to the bed.|램프는 침대 옆에 있어요.
 o'clock|(정각) ~시|It's at three o'clock.|3시예요.
@@ -1472,7 +1472,7 @@ towel|수건|I need a clean towel.|깨끗한 수건이 필요해요.
 luckily|다행히|Luckily, a kind man helped us.|다행히 친절한 분이 도와주셨어요.
 umbrella|우산|That's an umbrella.|저것은 우산입니다.
 onion|양파|No onions, please.|양파는 빼 주세요.
-candle|양초|It's a candle. It smells like an orange.|양초예요. 오렌지 향이 나요.
+candle|양초|Light the candle, please.|양초에 불을 붙여 주세요.
 spoon|숟가락|A spoon, please.|숟가락 주세요.
 sour|신|This orange is sour.|이 오렌지는 시어요.
 dentist|치과 의사|She has to see a dentist.|그녀는 치과에 가야 해요.
@@ -1481,7 +1481,7 @@ sofa|소파|I fell asleep on the sofa.|소파에서 잠들었어요.
 spicy|매운|Do you like spicy food?|매운 음식 좋아해요?
 picnic|소풍|Let's have a picnic.|소풍 가요.
 drawer|서랍|The keys are in the drawer.|열쇠는 서랍 안에 있어요.
-balcony|발코니|No, but it has a big balcony.|아니요, 그래도 큰 발코니가 있어요.
+balcony|발코니|The room has a balcony.|그 방에는 발코니가 있어요.
 supermarket|슈퍼마켓|There isn't a supermarket here.|여기에는 슈퍼마켓이 없어요.
 backpack|배낭|My backpack is heavy.|제 배낭은 무거워요.
 notebook|공책|It's a notebook.|그건 공책이에요.
@@ -1489,11 +1489,11 @@ salty|짠|The soup is too salty.|국이 너무 짜요.
 skate|스케이트를 타다|Can you skate?|스케이트 탈 줄 알아요?
 rainy|비 오는|It's hot and rainy.|덥고 비가 많이 와요.
 strawberry|딸기|I love strawberry jam.|저는 딸기잼을 좋아해요.
-noodles|면, 국수|Do you want rice or noodles?|밥 먹을래, 국수 먹을래?
-scarf|목도리|Wear a scarf. You'll get cold.|목도리 하세요. 추워질 거예요.
+noodles|면, 국수|I had noodles for lunch.|점심으로 국수를 먹었어요.
+scarf|목도리|I like your scarf.|목도리가 멋지네요.
 bakery|빵집|Does she work at a bakery?|그녀는 빵집에서 일해요?
-noisy|시끄러운|The old one is less noisy.|예전 것이 덜 시끄러워요.
-carrot|당근|And some carrots?|당근도 줄까?
+noisy|시끄러운|This cafe is too noisy.|이 카페는 너무 시끄러워요.
+carrot|당근|My son doesn't like carrots.|아들은 당근을 안 좋아해요.
 scissors|가위|Can I use your scissors?|가위 좀 써도 될까요?
 windy|바람 부는|It's windy today.|오늘 바람이 불어요.
 cloudy|흐린|Is it cloudy?|흐려요?
@@ -1526,7 +1526,7 @@ planet|행성|Earth is our planet.|지구는 우리의 행성이에요.
 shopping|쇼핑|I hate shopping alone.|혼자 쇼핑하는 건 싫어요.
 soft|부드러운|This blanket is so soft.|이 담요는 정말 부드러워요.
 transport|운송, 교통|Is transport included?|교통편이 포함돼 있나요?
-sugar|설탕|Thank you. And without sugar, please.|감사합니다. 그리고 설탕은 빼 주세요.
+sugar|설탕|I don't take sugar in my coffee.|저는 커피에 설탕을 안 넣어요.
 email|이메일|Thank you for your email.|이메일 감사합니다.
 loan|대출|I'm paying back a loan.|대출을 갚고 있어요.
 stuck|꽉 끼인|The door is stuck.|문이 꽉 끼었어요.
@@ -1571,7 +1571,7 @@ weak|약한|The signal is weak here.|여기는 신호가 약해요.
 milk|우유|I'd like tea with milk.|우유 넣은 차로 주세요.
 comfortable|편한|This bed is so comfortable.|이 침대는 정말 편해요.
 concern|걱정, 우려|Do you have any concerns?|걱정되는 점 있으세요?
-angry|화난|Are you angry?|화났어?
+angry|화난|Is he still angry?|그는 아직 화났어요?
 holiday|명절, 공휴일|Is tomorrow a holiday?|내일이 공휴일이에요?
 chain|사슬, 체인|It's a big coffee chain.|그곳은 큰 커피 체인이에요.
 chapter|장, 챕터|I finished the first chapter.|첫 장을 다 읽었어요.
@@ -1633,7 +1633,7 @@ zero|영, 0|My score was zero.|제 점수는 0점이었어요.
 shirt|셔츠|I like your shirt.|셔츠가 멋지네요.
 neck|목|My neck hurts.|목이 아파요.
 blame|탓하다|Don't blame yourself.|자신을 탓하지 마세요.
-bird|새|No. It's a bird.|아니. 새야.
+bird|새|A bird is singing outside.|밖에서 새가 노래하고 있어요.
 basically|기본적으로|Basically, it's free.|기본적으로 무료예요.
 champion|우승자|She's the world champion.|그녀는 세계 챔피언이에요.
 crisis|위기|The company is in crisis.|회사가 위기예요.
@@ -1815,7 +1815,7 @@ counter|계산대|Please pay at the counter.|계산대에서 계산해 주세요
 basketball|농구|Do you play basketball?|농구하세요?
 golf|골프|I've played golf twice.|골프를 두 번 쳐 봤어요.
 expert|전문가|I'm not an expert.|저는 전문가가 아니에요.
-button|버튼|Then press the green button.|그다음 초록 버튼을 누르세요.
+button|버튼|Press the red button.|빨간 버튼을 누르세요.
 tool|연장, 도구|Do you have the right tools?|알맞은 연장이 있어요?
 pattern|패턴|I like the pattern on this dress.|이 원피스 무늬가 마음에 들어요.
 arrest|체포하다|The police arrested two men.|경찰이 두 남자를 체포했어요.
@@ -1871,7 +1871,7 @@ sight|시력, 광경|It was a beautiful sight.|아름다운 광경이었어요.
 significantly|크게, 상당히|Sales went up significantly.|매출이 크게 올랐어요.
 widely|널리|English is widely spoken here.|여기서는 영어가 널리 쓰여요.
 worldwide|전 세계에|The song is popular worldwide.|그 노래는 전 세계에서 인기예요.
-exciting|신나는|That sounds exciting. How big is the team?|흥미롭네요. 팀은 몇 명인가요?
+exciting|신나는|The game was exciting.|경기가 신났어요.
 baseball|야구|Let's watch the baseball game.|야구 경기를 봐요.
 print|출력하다|Can you print this?|이거 출력해 줄 수 있어요?
 quit|그만두다|I quit my job.|직장을 그만뒀어요.
@@ -1899,7 +1899,7 @@ solar|태양의|This light uses solar energy.|이 전등은 태양 에너지를 
 somehow|어떻게든|We'll get there somehow.|어떻게든 도착할 거예요.
 ultimate|최종적인, 최고의|My ultimate goal is to live abroad.|제 최종 목표는 해외에 사는 거예요.
 unknown|알려지지 않은|The cause is unknown.|원인은 알려지지 않았어요.
-cake|케이크|I like cake.|나는 케이크가 좋아.
+cake|케이크|Who made this cake?|이 케이크 누가 만들었어요?
 sample|샘플, 견본|Can I try a sample?|시식해 볼 수 있을까요?
 burn|화상, 데다|I burned my hand this morning.|오늘 아침에 손을 데었어요.
 anniversary|기념일|Today is our anniversary.|오늘이 우리 기념일이에요.
@@ -1929,7 +1929,7 @@ steam|증기|Steam is coming from the pot.|냄비에서 김이 나요.
 survive|살아남다|Only two people survived.|두 사람만 살아남았어요.
 therapy|치료, 요법|Music therapy helped her.|음악 치료가 그녀에게 도움이 됐어요.
 witness|목격자|Was there any witness?|목격자가 있었나요?
-pink|분홍색|I like pink.|나는 분홍색이 좋아.
+pink|분홍색|She painted her room pink.|그녀는 방을 분홍색으로 칠했어요.
 aim|목표, 겨냥하다|My aim is to speak fluently.|제 목표는 유창하게 말하는 거예요.
 campus|교정, 캠퍼스|The campus is beautiful in spring.|봄에는 교정이 아름다워요.
 cap|모자, 뚜껑|He's wearing a baseball cap.|그는 야구 모자를 쓰고 있어요.
@@ -2010,7 +2010,7 @@ vast|광대한|The desert is vast.|사막은 광대해요.
 appointment|약속, 예약|I have an appointment at three.|3시에 예약이 있어요.
 speaker|스피커|The speaker isn't working.|스피커가 안 돼요.
 highway|고속도로|The highway is closed.|고속도로가 막혔어요.
-celebrate|축하하다|Let's celebrate!|축하해요, 우리!
+celebrate|축하하다|Let's celebrate!|축하합시다!
 repeat|반복하다|Could you repeat that?|다시 한번 말씀해 주시겠어요?
 rough|거친, 대략의|The road is rough.|길이 울퉁불퉁해요.
 chocolate|초콜릿|I can't stop eating chocolate.|초콜릿을 계속 먹게 돼요.
@@ -2334,7 +2334,7 @@ entrance|입구|Where's the entrance?|입구가 어디예요?
 damaged|손상된|The box is damaged.|상자가 파손됐어요.
 reduction|감소, 인하|We asked for a price reduction.|가격 인하를 요청했어요.
 narrow|좁은|The street is narrow.|길이 좁아요.
-bye|잘 가|Bye, see you tomorrow!|안녕, 내일 봐!
+bye|잘 가|Bye, see you tomorrow!|안녕히 가세요, 내일 봐요!
 resident|거주자|Only residents can park here.|거주자만 여기 주차할 수 있어요.
 amendment|수정안|They voted on the amendment.|그들은 수정안에 투표했어요.
 angle|각도|Take it from a different angle.|다른 각도에서 찍으세요.
@@ -2700,7 +2700,7 @@ satisfied|만족한|Are you satisfied with the service?|서비스에 만족하�
 slip|미끄러지다|I slipped on the ice.|얼음에 미끄러졌어요.
 spare|여분의|Do you have a spare key?|여분의 열쇠가 있나요?
 specialist|전문가, 전문의|You should see a specialist.|전문의에게 가 보세요.
-stranger|낯선 사람|Don't talk to strangers.|낯선 사람과 이야기하지 마라.
+stranger|낯선 사람|Don't talk to strangers.|낯선 사람과 이야기하지 마세요.
 surprising|놀라운|That's not surprising.|놀랄 일은 아니네요.
 tourism|관광업|The island depends on tourism.|그 섬은 관광에 의존해요.
 tap|가볍게 두드리다, 갖다 대다|Tap your card here.|카드를 여기에 대세요.
@@ -2837,7 +2837,7 @@ tunnel|터널|We drove through a tunnel.|차로 터널을 지나갔어요.
 destination|목적지|What's your destination?|목적지가 어디세요?
 deposit|보증금, 예약금|Is there a deposit?|보증금이 있나요?
 habit|습관|It's a bad habit.|나쁜 습관이에요.
-robot|로봇|I have a robot.|나 로봇 있어.
+robot|로봇|The robot cleans the floor.|그 로봇은 바닥을 청소해요.
 shoe|신발|Where is my shoe?|내 신발 어디 있어요?
 asset|자산|Your experience is a real asset.|당신의 경험은 큰 자산이에요.
 photograph|사진|This is an old photograph.|이건 오래된 사진이에요.
@@ -3087,7 +3087,7 @@ ceiling|천장|The ceiling is very high.|천장이 아주 높아요.
 heating|난방|The heating isn't working.|난방이 안 돼요.
 carpet|양탄자|The carpet is dirty.|양탄자가 더러워요.
 collapse|무너지다|The old bridge collapsed.|낡은 다리가 무너졌어요.
-soap|비누|Okay. Where is the soap?|네. 비누 어디 있어요?
+soap|비누|Is there any soap?|비누 있나요?
 bless|축복하다|Bless you!|(재채기한 사람에게) 몸조심하세요!
 adoption|입양|Adoption changed their lives.|입양은 그들의 삶을 바꿨어요.
 anonymous|익명의|The letter was anonymous.|그 편지는 익명이었어요.
@@ -3633,10 +3633,10 @@ tide|조수, 밀물과 썰물|The tide is coming in.|밀물이 들어오고 있�
 withdraw|인출하다, 철회하다|I need to withdraw some cash.|현금을 좀 찾아야 해요.
 withdrawal|인출, 철수|There's a fee for each withdrawal.|인출할 때마다 수수료가 있어요.
 subway|지하철|I came here by subway.|지하철로 왔어요.
-passport|여권|Yes, here's my passport.|네, 여권 여기 있어요.
+passport|여권|Don't forget your passport.|여권 잊지 마세요.
 tablet|알약|Take one tablet twice a day.|하루 두 번 한 알씩 드세요.
 graph|그래프|The graph shows our sales.|그래프는 우리 매출을 보여 줘요.
-tent|텐트|Let's put up the tent.|텐트를 치자.
+tent|텐트|Let's put up the tent.|텐트를 칩시다.
 dot|점|She wore a dress with white dots.|그녀는 흰 점무늬 옷을 입었어요.
 rabbit|토끼|The rabbit is eating a carrot.|토끼가 당근을 먹고 있어요.
 immigrant|이민자|His parents were immigrants.|그의 부모님은 이민자였어요.
@@ -3826,7 +3826,7 @@ arrange|마련하다, 정리하다|Can you arrange a taxi?|택시를 불러 주�
 donation|기부|Every donation helps.|모든 기부가 도움이 돼요.
 survivor|생존자|She's a cancer survivor.|그녀는 암을 이겨 낸 사람이에요.
 acute|급성의, 심한|He has acute pain.|그는 급성 통증이 있어요.
-behave|행동하다|Behave yourself.|얌전히 굴어라.
+behave|행동하다|Behave yourself.|얌전히 행동하세요.
 camping|캠핑|We go camping every summer.|우리는 여름마다 캠핑을 가요.
 chin|턱|You have sauce on your chin.|턱에 소스 묻었어요.
 civic|시민의|Voting is a civic duty.|투표는 시민의 의무예요.
@@ -4276,7 +4276,7 @@ unite|연합하다|The crisis united the country.|위기가 나라를 하나로 
 unlock|잠금을 풀다|I can't unlock the door.|문을 열 수가 없어요.
 vet|수의사|I took my cat to the vet.|고양이를 수의사에게 데려갔어요.
 wagon|수레|The kids rode in the wagon.|아이들이 수레에 탔어요.
-snack|간식|Thanks. Are these snacks on sale?|고맙습니다. 이 과자 할인하나요?
+snack|간식|I brought some snacks.|간식을 좀 가져왔어요.
 relaxing|마음이 편해지는|The music is relaxing.|음악이 마음을 편하게 해 줘요.
 particle|입자|Tiny dust particles are in the air.|공기 중에 작은 먼지 입자가 있어요.
 slope|기울기|The ski slope is open.|스키장이 열렸어요.
@@ -4482,7 +4482,7 @@ gateway|관문|Incheon is the gateway to Korea.|인천은 한국의 관문이에
 innocence|결백, 순수함|He proved his innocence.|그는 결백을 증명했어요.
 justification|정당한 이유|There's no justification for this.|이건 정당화될 수 없어요.
 merry|즐거운|Merry Christmas!|메리 크리스마스!
-naughty|버릇없는|Don't be naughty.|말썽 부리지 마.
+naughty|버릇없는|Don't be naughty.|말썽 부리지 마세요.
 notorious|악명 높은|This road is notorious for accidents.|이 길은 사고로 악명 높아요.
 obey|따르다, 복종하다|Dogs obey their owners.|개는 주인 말을 들어요.
 overly|지나치게|Don't be overly critical.|지나치게 비판하지 마세요.
@@ -4695,7 +4695,7 @@ thirsty|목마른|I'm so thirsty.|너무 목말라요.
 anticipate|예상하다|We don't anticipate any delays.|지연은 없을 것으로 예상해요.
 renew|갱신하다|I need to renew my passport.|여권을 갱신해야 해요.
 rumor|소문|I heard a rumor about you.|당신에 대한 소문을 들었어요.
-warranty|품질 보증|Yes, a one-year warranty is included.|네, 1년 보증이 포함돼 있어요.
+warranty|품질 보증|It has a one-year warranty.|품질 보증 기간은 1년이에요.
 popcorn|팝콘|Let's get some popcorn.|팝콘 사요.
 notify|통지하다|Please notify me by text.|문자로 알려 주세요.
 shrink|줄어들다|My sweater shrank in the wash.|스웨터가 세탁하다 줄었어요.
@@ -4987,7 +4987,7 @@ campsite|야영지|We found a nice campsite.|좋은 야영지를 찾았어요.
 faucet|수도꼭지|Turn off the faucet.|수도꼭지를 잠그세요.
 doorbell|초인종|I didn't hear the doorbell.|초인종 소리를 못 들었어요.
 secondhand|중고의|I like secondhand books.|저는 헌책을 좋아해요.
-crayon|크레용|Yay! I have a red crayon.|야호! 저 빨간 크레용 있어요.
+crayon|크레용|Can I use your crayons?|크레용 좀 써도 돼요?
 escalator|에스컬레이터|The escalator is broken.|에스컬레이터가 고장 났어요.
 refreshments|다과|Refreshments are on the table.|다과는 탁자 위에 있어요.
 handout|나눠 주는 자료|Please take a handout.|자료를 한 장씩 가져가세요.
