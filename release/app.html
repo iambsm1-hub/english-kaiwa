@@ -90,9 +90,10 @@ select,input[type=text],textarea{background-color:var(--up);border:1.5px solid v
 .lvs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin-top:16px}.lvs button{background:none;padding:12px 10px 13px;text-align:left;line-height:1.3}.lvs b{display:block;font-size:18px;font-weight:700}.lvs small{font-size:15px;font-weight:500;color:var(--soft)}.lvs u{display:block;height:7px;border-radius:9px;margin-top:8px;background:linear-gradient(90deg,var(--blue) var(--p),color-mix(in srgb,currentColor 18%,transparent) 0)}.lvs [aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:none}.lvs [aria-pressed=true] small{color:#fff}.lvs [aria-pressed=true] u{background:linear-gradient(90deg,var(--pink) var(--p),#ffffff4d 0)}
 .rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:36px}.rh h3{font-size:21px}.rh b{white-space:nowrap;color:var(--bluet)}
 .road{position:relative;margin:14px auto 0;max-width:640px;margin-inline:auto}.road svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.road path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}.r0{stroke:light-dark(#d9dbe6,#3a3a46);stroke-width:30px}.r1{stroke:var(--blue);stroke-width:30px}.r2{stroke:light-dark(#fff,#c9cbe0);stroke-width:2.5px;stroke-dasharray:9 11;opacity:.9}
-.road ol{position:relative;list-style:none;margin:0;padding:0 9%;height:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:160px}.nd{width:100%;height:100%;background:none!important;box-shadow:none!important;padding:0 2px;display:block;position:relative;border-radius:16px}.nd i{position:absolute;left:50%;top:54px;translate:-50% -50%;width:62px;height:62px;border-radius:50%;padding:5px;background:conic-gradient(var(--blue) var(--p),light-dark(#aeb2c6,#6d6d80) 0);font-style:normal}.nd s{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--bg);color:var(--ink);text-decoration:none;font:700 21px/1 "Schibsted Grotesk",sans-serif}.nd.ok s{background:var(--blue);color:#fff}.road .nd svg{position:static;width:30px;height:30px}.road .nd path{stroke:currentColor;stroke-width:4px}.nd.sq i,.nd.sq s{border-radius:19px}.nd.sq s{border-radius:14px}
-.nd span{position:absolute;inset:91px 0 auto;font-size:15px;line-height:1.28;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-inline:5px}.nd em{position:absolute;left:50%;top:-5px;translate:-50%;white-space:nowrap;font-style:normal;font-size:14px;font-weight:700;line-height:1;background:var(--ink);color:var(--bg);padding:5px 9px;border-radius:99px;z-index:1}.nd.now i{width:74px;height:74px;padding:6px;box-shadow:0 0 0 5px color-mix(in srgb,var(--pink) 75%,transparent)}.nd.now s{background:var(--pink);color:var(--pinkink);font-size:25px}.nd.now span{inset:99px 0 auto;font-weight:700;color:var(--bluet)}.nd:hover span{color:var(--bluet)}
+.road ol{position:relative;list-style:none;margin:0;padding:0 9%;height:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:176px}.nd{width:100%;height:100%;background:none!important;box-shadow:none!important;padding:0 2px;display:block;position:relative;border-radius:16px}.nd i{position:absolute;left:50%;top:54px;translate:-50% -50%;width:62px;height:62px;border-radius:50%;padding:5px;background:conic-gradient(var(--blue) var(--p),light-dark(#aeb2c6,#6d6d80) 0);font-style:normal}.nd s{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--bg);color:var(--ink);text-decoration:none;font:700 21px/1 "Schibsted Grotesk",sans-serif}.nd.ok s{background:var(--blue);color:#fff}.road .nd svg{position:static;width:30px;height:30px}.road .nd path{stroke:currentColor;stroke-width:4px}.nd.sq i,.nd.sq s{border-radius:19px}.nd.sq s{border-radius:14px}
+.nd span{position:absolute;inset:91px 0 auto;font-size:15px;line-height:1.28;font-weight:600;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;padding-inline:1px}.nd em{position:absolute;left:50%;top:-5px;translate:-50%;white-space:nowrap;font-style:normal;font-size:14px;font-weight:700;line-height:1;background:var(--ink);color:var(--bg);padding:5px 9px;border-radius:99px;z-index:1}.nd.now i{width:74px;height:74px;padding:6px;box-shadow:0 0 0 5px color-mix(in srgb,var(--pink) 75%,transparent)}.nd.now s{background:var(--pink);color:var(--pinkink);font-size:25px}.nd.now span{inset:99px 0 auto;font-weight:700;color:var(--bluet)}.nd:hover span{color:var(--bluet)}
 .xk{display:inline-flex;max-width:100%;background:#00000038;border-radius:99px;padding:4px;margin-bottom:20px}.xk button{background:none;box-shadow:none;color:#fff;border-radius:99px;padding:8px 18px}.xk [aria-pressed=true]{background:#fff;color:#1a2fb8}
+@media(max-width:350px){.lvs{gap:6px}.lvs button{padding-inline:7px}.lvs b{font-size:16px;white-space:nowrap}}
 /* 시험 */
 .xh{max-width:1000px;background:var(--blue);color:#fff;border-radius:30px;padding:clamp(28px,5vw,48px)}.plat{padding:0 8px}.xh h2{font-size:clamp(30px,6vw,44px)}.xh .main{box-shadow:none;background:#fff;color:#1a2fb8;border-radius:99px;padding:14px 28px}.xh .row{margin-top:22px}
 @media(min-width:820px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px 40px;align-items:center}.hero .duo{grid-column:2;grid-row:1/3}.hero .go{align-self:end}.hero>div:first-child{align-self:start}}
@@ -4819,15 +4820,15 @@ const GAME = E => {
   const { esc, plain, eng, mix, speak, sayBtn, note, pcOf, met } = E, KNOW = 3;
   let P = null, tm = 0, iv = 0;
   const st = () => E.st(), kids = () => PARTS5[E.part()].no === "어린이", word = s => plain(s);
-  const all = PARTS5.flatMap(p => p.list).flatMap(l => l.words.map((w, n) => ({ id: l.id + ":w" + n, en: word(w.en), ko: w.ko, pic: w.pic, l })));
+  const all = [...PARTS5.flatMap(p => p.list), ...XSTEP].flatMap(l => l.words.map((w, n) => ({ id: l.id + ":w" + n, en: word(w.en), ko: w.ko, pic: w.pic, l })));
   const lv = w => st().words[w.id]?.r ?? -1; // -1 아직 안 봄
   // 어린이 판은 그림으로 고르므로 같은 그림도 함께 내지 않는다
   const clash = (a, b) => E.clash(a, b) || kids() && !!a.pic && a.pic === b.pic;
   const uniq = ws => ws.filter((w, i) => !ws.slice(0, i).some(v => clash(v, w)));
-  const inPart = () => all.filter(w => w.l.part === E.part());
+  const inPart = () => all.filter(w => !w.l.x && w.l.part === E.part());
   const wrong = () => all.filter(w => lv(w) === 0);
   const scope = () => { const s = E.S.scope; return s === "wrong" && wrong().length >= 4 ? "wrong" : by(s) ? s : ""; };
-  const by = id => PARTS5[E.part()].list.find(l => l.id === id);
+  const by = id => PARTS5[E.part()].list.find(l => l.id === id) || (kids() ? null : XSTEP.find(l => l.id === id));
   const range = f => { const s = scope(), w = s === "wrong" ? wrong() : s ? by(s).words.map((_, n) => all.find(w => w.id === s + ":w" + n)) : inPart(); const r = w.filter(f || (() => true)); return r.length >= 4 ? r : inPart().filter(f || (() => true)); };
   // 새 단어가 중심이다. 틀린 단어는 열에 셋, 전날까지 한두 번 맞힌 단어는 열에 둘까지만 섞고,
   // 새 단어가 떨어지면 본 지 오래된 것부터 낸다. 그래서 방금 맞힌 단어가 곧바로 다시 나오지 않는다
@@ -4886,7 +4887,7 @@ const GAME = E => {
   const home = () => { const p = PARTS5[E.part()], ws = inPart(), k = ws.filter(w => lv(w) >= KNOW).length, s = scope(), wr = wrong().length;
     return `<section class="sec"><div class="w"><h2>게임으로 외우기</h2><p class="note">새 단어부터 나오고, 틀린 단어만 조금씩 다시 섞입니다. 세 번 이어서 맞히면 외운 단어가 됩니다.</p><div style="margin-top:14px">${E.tabs()}</div>
     <h3>${p.name}</h3><p class="note">${left() ? `아직 안 나온 새 단어 <b>${left()}개</b>` : "이 범위의 단어는 모두 한 번씩 나왔습니다. 이제 본 지 오래된 단어부터 나옵니다."}<br>외운 단어 ${k} / ${ws.length}</p><div class="bar"><i style="width:${100 * k / ws.length}%"></i></div>
-    <div class="row"><label>단어 범위 <select id="scope"><option value="">단계 전체, 새 단어부터</option>${p.list.map(l => `<option value="${l.id}" ${s === l.id ? "selected" : ""}>${l.no}. ${esc(l.ko)}</option>`).join("")}<option value="wrong" ${s === "wrong" ? "selected" : ""} ${wr < 4 ? "disabled" : ""}>틀렸던 단어 ${wr}개</option></select></label></div>
+    <div class="row"><label>단어 범위 <select id="scope"><option value="">단계 전체, 새 단어부터</option>${p.list.map(l => `<option value="${l.id}" ${s === l.id ? "selected" : ""}>${l.no}. ${esc(l.ko)}</option>`).join("")}${p.no === "어린이" ? "" : [["t", "TOEIC Speaking 단어"], ["o", "OPIc 단어"]].map(([k, n]) => `<optgroup label="${n}">${XSTEP.filter(l => l.x === k).map(l => `<option value="${l.id}" ${s === l.id ? "selected" : ""}>${l.no}단계 ${esc(l.ko)}</option>`).join("")}</optgroup>`).join("")}<option value="wrong" ${s === "wrong" ? "selected" : ""} ${wr < 4 ? "disabled" : ""}>틀렸던 단어 ${wr}개</option></select></label></div>
     <div class="gg">${GAMES.map(([k, n, d, c], i) => { const r = st().game[key(k)], ct = k === "speed" && !kids(); return `<button data-game="${k}" style="--c:${ART[k][0]};--t:${ART[k][1]}"><svg viewBox="0 0 76 58" aria-hidden="true">${ART[k][2]}</svg><b>${k === "speed" && kids() ? "낱말 고르기" : n}</b><small>${kids() ? c : d}</small>${r ? `<em>최고 ${+r.b}${ct ? "개" : "%"}</em>` : ""}</button>`; }).join("")}</div></div></section>`; };
   const face = (w, s) => s === "en" ? `<span lang="en">${esc(w.en)}</span>` : s === "pic" || P.kid && P.g === "pair" && pic(w) ? `<span class="pc" role="img" aria-label="${esc(w.ko)}">${pic(w)}</span>` : esc(w.ko);
   const view = () => { if (!P) return home(); const nm = GAMES.find(x => x[0] === P.g), q = cur();
@@ -4914,7 +4915,7 @@ const GAME = E => {
 {
 /* ---------- 공통 도구 ---------- */
 // 내용을 고치면 둘 다 올린다. BUILD가 커져야 설치형 앱이 새 내용으로 본다
-const VER="3.0", BUILD=10;
+const VER="3.1", BUILD=11;
 const APP=!!window.KaiwaApp; // 설치형 앱으로 열렸는지
 document.documentElement.classList.toggle("app",APP);
 const PERM=APP?"휴대전화 설정의 앱 권한에서":"아티팩트의 권한(Permissions) 메뉴에서";
@@ -5159,7 +5160,7 @@ const enBlock=s=>eng(s,st.opt.chunk);
 const toc=ls=>`<ol class="toc">${ls.map(l=>{const k=st.opt.track,n=k?did(l.id,k)?4:0:cnt(l.id);return `<li><button data-go="${k?goS(l,k):on(l)}" class="${n===4?"full":""}"><i>${l.no}</i><span><b>${esc(l.ko)}</b><small>${st.opt.cat&&kid(l)?"어린이 · ":""}${esc(l.g.title)}</small></span><em>${n===4?"완료":n?n+" / 4":""}</em></button></li>`}).join("")}</ol>`;
 /* 길: 한 줄에 세 곳씩 굽이치는 도로. 마친 구간은 파랗게, 지금 할 곳은 크게 보인다
    곳 하나는 {t 이름, n 표시, p 진행 0~1, sq 모의시험 여부, a 단추 속성}, now는 지금 할 곳의 순서(없으면 -1) */
-const ROW=160, road=(ns,now)=>{const X0=[136,300,464],rows=Math.ceil(ns.length/3),at=i=>{const q=i/3|0;return [X0[q%2?2-i%3:i%3],54+q*ROW]};
+const ROW=176, road=(ns,now)=>{const X0=[136,300,464],rows=Math.ceil(ns.length/3),at=i=>{const q=i/3|0;return [X0[q%2?2-i%3:i%3],54+q*ROW]};
   const d=k=>{let s=`M${at(0).join(" ")}`;for(let i=1;i<=k;i++){const[x,y]=at(i),[a,b]=at(i-1);s+=y===b?`H${x}`:a>300?`C612 ${b} 612 ${y} ${x} ${y}`:`C-12 ${b} -12 ${y} ${x} ${y}`}return s};
   let far=ns.findIndex(n=>n.p<1);if(far<0)far=ns.length-1;
   return `<div class="road" style="height:${rows*ROW}px"><svg viewBox="0 0 600 ${rows*ROW}" preserveAspectRatio="none" aria-hidden="true"><path class="r0" d="${d(ns.length-1)}"/>${far?`<path class="r1" d="${d(far)}"/>`:""}<path class="r2" d="${d(ns.length-1)}"/></svg><ol>${ns.map((n,i)=>{const q=i/3|0;
@@ -5411,10 +5412,11 @@ const xCount=(sec,then)=>{clearInterval(X.iv);const end=Date.now()+sec*1000;cons
   const l=$("#xl");if(l)l.textContent=jn(X.text,rec?.exam?rec.live:"");
   if(!left){clearInterval(X.iv);then()}};X.iv=setInterval(tick,150);tick()};
 // (표 읽기) → 문제 듣기 → 준비 → 답변 → (연습) 결과 / (모의시험) 다음 문제. 지문과 사진 문제는 듣기 없이 바로 준비한다
-const xAsk=()=>{clearInterval(X.iv);stopMic(true);hush();X.run++;Object.assign(X,{phase:"ask",text:"",fb:null,fails:0,re:false,q0:Date.now()});scrollTo(0,0);const q=xq();
+const xAsk=()=>{clearInterval(X.iv);stopMic(true);hush();X.run++;Object.assign(X,{phase:"ask",text:"",fb:null,fails:0,re:false,txt:false,mute:false,q0:Date.now()});scrollTo(0,0);const q=xq();
   if(q.read){X.phase="read";draw();xCount(45,xHear)}else if(q.p<3)xPrep();else xHear()};
 const xHear=async()=>{clearInterval(X.iv);const run=++X.run,q=xq();X.phase="ask";draw();
   for(let k=q.p===4&&q.t===30?2:1;k--;){const w=await speak(q.en,true);if(!X||run!==X.run)return; // 표 문제의 마지막 질문은 두 번 들려준다
+    if(w&&w!=="stop"&&q.op){X.txt=X.mute=true;draw()} // 소리가 나지 않으면 질문을 글로 보여 준다
     if(w){await new Promise(k=>setTimeout(k,w==="stop"?300:Math.min(9000,1500+plain(q.en).length*70)));if(!X||run!==X.run)return;break}}
   xPrep()};
 const xPrep=()=>{const s=xpart()[2];if(!s)return xAns();X.phase="prep";draw();xCount(s,xAns)};
@@ -5480,7 +5482,7 @@ const xHome=()=>{const k=st.opt.xk==="o"?"o":"t",N=xNodes(k),now=xNow(N),nl=N.fi
     <p class="note">동그라미는 학습 단계 4곳, 네모는 모의시험 ${ms.length}회입니다. 순서대로 하지 않고 바로 시험을 봐도 됩니다.</p>
     ${st.opt.road?road(g,g.indexOf(now)):`<ul class="list xp">${g.filter(n=>!n.sq).map(n=>`<li><div><b>${n.n}단계 ${esc(n.t)}</b><p class="note">${n.p===1?"완료":`${Math.round(n.p*3)} / 3`}</p></div><div class="row"><button ${n.a}>${n.p===1?"다시 보기":"학습하기"}</button></div></li>`).join("")}${ms.map(n=>{const e=st.ex[n.id];return `<li><div><b>${n.t}</b><p class="note">${e?`${xDay(e.t)} 응시 · ${e.log.length}문항 중 ${e.log.filter(Boolean).length}문항 답변`:c(n.id)?`${c(n.id)}번 응시`:"아직 응시하지 않았습니다."}</p></div><div class="row"><button ${n.a}>${c(n.id)?"다시 응시":"응시하기"}</button><button data-guide="${n.id}">${e?"내 답과 가이드 답안":"가이드 답안"}</button></div></li>`}).join("")}</ul>`}
     <h3>${k==="t"?"파트별":"문제 종류별"} 연습</h3><ul class="list xp">${P.map(p=>`<li><div><b>${p.t}</b><p class="note">${p.d}</p><p class="note">${p.s}${c(p.key)?` · ${c(p.key)}번 연습`:""}</p><p class="note">${p.x}</p></div><div class="row"><button data-x="${p.key}">연습하기</button>${p.nw?`<button data-new="${p.nw}">새 문제 만들기</button>`:""}</div></li>`).join("")}</ul>
-    <h3>시작하기 전에</h3><div class="row"><button data-a="t2">마이크 시험</button></div><p id="v2" class="note">${S.heard?esc(S.heard):"마이크를 한 번 시험해 두면 시험이 끊기지 않습니다."}</p>
+    <h3>시작하기 전에</h3><div class="row"><button data-a="t2">마이크 시험</button><button data-xg>시험 단어로 게임하기</button></div><p id="v2" class="note">${S.heard?esc(S.heard):"마이크를 한 번 시험해 두면 시험이 끊기지 않습니다."}</p>
     <p class="note">문제는 모두 새로 만든 연습용이며 실제 기출문제가 아닙니다. 초급, 중급, 고급은 답안 난이도에 따라 이 페이지가 나눈 것입니다. ${k==="t"?"실제 시험은 수준별로 나뉘지 않으며, Part 4의 질문은 음성으로만 나옵니다. 문항 수와 시간은 바뀔 수 있으니 응시 전 한국TOEIC위원회의 공식 안내를 확인하세요.":"실제 시험은 설문에서 고른 주제와 난이도에 따라 문제가 달라집니다. 문제 구성은 응시자들에게 널리 알려진 형식을 따랐으니 응시 전 OPIc 공식 안내를 확인하세요."}</p></div></section>`};
 const viewX=()=>{if(!X)return xHome();
   const q=xq(),p=xpart(),ph=X.phase;
@@ -5498,7 +5500,7 @@ const viewX=()=>{if(!X)return xHome();
   else if(ph==="done")b=`${pic}${qt}<p class="note">내 답</p><p class="ans" lang="en">${esc(X.text||"인식된 답이 없습니다.")}</p>${q.p===1&&X.text?`<p class="res">지문과 일치 ${score(X.text,q.en)}%</p>`:""}${xFbBox(X.fb)}
     <div class="row"><button class="main" data-x="next">${X.i<X.qs.length-1?"다음 문제":sl?"단계 마치기":"연습 마치기"}</button><button data-x="go">다시 답하기</button>${X.text&&(!X.fb||X.fb.err)?`<button data-x="fb">Claude 첨삭 받기</button>`:""}</div>
     <h3>가이드 답안</h3><div class="ans">${enBlock(q.a)}</div><p>${esc(q.ak)}</p>${sayBtn(q.a)}<p class="note"><b>요령</b> ${esc(p[5])}</p>`;
-  else b=`${ph==="ask"?`<div class="tm"><b>문제를 들으세요</b></div>`:ph==="read"?tm("표 읽는 시간",45):ph==="prep"?tm("준비 시간",p[2]):ph==="ans"?op?`<div class="tm ans"><div class="r"><b>답변 중</b><b id="xt">0:00</b></div>${X.exam?`<div class="r"><span>남은 시험 시간</span><span id="xall">${clockT(OMAX-xUsed())}</span></div>`:""}</div>`:tm("답변 시간",ansT(q)):`<div class="tm"><b>답변을 정리하고 있습니다…</b></div>`}${pic}${qt}
+  else b=`${ph==="ask"?`<div class="tm"><b>${X.mute?"소리가 나지 않아 질문을 글로 보여 드립니다":"문제를 들으세요"}</b></div>`:ph==="read"?tm("표 읽는 시간",45):ph==="prep"?tm("준비 시간",p[2]):ph==="ans"?op?`<div class="tm ans"><div class="r"><b>답변 중</b><b id="xt">0:00</b></div>${X.exam?`<div class="r"><span>남은 시험 시간</span><span id="xall">${clockT(OMAX-xUsed())}</span></div>`:""}</div>`:tm("답변 시간",ansT(q)):`<div class="tm"><b>답변을 정리하고 있습니다…</b></div>`}${pic}${qt}
     ${ph==="ans"?`${engine()?"":`<div class="hear on"><label for="xsay">들린 말 (키보드의 마이크로 말하세요)</label><input type="text" id="xsay" lang="en" autocomplete="off"></div>`}<p id="xr" class="note" ${rec?"":"hidden"}>녹음 중입니다. 영어로 말하세요.</p><p id="xl" class="ans" lang="en">${esc(jn(X.text,rec?.exam?rec.live:""))}</p>`:""}
     <div class="row">${ph==="read"?`<button class="main" data-x="hear">바로 질문 듣기</button>`:""}${ph==="ask"||ph==="prep"?`<button class="main" data-x="ans">바로 답하기</button>`:""}${ph==="ans"?`${engine()?`<button class="main" data-x="mic" ${rec?"hidden":""}>녹음 시작</button>`:""}<button data-x="stop">답변 마치기</button>${op&&!X.re?`<button data-x="re">질문 다시 듣기</button>`:""}`:""}</div>`;
   return `${head}<div class="w talk xb">${b}</div>`};
@@ -5520,6 +5522,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
     else if(x==="txt"){X.txt=true;$("#xqt").hidden=false;$("#xsb").remove()}
     else if(x==="go")xAsk();else if(x==="hear")xHear();else if(x==="ans")xAnsNow();else if(x==="mic")xRec();else if(x==="stop")xEnd();else if(x==="next")xNext();else if(x==="fb")xFb()}
   else if(d.go)go(d.go);
+  else if(d.xg!=null){const k=st.opt.xk==="o"?"o":"t",n=xNow(xNodes(k)),l=by(n.id);if(kid(PARTS5[part()].list[0]))S.part=0;S.scope=(l?.x?l:XSTEP.find(l=>l.x===k&&l.lv===SLV[k](n.n))).id;go("play")}
   else if(d.xk){st.opt.xk=d.xk;S.xl=null;save();draw();app.querySelector(`[data-xk="${d.xk}"]`)?.focus({preventScroll:true})}
   else if(d.xl!=null){S.xl=+d.xl;draw();app.querySelector(`[data-xl="${d.xl}"]`)?.focus({preventScroll:true})}
   else if(d.road!=null){st.opt.road=d.road==="1";save();draw();app.querySelector(`[data-road="${d.road}"]`)?.focus({preventScroll:true})}

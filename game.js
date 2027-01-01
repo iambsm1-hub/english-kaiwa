@@ -21,15 +21,15 @@ const GAME = E => {
   const { esc, plain, eng, mix, speak, sayBtn, note, pcOf, met } = E, KNOW = 3;
   let P = null, tm = 0, iv = 0;
   const st = () => E.st(), kids = () => PARTS5[E.part()].no === "어린이", word = s => plain(s);
-  const all = PARTS5.flatMap(p => p.list).flatMap(l => l.words.map((w, n) => ({ id: l.id + ":w" + n, en: word(w.en), ko: w.ko, pic: w.pic, l })));
+  const all = [...PARTS5.flatMap(p => p.list), ...XSTEP].flatMap(l => l.words.map((w, n) => ({ id: l.id + ":w" + n, en: word(w.en), ko: w.ko, pic: w.pic, l })));
   const lv = w => st().words[w.id]?.r ?? -1; // -1 아직 안 봄
   // 어린이 판은 그림으로 고르므로 같은 그림도 함께 내지 않는다
   const clash = (a, b) => E.clash(a, b) || kids() && !!a.pic && a.pic === b.pic;
   const uniq = ws => ws.filter((w, i) => !ws.slice(0, i).some(v => clash(v, w)));
-  const inPart = () => all.filter(w => w.l.part === E.part());
+  const inPart = () => all.filter(w => !w.l.x && w.l.part === E.part());
   const wrong = () => all.filter(w => lv(w) === 0);
   const scope = () => { const s = E.S.scope; return s === "wrong" && wrong().length >= 4 ? "wrong" : by(s) ? s : ""; };
-  const by = id => PARTS5[E.part()].list.find(l => l.id === id);
+  const by = id => PARTS5[E.part()].list.find(l => l.id === id) || (kids() ? null : XSTEP.find(l => l.id === id));
   const range = f => { const s = scope(), w = s === "wrong" ? wrong() : s ? by(s).words.map((_, n) => all.find(w => w.id === s + ":w" + n)) : inPart(); const r = w.filter(f || (() => true)); return r.length >= 4 ? r : inPart().filter(f || (() => true)); };
   // 새 단어가 중심이다. 틀린 단어는 열에 셋, 전날까지 한두 번 맞힌 단어는 열에 둘까지만 섞고,
   // 새 단어가 떨어지면 본 지 오래된 것부터 낸다. 그래서 방금 맞힌 단어가 곧바로 다시 나오지 않는다
@@ -88,7 +88,7 @@ const GAME = E => {
   const home = () => { const p = PARTS5[E.part()], ws = inPart(), k = ws.filter(w => lv(w) >= KNOW).length, s = scope(), wr = wrong().length;
     return `<section class="sec"><div class="w"><h2>게임으로 외우기</h2><p class="note">새 단어부터 나오고, 틀린 단어만 조금씩 다시 섞입니다. 세 번 이어서 맞히면 외운 단어가 됩니다.</p><div style="margin-top:14px">${E.tabs()}</div>
     <h3>${p.name}</h3><p class="note">${left() ? `아직 안 나온 새 단어 <b>${left()}개</b>` : "이 범위의 단어는 모두 한 번씩 나왔습니다. 이제 본 지 오래된 단어부터 나옵니다."}<br>외운 단어 ${k} / ${ws.length}</p><div class="bar"><i style="width:${100 * k / ws.length}%"></i></div>
-    <div class="row"><label>단어 범위 <select id="scope"><option value="">단계 전체, 새 단어부터</option>${p.list.map(l => `<option value="${l.id}" ${s === l.id ? "selected" : ""}>${l.no}. ${esc(l.ko)}</option>`).join("")}<option value="wrong" ${s === "wrong" ? "selected" : ""} ${wr < 4 ? "disabled" : ""}>틀렸던 단어 ${wr}개</option></select></label></div>
+    <div class="row"><label>단어 범위 <select id="scope"><option value="">단계 전체, 새 단어부터</option>${p.list.map(l => `<option value="${l.id}" ${s === l.id ? "selected" : ""}>${l.no}. ${esc(l.ko)}</option>`).join("")}${p.no === "어린이" ? "" : [["t", "TOEIC Speaking 단어"], ["o", "OPIc 단어"]].map(([k, n]) => `<optgroup label="${n}">${XSTEP.filter(l => l.x === k).map(l => `<option value="${l.id}" ${s === l.id ? "selected" : ""}>${l.no}단계 ${esc(l.ko)}</option>`).join("")}</optgroup>`).join("")}<option value="wrong" ${s === "wrong" ? "selected" : ""} ${wr < 4 ? "disabled" : ""}>틀렸던 단어 ${wr}개</option></select></label></div>
     <div class="gg">${GAMES.map(([k, n, d, c], i) => { const r = st().game[key(k)], ct = k === "speed" && !kids(); return `<button data-game="${k}" style="--c:${ART[k][0]};--t:${ART[k][1]}"><svg viewBox="0 0 76 58" aria-hidden="true">${ART[k][2]}</svg><b>${k === "speed" && kids() ? "낱말 고르기" : n}</b><small>${kids() ? c : d}</small>${r ? `<em>최고 ${+r.b}${ct ? "개" : "%"}</em>` : ""}</button>`; }).join("")}</div></div></section>`; };
   const face = (w, s) => s === "en" ? `<span lang="en">${esc(w.en)}</span>` : s === "pic" || P.kid && P.g === "pair" && pic(w) ? `<span class="pc" role="img" aria-label="${esc(w.ko)}">${pic(w)}</span>` : esc(w.ko);
   const view = () => { if (!P) return home(); const nm = GAMES.find(x => x[0] === P.g), q = cur();
