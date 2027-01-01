@@ -65,9 +65,9 @@ A Do you like *coffee?|커피 좋아해요?
 B *Yes, I *do. I drink it every *morning.|네, 좋아해요. 매일 아침 마셔요.
 A Do you like *spicy food?|매운 음식 좋아해요?
 B *No, I *don't. I like *sweet food.|아니요. 단 음식을 좋아해요.
-A *Me, too! Do you want some *cake?|저도요! 케이크 좀 먹을래요?
+A *Me too! Do you want some *cake?|저도요! 케이크 좀 먹을래요?
 B *Yes, please. It looks *delicious.|네, 주세요. 맛있어 보여요.
-T "저도요"는 "Me, too."입니다. 상대가 "I don't like ~"라고 했을 때는 "Me, neither."로 답합니다.
+T "저도요"는 "Me too."입니다. 상대가 "I don't like ~"라고 했을 때는 "Me neither."로 답합니다.
 # she|1일상|What Does She Do?|다른 사람에 대해 말하기|샘|함께 사는 룸메이트|룸메이트가 내 친구에 대해 묻습니다.
 A Who's your friend *Mina? What does she *do?|친구 미나가 누구야? 무슨 일을 해?
 B She's a *nurse. She works at a *hospital.|간호사야. 병원에서 일해.
@@ -136,7 +136,7 @@ A *Yes, it is. You need a *coat.|네, 불어요. 코트가 필요해요.
 B *Thanks. How's the weather *tomorrow?|고마워요. 내일 날씨는 어때요?
 A It's going to *snow!|눈이 올 거래요!
 B *Really? I *love snow.|정말요? 저는 눈을 정말 좋아해요.
-A *Me, too. Have a nice *day!|저도요. 좋은 하루 보내세요!
+A *Me too. Have a nice *day!|저도요. 좋은 하루 보내세요!
 T 날씨는 영어권에서 가장 무난한 대화 주제입니다. "It's cold today, isn't it?"처럼 말을 걸어 보세요.
 # sick|1일상|I Don't Feel Well|아프다고 말하기|제이크|같은 팀 동료|출근했는데 몸이 좋지 않습니다.
 A Are you *okay? You look *tired.|괜찮아요? 피곤해 보여요.

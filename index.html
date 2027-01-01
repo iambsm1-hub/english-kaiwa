@@ -119,6 +119,7 @@ body{zoom:var(--z,1)}.z3 .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.z3
 .focus .body>.qz{display:flex;flex-direction:column;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px))}.focus .body>.qz>.opts,.focus .body>.qz>.tiles{grid-auto-rows:minmax(104px,auto);margin-top:24px}.focus .body>.qz>.pick{gap:12px;margin-top:22px}.focus .body>.qz>.pick button{min-height:84px}.focus .body>.qz>.row:has(>.main){margin-top:auto;padding-top:18px}
 .focus .body>.end:has(.main){position:sticky;bottom:0;z-index:2;background:var(--bg);margin-top:auto;padding-block:14px calc(14px + env(safe-area-inset-bottom,0px))}.focus .body>.end{margin-top:auto}.focus .body>.end~.note{margin:0 0 14px}
 .end.row>button:not([data-a=mic]),.turn .row>button:not(.say):not([data-a=mic]),.qz>.row>.main,.flash+.row>button:not([data-a=mic]){flex:1 1 auto}.end:not(.row)>button{width:100%}.end button:not([data-a=mic]),.qz>.row>.main,.turn .row .main,.flash+.row>button:not([data-a=mic]){min-height:58px;font-size:18px}}
+.gear{white-space:nowrap;flex:none}.flash .vx small{color:inherit}
 </style></head><body>
 <header class="top"><div class="w"><h1><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M8 1h9a7 7 0 0 1 0 14H6l-5 4V8a7 7 0 0 1 7-7z" fill="var(--blue)"/><path d="M17 9h5a7 7 0 0 1 7 7v9l-5-3h-7a6.5 6.5 0 0 1 0-13z" fill="var(--pink)"/></svg>영어 매일 회화</h1><a class="gear" href="#more">설정</a><nav><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>배우기</a><a href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><circle cx="17" cy="7" r="4"/><path d="m4 20 6-6M4 14l6 6"/></svg>게임</a><a href="#review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5"/></svg>복습</a><a href="#words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.500 3H19v18H6.500A1.500 1.500 0 0 1 5 19.500zM9 8h6M9 12h4"/></svg>단어</a><a href="#exam"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2M9.500 2h5"/></svg>시험</a></nav></div></header>
 <main id="app"></main><div id="toast" role="status" hidden></div>
@@ -127,7 +128,7 @@ body{zoom:var(--z,1)}.z3 .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.z3
 {
 /* ---------- 공통 도구 ---------- */
 // 내용을 고치면 둘 다 올린다. BUILD가 커져야 설치형 앱이 새 내용으로 본다
-const VER="4.4", BUILD=16;
+const VER="4.5", BUILD=17;
 const APP=!!window.KaiwaApp; // 설치형 앱으로 열렸는지
 document.documentElement.classList.toggle("app",APP);
 const PERM=APP?"휴대전화 설정의 앱 권한에서":"아티팩트의 권한(Permissions) 메뉴에서";
@@ -563,11 +564,15 @@ const viewTalk=()=>{const l=lesson(),free=S.mode==="free";
   return `${S.topic?"":chHead(base(l),"s")+`<div class="w"><nav class="two" aria-label="대화 고르기">${[base(l),base(l).two].map((x,i)=>`<a href="#s-${x.id}" ${x.id===l.id?'aria-current="true"':""}><small>${i?"응용 대화":"기본 대화"}${st.done[x.id]?" · 완료":""}</small>${esc(x.ko)}</a>`).join("")}</nav></div>`+`<div class="w"><p class="note">${esc(l.sit)}</p></div>`}${!S.topic?"":`<section class="dh"><div class="w"><div class="r"><h2>${l.en?eng(l.en):esc(l.ko)}</h2><button data-go="today">나가기</button></div>${l.en?`<p><b>${esc(l.ko)}</b></p>`:""}<p>${esc(l.sit)}</p></div></section>`}
   <div class="w talk">${S.topic?"":`<div class="seg" role="group" aria-label="회화 단계">${TST.map(([k,n],i)=>`<button data-m="${k}" class="${i<sLv(l)&&i<4?"ok":""}" aria-pressed="${S.mode===k}"><i>${i+1}</i>${n}</button>`).join("")}</div>`}${opts()}${body}<div class="turn">${turn}<p id="live" class="note" lang="en" aria-live="polite"></p></div></div>`};
 
+// 복습 단서: 회화는 바로 앞 상대 말, 필수 단어는 예문의 뜻
+const rvCue=(id,c)=>{const b=id.split(":")[1],p=/^\d+$/.test(b)&&c.l.lines?.[b-1];return p&&!p.me?`<p class="vx"><small>상대가 한 말</small>${eng(p.en)}<small>${esc(p.ko)}</small></p>`:c.ek&&!S.show?`<p class="vx"><small>예문: ${esc(c.ek)}</small></p>`:""};
+// 다음에 나올 복습이 며칠 뒤 몇 장인지
+const nextDue=()=>{const d=dayKey(),m={};for(const k in st.cards){const x=st.cards[k].d;if(x>d&&cardOf(k))m[x]=(m[x]||0)+1}const x=Object.keys(m).sort()[0];if(!x)return "";const n=Math.round((Date.parse(x)-Date.parse(d))/864e5);return `<p><b>다음 복습은 ${n===1?"내일":n+"일 뒤"} ${m[x]}장입니다.</b></p>`};
 const viewReview=()=>{const q=due(),id=q.find(k=>!S.again.includes(k))||q[0];if(!id)S.again=[];S.card=id;
   if(id&&S.rn>=RN)return `<section class="sec"><div class="w"><h2>${RN}장을 복습했습니다</h2><p class="note">남은 카드는 ${q.length}장입니다. 한꺼번에 다 하지 않아도 됩니다. 남은 카드는 내일도 그대로 있고, 틀린 것과 오래 밀린 것부터 나옵니다.</p><div class="row"><button class="main" data-a="rmore">${Math.min(RN,q.length)}장 더 하기</button><button data-go="today">오늘은 여기까지</button></div></div></section>`;
-  if(!id)return `<section class="sec"><div class="w"><h2>오늘 복습을 마쳤습니다</h2><p class="note">회화를 마친 문장과 문제와 게임에서 틀린 단어, 문장이 다음 날부터 1일, 3일, 7일, 14일, 30일 간격으로 다시 나옵니다. 지금까지 모은 카드는 ${Object.keys(st.cards).length}개입니다.</p><div class="row"><button class="main" data-go="${on(nextL())}">이어서 배우기</button></div></div></section>`;
+  if(!id)return `<section class="sec"><div class="w"><h2>오늘 복습을 마쳤습니다</h2>${nextDue()}<p class="note">회화를 마친 문장과 문제와 게임에서 틀린 단어, 문장이 다음 날부터 1일, 3일, 7일, 14일, 30일 간격으로 다시 나옵니다. 지금까지 모은 카드는 ${Object.keys(st.cards).length}개입니다.</p><div class="row"><button class="main" data-go="${on(nextL())}">이어서 배우기</button></div></div></section>`;
   const c=cardOf(id);
-  return `<section class="sec"><div class="w"><h2>남은 카드 ${q.length}개</h2>${q.length>RN||S.rn?`<p class="note">이번 묶음 ${(S.rn||0)+1} / ${Math.min(RN,(S.rn||0)+q.length)}</p>`:""}${opts()}<div class="flash"><p class="note">${esc(c.l.ko)}</p>${pcOf(c)}<b>${esc(c.ko)}</b>${S.show?`<div>${enBlock(c.en)}</div>${vEx(c,1)}`:`<p class="note">영어로 소리 내어 말한 다음 확인하세요.</p>`}</div>
+  return `<section class="sec"><div class="w"><h2>남은 카드 ${q.length}개</h2>${q.length>RN||S.rn?`<p class="note">이번 묶음 ${(S.rn||0)+1} / ${Math.min(RN,(S.rn||0)+q.length)}</p>`:""}${opts()}<div class="flash"><p class="note">${c.l.v?"필수 단어 ":""}${esc(c.l.ko)}</p>${pcOf(c)}${rvCue(id,c)}<b>${esc(c.ko)}</b>${S.show?`<div>${enBlock(c.en)}</div>${vEx(c,1)}`:`<p class="note">영어로 소리 내어 말한 다음 확인하세요.</p>`}</div>
   <div class="row">${S.show?`<button data-g="0">다시</button><button data-g="1" class="main">떠올렸어요</button><button data-g="2">쉬웠어요</button><button data-say="${esc(wsay(c.en))}">듣기</button>`:`<button class="main" data-a="flip">영어 확인</button>`}</div></div></section>`};
 
 const wordRows=()=>{const q=find(S.q),all=(q?[...LESSONS,...XSTEP]:LESSONS).flatMap(l=>l.words.map(w=>({...w,l})));if(q)all.push(...VW.filter(w=>!VAPP.has(w.en.toLowerCase())));
