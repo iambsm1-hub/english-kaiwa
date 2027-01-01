@@ -1,6 +1,5 @@
 // 게임: 단어(짝 맞추기, 듣고 고르기, 철자 만들기, 스피드), 문법, 회화. 화면 쪽 도구는 index.html이 E로 넘겨준다
 // 단어 기록 st.words["챕터:w번호"] = {r: 연속으로 맞힌 횟수, t: 시각}. r이 3이면 외운 단어로 본다
-const PICS = Object.fromEntries("friend 👫;play 🛝;six 6️⃣;seven 7️⃣;red 🔴;blue 🔵;yellow 🟡;green 🟢;whale 🐳;crayon 🖍️;draw ✏️;ice cream 🍦;chocolate 🍫;milk 🥛;one 1️⃣;two 2️⃣;mom 👩;dad 👨;rice 🍚;noodles 🍜;water 💧;lion 🦁;monkey 🐵;giraffe 🦒;elephant 🐘;happy 😊;sad 😢;angry 😠;sleepy 😴;birthday 🎂;toy 🧸;robot 🤖;ball ⚽;doll 🪆;car 🚗;door 🚪;shoe 👟;bathroom 🚽".split(";").map(x => { const i = x.lastIndexOf(" "); return [x.slice(0, i), x.slice(i + 1)]; }));
 const GAMES = [
   ["pair", "짝 맞추기", "영어와 뜻을 둘씩 짝지어 모두 없앱니다.", "그림과 영어를 둘씩 짝지어요."],
   ["listen", "듣고 고르기", "소리만 듣고 뜻을 고릅니다.", "소리를 듣고 그림을 골라요."],
@@ -19,14 +18,13 @@ const ART = {
   reply: ["#ececf1", "#16161b", '<path d="M12 2h30a12 12 0 0 1 0 24H12L0 34V14A12 12 0 0 1 12 2z" fill="#2340e8"/><path d="M34 24h30a12 12 0 0 1 12 12v20l-12-8H34a12 12 0 0 1 0-24z" fill="#ffcbdb" stroke="#ececf1" stroke-width="3"/>']
 };
 const GAME = E => {
-  const { esc, plain, eng, mix, speak, sayBtn, dayKey } = E, KNOW = 3;
+  const { esc, plain, eng, mix, speak, sayBtn, note, pcOf } = E, KNOW = 3;
   let P = null, tm = 0, iv = 0;
   const st = () => E.st(), kids = () => PARTS5[E.part()].no === "어린이", word = s => plain(s);
-  const all = PARTS5.flatMap(p => p.list).flatMap(l => l.words.map((w, n) => ({ id: l.id + ":w" + n, en: word(w.en), ko: w.ko, l })));
+  const all = PARTS5.flatMap(p => p.list).flatMap(l => l.words.map((w, n) => ({ id: l.id + ":w" + n, en: word(w.en), ko: w.ko, pic: w.pic, l })));
   const lv = w => st().words[w.id]?.r ?? -1; // -1 아직 안 봄
-  // 뜻에 같은 낱말이 들어 있으면 보기에 함께 넣지 않는다
-  const bits = s => s.replace(/[()~?.!]/g, ",").split(/[,/]/).map(x => x.trim()).filter(Boolean);
-  const clash = (a, b) => a.en.toLowerCase() === b.en.toLowerCase() || bits(a.ko).some(x => bits(b.ko).includes(x));
+  // 어린이 판은 그림으로 고르므로 같은 그림도 함께 내지 않는다
+  const clash = (a, b) => E.clash(a, b) || kids() && !!a.pic && a.pic === b.pic;
   const uniq = ws => ws.filter((w, i) => !ws.slice(0, i).some(v => clash(v, w)));
   const inPart = () => all.filter(w => w.l.part === E.part());
   const wrong = () => all.filter(w => lv(w) === 0);
@@ -36,11 +34,11 @@ const GAME = E => {
   // 앞 챕터의 못 외운 단어부터 조금씩, 모자라면 외운 단어로 채운다
   const take = (n, f) => { const p = pool(f), a = p.filter(w => lv(w) < KNOW), b = mix(p.filter(w => lv(w) >= KNOW)); return mix([...a, ...b].slice(0, n)); };
   const opts = (w, n, f) => { const o = [w]; for (const x of mix(inPart().filter(f || (() => true)).concat(mix(all.filter(f || (() => true)))))) if (o.length < n && !o.some(y => clash(x, y))) o.push(x); return mix(o); };
-  const pic = w => PICS[w.en];
+  const pic = w => w.l.st === 4 && !NOPIC.includes(w.en) ? w.pic : ""; // 어린이: 그림만 보고 알 수 있는 말
   const ask = (w, k) => { // 단어 문제 하나
-    if (k === "listen") return kids() ? { k: "c", w, say: w.en, opts: opts(w, 4, pic), show: "pic" } : { k: "c", w, say: w.en, opts: opts(w, 4), show: "ko" };
+    if (k === "listen") return kids() ? { k: "c", w, say: E.wsay(w.en), opts: opts(w, 4, pic), show: "pic" } : { k: "c", w, say: E.wsay(w.en), opts: opts(w, 4), show: "ko" };
     const f = kids() ? "en" : Math.random() < .5 ? "ko" : "en";
-    return { k: "c", w, q: f === "en" ? w.ko : w.en, p: kids() ? pic(w) : "", lang: f === "en" ? "" : "en", opts: opts(w, 4), show: f };
+    return { k: "c", w, q: f === "en" ? w.ko : w.en, p: kids() ? pic(w) : f === "en" ? w.pic : "", lang: f === "en" ? "" : "en", opts: opts(w, 4), show: f };
   };
   const build = (ans, ko, say, w) => { let b = mix(ans); for (let i = 0; i < 6 && b.join() === ans.join(); i++) b = mix(ans); return { k: "b", w, ko, say, ans, bank: b, at: 0, used: [], bad: 0 }; };
   const make = {
@@ -48,9 +46,9 @@ const GAME = E => {
     listen: () => take(kids() ? 8 : 10, kids() ? pic : null).map(w => ask(w, "listen")),
     spell: () => take(kids() ? 6 : 8, w => kids() ? /^[a-z]{3,6}$/.test(w.en) : /^[A-Za-z]{3,11}$/.test(w.en)).map(w => build([...w.en], w.ko, w.en, w)),
     speed: () => take(kids() ? 10 : 20, kids() ? pic : null).map(w => ask(w)),
-    gram: () => { const ls = mix(PARTS5[E.part()].list); return mix([...ls.slice(0, 5).map(l => ({ k: "s", l, say: l.g.good, opts: mix([l.g.good, l.g.bad]), ans: l.g.good, why: l.g.desc })),
+    gram: () => { const ls = mix(PARTS5[E.part()].list.flatMap(l => [{ g: l.g }, { g: l.g2 }])); return mix([...ls.slice(0, 5).map(l => ({ k: "s", l, say: l.g.good, opts: mix([l.g.good, l.g.bad]), ans: l.g.good, why: l.g.desc })),
       ...ls.slice(-5).map(l => mix(l.g.ex.filter(x => plain(x.en).split(" ").length > 2))[0]).filter(Boolean).map(x => build(plain(x.en).split(" "), x.ko, x.en))]); },
-    reply: () => { const ls = PARTS5[E.part()].list, pr = ls.flatMap(l => l.lines.flatMap((x, i) => !x.me && l.lines[i + 1]?.me && plain(l.lines[i + 1].en).split(" ").length > 2 ? [{ l, a: x, b: l.lines[i + 1] }] : []));
+    reply: () => { const ls = PARTS5[E.part()].list.flatMap(l => [l, l.two]), pr = ls.flatMap(l => l.lines.flatMap((x, i) => !x.me && l.lines[i + 1]?.me && plain(l.lines[i + 1].en).split(" ").length > 2 ? [{ l, a: x, b: l.lines[i + 1] }] : []));
       return mix(pr).slice(0, kids() ? 6 : 8).map(x => ({ k: "s", l: x.l, sit: x.l.sit, q: x.a, say: x.a.en, ans: x.b.en, ko: x.b.ko, opts: mix([x.b.en, ...mix(pr.filter(y => y.l !== x.l)).slice(0, 2).map(y => y.b.en)]) })); }
   };
   const key = g => g + ":" + E.part(), timed = () => P?.g === "speed" && !P.kid;
@@ -61,15 +59,12 @@ const GAME = E => {
   const cur = () => P.qs[P.i];
   const cue = () => { const q = P && !P.done && cur(); if (q && q.say && (P.g === "listen" || P.g === "reply")) speak(q.say, P.g !== "listen"); };
   const ding = ok => { if (!st().opt.auto) return; try { const a = ding.c ||= new AudioContext(), o = a.createOscillator(), g = a.createGain(); o.type = "sine"; o.frequency.setValueAtTime(ok ? 660 : 220, a.currentTime); if (ok) o.frequency.setValueAtTime(880, a.currentTime + .08); g.gain.setValueAtTime(.08, a.currentTime); g.gain.linearRampToValueAtTime(0, a.currentTime + .2); o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + .2); } catch { } };
-  // 단어 기록. 틀리면 내일 복습에, 외우면 사흘 뒤 확인하도록 카드를 만든다
-  const note = (w, ok) => { const s = st(), o = s.words[w.id] || { r: 0 }, t = Date.now(); s.words[w.id] = { r: ok ? Math.min(KNOW, o.r + 1) : 0, t };
-    if (!ok) s.cards[w.id] = { b: 0, d: dayKey(1), t }; else if (s.words[w.id].r === KNOW && !s.cards[w.id]) s.cards[w.id] = { b: 1, d: dayKey(3), t }; };
-  const tally = (ok, q, w) => { P.n++; if (ok) { P.hit++; P.combo++; P.top = Math.max(P.top, P.combo); } else { P.combo = 0; const m = w ? { en: w.en, ko: w.ko } : { en: q.k === "b" ? q.say : q.ans, ko: q.ko || q.l?.g.title || "" }; if (!P.miss.some(x => x.en === m.en)) P.miss.push(m); } if (w) note(w, ok); ding(ok); };
+  const tally = (ok, q, w) => { P.n++; if (ok) { P.hit++; P.combo++; P.top = Math.max(P.top, P.combo); } else { P.combo = 0; const m = w ? { en: w.en, ko: w.ko } : { en: q.k === "b" ? q.say : q.ans, ko: q.ko || q.l?.g.title || "" }; if (!P.miss.some(x => x.en === m.en)) P.miss.push(m); } if (w) note(w.id, ok); ding(ok); };
   const next = () => { clearTimeout(tm); if (!P || P.done) return; P.i++; if (timed() && P.i >= P.qs.length) P.qs.push(...make.speed()); if (P.i >= P.qs.length) return over(); E.draw(); cue(); };
   const over = () => { clearInterval(iv); clearTimeout(tm); P.done = true; const s = st(), t = timed(), b = t ? P.hit : Math.round(100 * P.hit / Math.max(1, P.n)), o = s.game[key(P.g)];
     P.val = b; P.rec = P.n > 0 && (!o || b > o.b); if (P.n) { s.game[key(P.g)] = { b: Math.max(b, o?.b || 0), n: (o?.n || 0) + 1 }; E.today().n++; } E.save(); E.draw(); scrollTo(0, 0); };
   const choose = i => { const q = cur(); if (q.ok != null) return; const ok = q.k === "c" ? q.opts[i] === q.w : q.opts[i] === q.ans; q.pick = i; q.ok = ok; tally(ok, q, q.w);
-    E.save(); E.draw(); if (!timed() && (ok || P.g === "speed") && P.g !== "listen") speak(q.k === "c" ? q.w.en : q.ans, true); if (ok || timed()) tm = setTimeout(next, timed() ? ok ? 250 : 1100 : P.g === "reply" || P.g === "gram" ? 2200 : 1100); };
+    E.save(); E.draw(); if (!timed() && (ok || P.g === "speed") && P.g !== "listen") speak(q.k === "c" ? E.wsay(q.w.en) : q.ans, true); if (ok || timed()) tm = setTimeout(next, timed() ? ok ? 250 : 1100 : P.g === "reply" || P.g === "gram" ? 2200 : 1100); };
   const tap = i => { const q = cur(); if (q.ok != null || q.used.includes(i)) return; if (q.bank[i] !== q.ans[q.at]) { q.bad++; q.no = i; ding(false); E.draw(); return; }
     q.no = null; q.used.push(i); q.at++; if (q.at === q.ans.length) { q.ok = q.bad < 2; tally(q.ok, q, q.w); E.save(); speak(q.say, true); if (q.ok) tm = setTimeout(next, 1500); } E.draw(); };
   const tile = i => { const q = cur(), t = q.tiles[i]; if (q.off.includes(i) || q.sel === i) { q.sel = -1; return E.draw(); } if (t.s === "en") speak(t.w.en, true); if (q.sel < 0 || q.tiles[q.sel].s === t.s) { q.sel = i; q.no = null; return E.draw(); }
@@ -89,7 +84,7 @@ const GAME = E => {
       return `${head}<div class="w body"><p class="big">${timed() ? `${P.hit}개` : `${P.val}%`}</p><h3>${P.val >= (timed() ? 15 : 90) ? "아주 잘하셨습니다" : P.val >= (timed() ? 8 : 60) ? "잘하셨습니다" : "한 번 더 하면 늘어납니다"}</h3><p class="note">${P.n}문제 중 ${P.hit}문제를 맞혔습니다.${P.top > 2 ? ` 가장 길게 ${P.top}개를 이어서 맞혔습니다.` : ""}${P.rec ? " 새 최고 기록입니다." : ""}</p>
       ${P.miss.length ? `<h3>다시 볼 것</h3><ul class="list">${P.miss.map(x => `<li>${eng(x.en)}<span>${esc(x.ko)}</span>${sayBtn(x.en)}</li>`).join("")}</ul>` : ""}<div class="end row"><button class="main" data-game="${P.g}">한 판 더</button><button data-game="${c[0]}">${c[0] === "speed" && P.kid ? "낱말 고르기" : c[1]} 하기</button></div></div>`; }
     const top = timed() ? `<div class="tm"><div class="r"><b>${P.hit}개 맞힘${P.combo > 2 ? ` · ${P.combo}개 연속` : ""}</b><b id="gt">${Math.ceil(Math.max(0, P.end - Date.now()) / 1000)}초</b></div><div class="tb"><i id="gb" style="width:${Math.max(0, P.end - Date.now()) / 600}%"></i></div></div>` : `<p class="note">${P.i + 1} / ${P.qs.length}${P.combo > 2 ? ` · ${P.combo}개 연속` : ""}</p>`;
-    const d = q.ok != null, after = d && !q.ok && !timed() ? `<div role="status"><p class="res">다시 볼 문제입니다</p><p>${q.w ? `${eng(q.w.en)} ${esc(q.w.ko)}` : eng(q.k === "b" ? q.say : q.ans)}</p>${q.why ? `<p class="note">${esc(q.why)}</p>` : ""}</div><div class="row"><button class="main" data-gn>다음</button>${sayBtn(q.w?.en || (q.k === "b" ? q.say : q.ans))}</div>` : d && !timed() ? `<p class="res" role="status">맞았습니다${q.ko && q.k === "s" ? `: ${esc(q.ko)}` : ""}</p>` : "";
+    const d = q.ok != null, after = d && !q.ok && !timed() ? `<div role="status"><p class="res">다시 볼 문제입니다</p><p>${q.w ? `${pcOf(q.w)} ${eng(q.w.en)} ${esc(q.w.ko)}` : eng(q.k === "b" ? q.say : q.ans)}</p>${q.why ? `<p class="note">${esc(q.why)}</p>` : ""}</div><div class="row"><button class="main" data-gn>다음</button>${sayBtn(q.w?.en || (q.k === "b" ? q.say : q.ans))}</div>` : d && !timed() ? `<p class="res" role="status">맞았습니다${q.ko && q.k === "s" ? `: ${esc(q.ko)}` : ""}</p>` : "";
     let b = "";
     if (q.k === "p") b = `<p class="note">${P.kid ? "그림과 낱말을 하나씩 누르세요." : "영어와 뜻을 하나씩 누르세요."}</p><div class="tiles">${q.tiles.map((t, i) => `<button data-gt="${i}" class="${q.sel === i ? "r" : ""} ${q.no?.includes(i) ? "no" : ""} ${q.off.includes(i) ? "off" : ""}" ${q.off.includes(i) ? "disabled" : ""}>${face(t.w, t.s)}</button>`).join("")}</div>`;
     else if (q.k === "b") b = `<p class="ask">${P.kid && q.w && pic(q.w) ? `<span class="pc">${pic(q.w)}</span> ` : ""}${esc(q.ko)}</p><div class="slot ${q.w ? "lt" : ""}" lang="en">${q.ans.map((x, i) => `<span class="${i < q.at ? "" : "em"}">${i < q.at ? esc(x) : q.w ? "_" : ""}</span>`).join("")}</div><div class="bank" lang="en">${q.bank.map((x, i) => `<button data-gl="${i}" class="${q.no === i ? "no" : ""}" ${q.used.includes(i) ? "disabled" : ""}>${esc(x)}</button>`).join("")}</div>${d ? "" : `<div class="row">${sayBtn(q.say)}</div><p class="note">${q.bad ? q.bad === 1 ? "한 번 틀렸습니다. 한 번 더 틀리면 다시 볼 문제가 됩니다." : "끝까지 완성해 보세요." : ""}</p>`}`;
