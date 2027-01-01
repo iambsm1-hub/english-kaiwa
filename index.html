@@ -95,14 +95,15 @@ select,input[type=text],textarea{background-color:var(--up);border:1.5px solid v
 .opts .r:before,.pick .r:before{content:"✓ "}.opts .w:before,.opts .no:before,.pick .no:before{content:"✕ "}.res{font-size:20px}
 .top nav a[aria-current]{background:var(--tint)}.wc [lang=en],.flash>div>[lang=en]{font-size:clamp(34px,9vw,44px);font-weight:700}.flash b{font-size:28px}.flash div:has(>[lang=en]):not(.fe){overflow-wrap:break-word}
 .qz .ask>[lang=en],.qz .ask[lang=en]{font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1.2}.qz .ask>[lang=en]:has(b){font-size:26px;font-weight:600}.opts .pc,.tiles .pc{display:block;font-size:40px}
+.flash .said{background:#fff;color:#16161b;border-radius:18px;padding:12px 16px;font-size:16px}.flash .said b,.flash .said [lang=en]{font-size:19px;line-height:1.35}[data-a=mic].wake{background:var(--line);color:var(--ink)}
 /* 글자 크기 설정: 화면 전체를 함께 키운다 */
 body{zoom:var(--z,1)}.z3 .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.z3 .stg{gap:2px}.z3 .stg button{font-size:13px;letter-spacing:-.05em}.z3 .qz{padding:18px 14px}.z3 .opts button,.z3 .tiles button{padding-inline:4px;font-size:18px}.z3 .chips button{padding-inline:13px}.z3 .talk>.seg button{padding-inline:3px}
 /* 휴대전화의 배우는 화면: 카드가 화면을 채우고 주요 버튼은 늘 아래에 있다 */
-@media(max-width:680px){.top nav a{border-radius:12px!important}.focus #app{min-height:calc(100dvh/var(--z,1));display:flex;flex-direction:column}.focus #app>*{width:100%}.focus .dh .w{padding-block:12px 2px}.dotsv{flex:1 1 100%}.dotsv span{flex:1}.focus .dh h2{font-size:23px}
+@media(max-width:680px){.top nav a{border-radius:12px!important}.focus #app{min-height:calc(100dvh/var(--z,1));display:flex;flex-direction:column}.focus #app>*{width:100%}.focus .dh .w{padding-block:12px 2px}.dotsv{flex:1 1 100%}.dotsv span{flex:1}.focus .dh h2{font-size:23px}.stg{gap:2px}.stg button{letter-spacing:-.04em}.focus .wc:has(.said){gap:10px;padding-block:18px}.focus .wc:has(.said) .pc{font-size:60px}
 .focus .body{flex:1;display:flex;flex-direction:column;width:100%;padding-block:16px 0}.focus .body>.flash,.focus .body>.qz{flex:1 0 auto;margin-top:12px}.focus .body>.flash{min-height:300px}
 .focus .body>.qz{display:flex;flex-direction:column;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px))}.focus .body>.qz>.opts,.focus .body>.qz>.tiles{grid-auto-rows:minmax(104px,auto);margin-top:24px}.focus .body>.qz>.pick{gap:12px;margin-top:22px}.focus .body>.qz>.pick button{min-height:84px}.focus .body>.qz>.row:has(>.main){margin-top:auto;padding-top:18px}
 .focus .body>.end:has(.main){position:sticky;bottom:0;z-index:2;background:var(--bg);margin-top:auto;padding-block:14px calc(14px + env(safe-area-inset-bottom,0px))}.focus .body>.end{margin-top:auto}.focus .body>.end~.note{margin:0 0 14px}
-.end.row>button,.turn .row>button:not(.say):not([data-a=mic]),.qz>.row>.main,.flash+.row>button{flex:1 1 auto}.end:not(.row)>button{width:100%}.end button,.qz>.row>.main,.turn .row .main,.flash+.row>button{min-height:58px;font-size:18px}}
+.end.row>button:not([data-a=mic]),.turn .row>button:not(.say):not([data-a=mic]),.qz>.row>.main,.flash+.row>button:not([data-a=mic]){flex:1 1 auto}.end:not(.row)>button{width:100%}.end button:not([data-a=mic]),.qz>.row>.main,.turn .row .main,.flash+.row>button:not([data-a=mic]){min-height:58px;font-size:18px}}
 </style></head><body>
 <header class="top"><div class="w"><h1><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M8 1h9a7 7 0 0 1 0 14H6l-5 4V8a7 7 0 0 1 7-7z" fill="var(--blue)"/><path d="M17 9h5a7 7 0 0 1 7 7v9l-5-3h-7a6.5 6.5 0 0 1 0-13z" fill="var(--pink)"/></svg>영어 매일 회화</h1><a class="gear" href="#more">설정</a><nav><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>배우기</a><a href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><circle cx="17" cy="7" r="4"/><path d="m4 20 6-6M4 14l6 6"/></svg>게임</a><a href="#review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5"/></svg>복습</a><a href="#words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.500 3H19v18H6.500A1.500 1.500 0 0 1 5 19.500zM9 8h6M9 12h4"/></svg>단어</a><a href="#exam"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2M9.500 2h5"/></svg>시험</a></nav></div></header>
 <main id="app"></main><div id="toast" role="status" hidden></div>
@@ -111,7 +112,7 @@ body{zoom:var(--z,1)}.z3 .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.z3
 {
 /* ---------- 공통 도구 ---------- */
 // 내용을 고치면 둘 다 올린다. BUILD가 커져야 설치형 앱이 새 내용으로 본다
-const VER="2.4", BUILD=7;
+const VER="2.5", BUILD=8;
 const APP=!!window.KaiwaApp; // 설치형 앱으로 열렸는지
 document.documentElement.classList.toggle("app",APP);
 const PERM=APP?"휴대전화 설정의 앱 권한에서":"아티팩트의 권한(Permissions) 메뉴에서";
@@ -184,26 +185,29 @@ const KB="키보드의 마이크를 누르고 영어로 말하세요. 말을 멈
 let kt;const kbTalk=()=>{S.kbv=true;S.voice=true;hush();const e=$("#say");if(e){e.value=S.draft="";e.focus()}paint()};
 const kbInput=()=>{clearTimeout(kt);if(!S.kbv||engine())return;const at=spot();kt=setTimeout(()=>{const t=$("#say")?.value.trim();if(t&&S.kbv&&!S.wait&&at===spot()){S.draft="";heard(t)}},5000)};
 const MIC='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
-const paint=()=>{document.querySelectorAll("[data-a=mic]").forEach(b=>{const lab=rec?"듣는 중… 손을 떼면 끝":engine()?"누르고 있는 동안 말하기":"키보드로 말하기";b.innerHTML=MIC;b.setAttribute("aria-label",lab);b.title=lab;b.classList.toggle("rec",!!rec)});$("#ft")?.classList.toggle("on",S.kbv&&!engine());const l=$("#live");if(l)l.textContent=rec?rec.live||"영어로 말하세요.":S.kbv&&!engine()&&$("#say")?KB:engine()&&$("[data-a=mic]:not(:disabled)")?"마이크 버튼을 누르고 있는 동안 말하세요.":!engine()&&$("#say")?"마이크 버튼을 누르면 키보드가 열립니다. 키보드의 마이크로 말하세요.":""};
-const finish=r=>{if(rec!==r)return;clearTimeout(r.t);rec=null;paint();const g=(r.got||r.live).trim();if(r.dead)return;if(g)r.cb(g);else{S.voice=false;if(!r.auto&&!r.why)toast("소리가 들리지 않았습니다. 다시 눌러 말해 보세요.")}if(r.why)toast(r.why);if($("#vs")||!engine())draw();r.end?.()};
+const paint=()=>{document.querySelectorAll("[data-a=mic]").forEach(b=>{const lab=rec?!rec.ready?"마이크를 켜는 중":"듣는 중… 손을 떼면 끝":engine()?"누르고 있는 동안 말하기":"키보드로 말하기";b.innerHTML=MIC;b.setAttribute("aria-label",lab);b.title=lab;b.classList.toggle("rec",!!rec);b.classList.toggle("wake",!!rec&&!rec.ready)});$("#ft")?.classList.toggle("on",S.kbv&&!engine());const l=$("#live");if(l)l.textContent=rec?rec.live||(rec.ready?"지금 영어로 말하세요.":"마이크를 켜는 중입니다. 잠시만 기다리세요."):S.kbv&&!engine()&&$("#say")?KB:engine()&&$("[data-a=mic]:not(:disabled)")?"마이크 버튼을 누르고 있는 동안 말하세요.":!engine()&&$("#say")?"마이크 버튼을 누르면 키보드가 열립니다. 키보드의 마이크로 말하세요.":""};
+const finish=r=>{if(rec!==r)return;clearTimeout(r.t);rec=null;paint();const g=(r.got||r.live).trim();if(r.dead)return;if(g)r.cb(g,r.alts);else{S.voice=false;if(!r.auto&&!r.why)toast(r.hold&&Date.now()-r.t0<700?"버튼을 누른 채로 말하고, 말이 끝나면 떼세요.":"소리가 들리지 않았습니다. 다시 눌러 말해 보세요.")}if(r.why)toast(r.why);if($("#vs")||!engine())draw();r.end?.()};
 const stopMic=dead=>{const r=rec;if(!r)return;if(dead){r.dead=true;rec=null;paint()}try{r.stop()}catch{}};
+// hint: 지금 연습하는 말. 인식기가 비슷한 소리 가운데 고를 때 참고한다(앱 1.2부터)
+const aim=()=>{const it=S.view==="learn"&&S.z?.items[S.z.i];return it?.k==="r"?wsay(it.en):S.view==="talk"&&S.mode!=="free"?plain(lesson()?.lines[S.i]?.en||""):S.view==="more"?plain(TESTM):""};
 const listen=(cb,auto,hold)=>{if(rec)return stopMic();hush();const k=engine();if(!k){toast(NOMIC);return}
-  const r=rec={cb,auto,hold,got:"",live:"",why:"",kind:k};
-  if(k==="sr"){const x=new SR();x.lang="en-US";x.interimResults=true;x.continuous=true;r.stop=()=>x.stop();
+  const r=rec={cb,auto,hold,got:"",live:"",why:"",kind:k,alts:[],t0:Date.now(),ready:k==="dict"&&!dict.tellsReady};
+  if(k==="sr"){const x=new SR();x.lang="en-US";x.maxAlternatives=5;x.onstart=x.onaudiostart=()=>{if(!r.ready){r.ready=true;paint()}};x.interimResults=true;x.continuous=true;r.stop=()=>x.stop();
     x.onresult=e=>{let g="",p="";for(const v of e.results){const t=v[0].transcript.trim();if(!t)continue;if(v.isFinal){if(g&&t.startsWith(g))g=t;else if(!g.endsWith(t))g=jn(g,t)}else p=t}
-      r.got=g;r.live=p.startsWith(g)?p:jn(g,p);clearTimeout(r.t);if(!r.hold)r.t=setTimeout(()=>{if(rec===r)r.stop()},GAP);paint()};
+      r.ready=true;r.alts=e.results.length===1&&e.results[0].isFinal?[...e.results[0]].map(v=>v.transcript):[];r.got=g;r.live=p.startsWith(g)?p:jn(g,p);clearTimeout(r.t);if(!r.hold)r.t=setTimeout(()=>{if(rec===r)r.stop()},GAP);paint()};
     x.onerror=e=>{const c=e.error;if(/not-allowed|service-not/.test(c)){srOff=true;micWhy="브라우저가 마이크를 막았습니다 ("+c+").";r.why=engine()?"다른 마이크 방식으로 바꿨습니다. ‘말하기’를 다시 눌러 주세요.":NOMIC}
       else if(c==="audio-capture")r.why=micWhy="연결된 마이크를 찾지 못했습니다.";else if(c==="network")r.why=micWhy="브라우저의 음성 인식 서버에 연결하지 못했습니다. 회사망이 막고 있을 수 있습니다.";
       else if(c==="language-not-supported"){srOff=true;r.why=micWhy="이 브라우저는 영어 인식을 지원하지 않습니다."}};
     x.onend=()=>finish(r);try{x.start()}catch(e){r.why="마이크를 시작하지 못했습니다.";finish(r)}}
   else{r.stop=()=>dict.stop().then(()=>finish(r),()=>finish(r));
-    dict.start({language:"en"}).catch(e=>{const c=e?.code;if(c==="unavailable"||c==="not_granted"){dOff=true;r.why=c==="unavailable"?(APP?"휴대전화에 음성 인식 기능이 없습니다. Google 앱을 설치하거나 켜 주세요. ":"받아쓰기가 이 계정이나 영어를 지원하지 않습니다. ")+(engine()?"‘말하기’를 다시 눌러 주세요.":NOMIC):"마이크 사용이 거절되어 있습니다. "+PERM+" 허용해 주세요.";micWhy=r.why}
+    dict.start(APP?{language:"en",hint:aim()}:{language:"en"}).catch(e=>{const c=e?.code;if(c==="unavailable"||c==="not_granted"){dOff=true;r.why=c==="unavailable"?(APP?"휴대전화에 음성 인식 기능이 없습니다. Google 앱을 설치하거나 켜 주세요. ":"받아쓰기가 이 계정이나 영어를 지원하지 않습니다. ")+(engine()?"‘말하기’를 다시 눌러 주세요.":NOMIC):"마이크 사용이 거절되어 있습니다. "+PERM+" 허용해 주세요.";micWhy=r.why}
       else if(c!=="stopped"&&c!=="dismissed")r.why=micWhy=c==="ask"?"처음 한 번만 마이크 허용이 필요합니다. ‘허용’을 고른 뒤 버튼을 다시 누르세요.":c==="network"?"음성 인식 서버에 연결하지 못했습니다. 인터넷 연결을 확인하세요.":c==="language"?"휴대전화에 영어 음성 인식이 없습니다. Google 앱의 음성 설정에서 영어(미국)를 추가하세요.":"마이크를 시작하지 못했습니다 ("+c+"). 잠시 후 다시 눌러 주세요.";finish(r)})}
   paint()};
 use("dictation").then(d=>{if(!d)return;dict=d;
   const quiet=r=>{clearTimeout(r.t);if(!r.hold)r.t=setTimeout(()=>{if(rec===r)r.stop()},GAP)}; // 말이 4초 멈추면 끝낸다
-  d.onPartial(({text})=>{const r=rec;if(r?.kind!=="dict")return;r.live=jn(r.got,text);if(text)quiet(r);paint()});
-  d.onFinal(({text})=>{const r=rec;if(r?.kind!=="dict")return;r.got=jn(r.got,text);r.live=r.got;quiet(r);paint()});
+  d.onReady?.(()=>{if(rec){rec.ready=true;paint()}});
+  d.onPartial(({text})=>{const r=rec;if(r?.kind!=="dict")return;r.ready=true;r.live=jn(r.got,text);if(text)quiet(r);paint()});
+  d.onFinal(({text,alts})=>{const r=rec;if(r?.kind!=="dict")return;r.alts=!r.got&&alts||[];r.got=jn(r.got,text);r.live=r.got;quiet(r);paint()});
   d.onState(({state})=>{const r=rec;if(state==="idle"&&r?.kind==="dict")setTimeout(()=>finish(r),60)});
   if(S.view==="talk")draw()});
 // 상대 대사를 읽은 뒤, 음성으로 대화 중이면 이어서 듣기 시작한다(브라우저 방식만 자동 가능)
@@ -213,9 +217,12 @@ const live=at=>setTimeout(()=>live0(at),400),live0=at=>{if(at===spot()&&!rec&&st
 let warned=false; // 소리가 안 난다는 안내는 한 번만
 const partner=async en=>{const at=spot();const w=st.opt.auto?await speak(en,warned):"";if(w&&w!=="stop")warned=true;
   if(w!=="stop")live(at)};
-const heard=t=>{const it=S.view==="learn"&&S.z?.items[S.z.i];if(it?.k==="r"&&!S.z.open){S.z.said={t,s:score(t,wsay(it.en))};S.z.open=true;return draw()}if(S.view!=="talk")return;S.voice=true;
+// 후보 가운데 연습하는 말과 가장 가까운 것을 고른다
+const best=(t,alts,src)=>[t,...(alts||[]).slice(0,5)].map(x=>({t:x,s:score(x,src)})).reduce((a,b)=>b.s>a.s?b:a);
+// 떠올려 말하기: 다르게 들리면 답을 바로 보이지 않고 한 번 더 말할 기회를 준다
+const heard=(t,alts)=>{const it=S.view==="learn"&&S.z?.items[S.z.i];if(it?.k==="r"&&!S.z.open){const z=S.z;z.said=best(t,alts,wsay(it.en));z.tries=(z.tries||0)+1;z.open=z.said.s>=85||z.tries>1;return draw()}if(S.view!=="talk")return;S.voice=true;
   if(S.mode==="free")return send(t);
-  const c=lesson().lines[S.i];if(!c)return;const r=S.res={t,s:score(t,c.en)};draw();down();
+  const c=lesson().lines[S.i];if(!c)return;const r=S.res=best(t,alts,c.en);draw();down();
   if(r.s>=100)setTimeout(()=>{if(S.view==="talk"&&S.res===r)next()},1600);else judge()};
 
 /* ---------- 채점: 단어 단위 편집 거리 ---------- */
@@ -226,7 +233,9 @@ const ORD={"1st":"first","2nd":"second","3rd":"third","5th":"fifth","8th":"eight
 const norm=s=>plain(s.normalize("NFKC")).toLowerCase().replace(/[‘’]/g,"'").replace(/([ap])\.\s?m\b\.?/g,"$1m").replace(/%/g," percent").replace(/(\d+)(?:st|nd|rd|th)\b/g,(m,d)=>ORD[m]||num(+d)+"th").replace(/(\d+):00/g,"$1").replace(/(\d+)-(\d+)|\b(\d{3}) (\d{4})\b/g,m=>[...m.replace(/\D/g,"")].map(d=>ONE[d]).join(" "))
   .replace(/\$(\d+)\.(\d\d)/g,"$1 $2").replace(/(\d+)\.(\d+)/g,"$1 point $2").replace(/\d+/g,d=>" "+num(+d)+" ").replace(/\bcannot\b/g,"can not").replace(/\bwon't\b/g,"will not").replace(/\bcan't\b/g,"can not").replace(/\blet's\b/g,"let us").replace(/n't\b/g," not").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/'ve\b/g," have").replace(/'ll\b/g," will").replace(/'d\b/g," would").replace(/'s\b/g," is")
   .replace(/\bok\b/g,"okay").replace(/\bwi[- ]?fi\b/g,"wifi").replace(/\be-?mails?\b/g,"email").replace(/[^a-z\s]/g," ").trim().split(/\s+/).filter(Boolean);
-const score=(t,src)=>{const a=norm(t),b=norm(src);if(!a.length||!b.length)return 0;let p=[...Array(b.length+1).keys()];
+// 소리가 같아 받아쓰기로는 가릴 수 없는 말. 어느 쪽으로 적혀도 맞은 것으로 본다
+const SAME=Object.fromEntries("see sea c,meet meat,no know,write right,for four fore,to two too,by buy bye,hear here,there their,week weak,one won,eight ate,son sun,hour our,mail male,sale sail,road rode,whole hole,wait weight,piece peace,flour flower,new knew,red read,blue blew,be bee b,i eye,wear where,pair pear,tail tale,plane plain,break brake,steal steel,deer dear,aunt ant,sell cell,cent sent scent,allowed aloud,check cheque,gray grey,color colour,role roll,threw through,war wore,wood would,which witch,made maid,night knight,not knot,passed past,principal principle,stationary stationery,some sum,waste waist,cereal serial,board bored,sweet suite,hi high,tea t tee,you u,okay k,nose knows,bear bare,rain reign,ring wring,wrap rap,hair hare,fair fare,stair stare,main mane,heal heel,seen scene,site sight cite,base bass,course coarse,missed mist,guest guessed,toe tow,mom mum,story storey,meter metre,center centre".split(",").flatMap(g=>{const a=g.split(" ");return a.map(w=>[w,a[0]])}));
+const score=(t,src)=>{let a=norm(t).map(w=>SAME[w]||w),b=norm(src).map(w=>SAME[w]||w);if(!a.length||!b.length)return 0;if(b.length<4&&a.length>1&&a[0]!==b[0]&&/^(a|an|the)$/.test(a[0]))a=a.slice(1);if(a.join("")===b.join(""))return 100;let p=[...Array(b.length+1).keys()];
   for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(q[j-1]+1,p[j]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}
   return Math.round(100*(1-p[b.length]/Math.max(a.length,b.length)))};
 const find=s=>plain(s).toLowerCase().replace(/\s/g,"");
@@ -277,11 +286,11 @@ const zDone=ok=>{const z=S.z,it=z.items[z.i],at=z.i;z.ok=ok;if(ok)z.hit+=it.re?0
   if(it.k!=="r"&&!(it.how==="ear"&&ok))speak(wsay(it.en),true);
   if(it.k==="r")return zNext();draw();
   if(ok&&z.run)setTimeout(()=>{if(S.z===z&&z.i===at&&S.view==="learn")zNext()},it.k==="o"?1900:1200)};
-const zNext=()=>{const z=S.z;stopMic(true);z.i++;z.ans=[];z.ok=null;z.pick=null;z.open=false;z.said=null;if(z.i>=z.items.length){if(z.run)return endStage();if(S.step==="q")mark(S.id,"q",Math.max(1,Math.round(100*z.hit/z.all)))}draw();cue()};
+const zNext=()=>{const z=S.z;stopMic(true);z.i++;z.ans=[];z.ok=null;z.pick=null;z.open=false;z.said=null;z.tries=0;if(z.i>=z.items.length){if(z.run)return endStage();if(S.step==="q")mark(S.id,"q",Math.max(1,Math.round(100*z.hit/z.all)))}draw();cue()};
 const zBox=()=>{const z=S.z,it=z.items[z.i],d=z.ok!=null,big=kid(by(S.id));if(!it)return "";const left=z.items.length-z.i;
   const top=t=>`<p class="note">${z.run?`${left}개 남음`:`${z.i+1} / ${z.items.length}`} · ${t}</p>`;
   if(it.k==="v")return `${top("소리를 듣고 따라 말하세요")}<div class="flash wc">${pcOf(it)}<div>${eng(it.en)}</div><b>${esc(it.ko)}</b><div>${sayBtn(wsay(it.en))}</div></div><div class="end row">${z.i?`<button data-a="zprev">이전</button>`:""}<button class="main" data-a="znext">${left>1?"다음 단어":"다 봤어요"}</button></div>`;
-  if(it.k==="r")return `${top("영어로 소리 내어 말한 다음 확인하세요")}<div class="flash wc">${pcOf(it)}<b>${esc(it.ko)}</b>${z.open?`<div>${eng(it.en)}</div><div>${sayBtn(wsay(it.en))}</div>`:""}${z.said?`<p class="note">들린 말: <span lang="en">${esc(z.said.t)}</span> (일치 ${z.said.s}%)</p>`:""}</div>
+  if(it.k==="r")return `${top("영어로 소리 내어 말한 다음 확인하세요")}<div class="flash wc">${pcOf(it)}<b>${esc(it.ko)}</b>${z.open?`<div>${eng(it.en)}</div><div>${sayBtn(wsay(it.en))}</div>`:""}${z.said?`<div class="said" role="status">${z.said.s>=85?`<b>✓ 정확하게 들렸습니다</b>`:`<b>‘<span lang="en">${esc(z.said.t)}</span>’로 들렸습니다</b><p>${z.open?"기계가 잘못 들었을 수도 있습니다. 맞게 말했다면 ‘알았어요’를 누르세요.":"한 번 더 또박또박 말해 보세요. 모르겠으면 ‘영어 확인’을 누르세요."}</p>`}</div>`:""}</div>
     <div class="end row">${z.open?`<button data-r="0">몰랐어요</button><button class="main" data-r="1">알았어요</button>`:`${engine()?`<button data-a="mic">말하기</button>`:""}<button class="main" data-a="zopen">영어 확인</button>`}</div>${z.open?"":`<p id="live" class="note" aria-live="polite"></p>`}`;
   const ask=it.how==="xo"?"바르게 말한 문장은?":it.how==="ear"?d?pcOf(it)+" "+eng(it.en):"무슨 뜻일까요?":it.how==="ko"?(d?pcOf(it)+" ":"")+eng(it.en):pcOf(it)+" "+esc(it.ko);
   const head=top(it.k==="o"?"단어를 차례대로 누르세요":it.k==="b"?"글자를 차례대로 누르세요":it.how==="ear"?"소리를 듣고 고르세요":it.how==="en"?"영어를 고르세요":it.how==="xo"?"하나만 맞습니다":"뜻을 고르세요")+`<p class="ask">${ask}</p>`+(it.how==="ear"&&!d?`<div class="row"><button data-say="${esc(wsay(it.en))}">다시 듣기</button></div>`:"");
@@ -704,7 +713,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
   else if(d.a==="vs"){S.vs=!S.vs;draw()}
   else if(d.a==="t1"){b.disabled=true;speak("Hello! Can you hear me *clearly?",true).then(w=>{const o=$("#v1");if(o)o.textContent=w===""?"재생이 끝났습니다. 들리지 않았다면 미디어 음량과 블루투스 연결을 확인하세요.":w==="stop"?"재생이 중단됐습니다.":w;b.disabled=false})}
   else if(d.a==="t2"){const put=m=>{S.heard=m;const o=$("#v2");if(o)o.textContent=m};if(!engine())put(micWhy||NOMIC);else if(rec)stopMic();else{let got=false;micWhy="";
-    listen(t=>{got=true;put("들린 말: "+t+(S.view==="more"?score(t,TESTM)>=75?" · 마이크가 잘 됩니다.":" · 마이크는 되지만 문장과 다르게 들렸습니다. 조금 더 또렷하게 말해 보세요.":""))});
+    listen((h,alts)=>{const t=S.view==="more"?best(h,alts,plain(TESTM)).t:h;got=true;put("들린 말: "+t+(S.view==="more"?score(t,TESTM)>=75?" · 마이크가 잘 됩니다.":" · 마이크는 되지만 문장과 다르게 들렸습니다. 조금 더 또렷하게 말해 보세요.":""))});
     if(rec){put("듣고 있습니다. 지금 말하세요.");const r=rec;r.end=()=>{if(!got)put(r.why||"소리가 들리지 않았습니다. 다시 눌러 말해 보세요.")}}}}
   else if(d.a==="copy"){const t=vprompt(),show=()=>{const x=$("#pt");if(x){x.hidden=false;x.value=t;x.focus();x.select()}toast("아래 글을 길게 눌러 복사하세요.")};navigator.clipboard?.writeText?navigator.clipboard.writeText(t).then(()=>toast("복사했습니다. 새 채팅에 붙여 넣으세요."),show):show()}
   else if(d.a==="flip"){S.show=true;draw();if(st.opt.auto)speak(wsay(cardOf(S.card).en),true)}
@@ -716,8 +725,9 @@ app.addEventListener("click",e=>{if(e.target.closest("[data-fp]"))fPause()});
 app.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&e.target.matches("[data-fp]")){e.preventDefault();fPause()}});
 /* 수동 녹음: 버튼을 누르고 있는 동안만 듣는다 */
 const held=e=>!st.opt.hands&&engine()&&e.target.closest?.("[data-a=mic]");
-const letGo=()=>{if(rec?.hold&&!rec.exam)stopMic()};
-app.addEventListener("pointerdown",e=>{const b=held(e);if(!b||b.disabled||e.button>0)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}if(!rec)listen(heard,false,true)});
+// 말끝이 잘리지 않도록 손을 뗀 뒤 조금 더 듣는다. 그사이 다시 누르면 이어서 듣는다
+let lt;const letGo=()=>{const r=rec;if(!r?.hold||r.exam)return;clearTimeout(lt);lt=setTimeout(()=>{if(rec===r)stopMic()},350)};
+app.addEventListener("pointerdown",e=>{const b=held(e);if(!b||b.disabled||e.button>0)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}clearTimeout(lt);if(!rec)listen(heard,false,true)});
 app.addEventListener("pointerup",letGo);app.addEventListener("pointercancel",letGo);
 app.addEventListener("contextmenu",e=>{if(held(e))e.preventDefault()});
 app.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&held(e)){e.preventDefault();if(!e.repeat&&!rec)listen(heard,false,true)}});

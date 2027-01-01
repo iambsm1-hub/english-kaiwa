@@ -89,7 +89,8 @@ public class MainActivity extends Activity {
     }});
   }
 
-  private void startListening() {
+  /** hint: 지금 연습하는 말(줄마다 하나). 비어 있어도 된다. */
+  private void startListening(String hint) {
     if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
       requestPermissions(new String[] {Manifest.permission.RECORD_AUDIO}, 1);
       send("sr", "error", "ask");
@@ -103,14 +104,18 @@ public class MainActivity extends Activity {
         ArrayList<String> x = r == null ? null : r.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
         return x == null || x.isEmpty() ? "" : x.get(0);
       }
-      @Override public void onReadyForSpeech(Bundle p) {}
+      @Override public void onReadyForSpeech(Bundle p) { send("sr", "ready", ""); } // 이제부터 들린다
       @Override public void onBeginningOfSpeech() {}
       @Override public void onRmsChanged(float v) {}
       @Override public void onBufferReceived(byte[] v) {}
       @Override public void onEndOfSpeech() {}
       @Override public void onEvent(int t, Bundle p) {}
       @Override public void onPartialResults(Bundle r) { send("sr", "partial", first(r)); }
-      @Override public void onResults(Bundle r) { send("sr", "final", first(r)); }
+      @Override public void onResults(Bundle r) {
+        ArrayList<String> x = r == null ? null : r.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+        if (x != null && x.size() > 1) send("sr", "alts", new org.json.JSONArray(x).toString()); // 비슷하게 들린 다른 후보
+        send("sr", "final", first(r));
+      }
       @Override public void onError(int e) {
         send("sr", "error", e == SpeechRecognizer.ERROR_NO_MATCH || e == SpeechRecognizer.ERROR_SPEECH_TIMEOUT ? "quiet"
           : e == SpeechRecognizer.ERROR_NETWORK || e == SpeechRecognizer.ERROR_NETWORK_TIMEOUT ? "network"
@@ -123,6 +128,10 @@ public class MainActivity extends Activity {
     i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US");
     i.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getPackageName());
     i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
+    i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+    // 안드로이드 13부터: 연습하는 말을 귀띔해 짧은 단어를 엉뚱하게 듣는 일을 줄인다
+    if (android.os.Build.VERSION.SDK_INT >= 33 && hint != null && !hint.isEmpty())
+      i.putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, new ArrayList<String>(java.util.Arrays.asList(hint.split("\n"))));
     i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 4000L);
     sr.startListening(i);
   }
@@ -189,7 +198,8 @@ public class MainActivity extends Activity {
       return tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) == TextToSpeech.SUCCESS ? "ok" : "none";
     }
     @JavascriptInterface public void hush() { if (tts != null) tts.stop(); }
-    @JavascriptInterface public void listen() { ui.post(new Runnable() { @Override public void run() { startListening(); } }); }
+    @JavascriptInterface public void listen() { listenFor(""); }
+    @JavascriptInterface public void listenFor(final String hint) { ui.post(new Runnable() { @Override public void run() { startListening(hint); } }); }
     @JavascriptInterface public void stopListening() { ui.post(new Runnable() { @Override public void run() { if (sr != null) sr.stopListening(); } }); }
     @JavascriptInterface public void copy(String t) {
       ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("kaiwa", t));

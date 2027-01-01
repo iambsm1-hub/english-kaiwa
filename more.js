@@ -122,7 +122,7 @@ E He *drives a *bus.|그는 버스를 운전해요.
 E My son *goes to *school.|제 아들은 학교에 다녀요.
 G 그녀는 ~해요?: does, doesn't|Does she + 동사원형?   /   She doesn't + 동사원형|he, she, it으로 묻거나 아니라고 할 때는 does를 씁니다. does가 -s를 가져갔으므로 뒤의 동사에는 -s를 붙이지 않습니다.
 X Does she works here?|Does she work here?
-F *Does he *speak English?|그는 영어를 하나요?
+F *Does he *like *music?|그는 음악을 좋아하나요?
 F She *doesn't work on *Saturday.|그녀는 토요일에 일하지 않아요.
 F *Where does she *live?|그녀는 어디에 살아요?
 D 친구의 남편 이야기|에이미가 사진 속 다른 사람을 묻습니다.
@@ -506,7 +506,7 @@ B *Together, please. I *think there's a *mistake here, though.|함께요. 그런
 A *Oh, you're right. We *charged you for an extra *wine. I'll *fix it.|아, 맞네요. 와인이 한 잔 더 계산됐어요. 고쳐 드릴게요.
 @ hotel
 W room key=객실 열쇠=🔑;single room=1인실=🛏️;lobby=로비=🛎️;swimming pool=수영장=🏊;pillow=베개=🛌;hair dryer=헤어드라이어=💇;elevator=엘리베이터=🛗;wake-up call=모닝콜=📞;view=전망=🌆;quiet=조용한=🤫
-E The *pool is *closed today.|수영장은 오늘 닫혀 있습니다.
+E The *rooms are *cleaned every *day.|객실은 매일 청소됩니다.
 E *Towels are *provided.|수건이 제공됩니다.
 G 돌려 묻기: Could you tell me where ~ is?|Could you tell me + 의문사 + 주어 + 동사?|정중하게 물을 때 질문을 문장 속에 넣습니다. 이때 순서는 보통 문장처럼 '누가 + 동사'입니다.
 X Could you tell me where is the pool?|Could you tell me where the pool is?
@@ -566,7 +566,7 @@ D 청소기 고르기|무선 청소기 두 대를 비교합니다.
 A Are you looking for a *vacuum cleaner?|청소기 찾으세요?
 B *Yes. Which one is *better for a *small apartment?|네. 작은 아파트에는 어느 게 나아요?
 A *This one. It's *much *lighter than the others.|이거요. 다른 것보다 훨씬 가벼워요.
-B How *long does the *battery last?|배터리는 얼마나 가요?
+B How *long does the *battery last?|배터리가 얼마나 가나요?
 A About *forty minutes. The *big one lasts *longer, but it's *heavy.|40분 정도요. 큰 건 더 오래가지만 무거워요.
 B Forty minutes is *enough. Is there a *discount?|40분이면 충분해요. 할인되나요?
 A *Ten percent this *week.|이번 주에 10퍼센트요.
