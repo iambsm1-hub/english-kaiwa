@@ -14,7 +14,8 @@
 
 1. 고친 뒤 `index.html`의 `VER`와 `BUILD`를 올립니다. `BUILD`가 커져야 앱이 새 내용으로 봅니다.
 2. `bash android/release.sh`를 실행합니다. 서명 열쇠는 필요 없습니다. 먼저 내용 검사(`android/check.js`, Node.js 필요)가 돌아가, 코드 오류, 빠진 뜻, 겹친 id, 바뀐 순서가 있으면 멈춥니다.
-3. `main`에 올립니다.
+3. `node android/smoke.js`로 모든 화면을 여러 폭과 글자 크기로 열어 오류, 넘침, 가려짐이 없는지 봅니다(Playwright 필요).
+4. `main`에 올립니다.
 
 챕터 id와 단어 순서는 학습 기록이 쓰므로 바꾸지 않습니다. 새 단어는 끝에 더합니다. `voca.js`와 `phrase.js`도 줄을 지우거나 순서를 바꾸지 않습니다.
 
@@ -24,6 +25,7 @@
 |---|---|---|
 | 챕터의 단어, 예문, 대화 | `plus.js`, `more.js` | 그 챕터의 줄 끝에 붙입니다 |
 | 생활 표현 | `phrase.js` | 맨 끝에 `# 제목`과 열 줄을 붙이고, `index.html`의 `COURSE`에서 마지막 `z`와 고급의 끝 번호, 이름의 개수를 늘립니다 |
+| 게임 | `game.js` | `GAMES`에 이름, `ART`에 그림, `make`에 문제 만드는 함수를 더합니다 |
 | 새 단어 과정 | 새 `.js` 파일 | `index.html`에 파일을 부르는 줄을 넣고, `COURSE`에 한 줄, `VSRC` 끝에 단어를 잇습니다. 길, 다섯 단계, 깜빡이, 게임, 복습에 모두 나옵니다 |
 
 필수 단어의 순서는 공개 빈도 자료 [wordfreq](https://github.com/rspeer/wordfreq)(자료 CC BY-SA 4.0)를 참고했고, 기초 회화 단어는 앞쪽으로 옮겼습니다. 뜻과 예문은 새로 썼습니다.
