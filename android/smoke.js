@@ -2,7 +2,7 @@
 // 실행: node android/smoke.js  (Playwright와 Chromium 필요. 1분 안에 끝난다)
 const { chromium } = require("playwright"), path = require("path"), URL = "file://" + path.join(__dirname, "..", "index.html") + "#";
 const SND = `window.SpeechSynthesisUtterance=function(t){this.text=t};Object.defineProperty(window,"speechSynthesis",{value:{getVoices:()=>[{name:"a",lang:"en-US",localService:true}],cancel(){},speak(u){setTimeout(()=>{u.onstart?.();u.onend?.()},10)}}})`;
-const VIEWS = ["today", "review", "words", "voc", "phr", "vt", "play", "exam", "more", "log", "w-hello", "g-hello", "q-hello", "w-hello-1", "w-v1", "w-v501", "w-v501-1", "flash-v501", "w-toa"], GAMES = ["pair", "listen", "spell", "speed", "gram", "reply", "sent", "dict"];
+const VIEWS = ["today", "review", "words", "voc", "phr", "vt", "play", "exam", "more", "log", "w-hello", "g-hello", "q-hello", "w-hello-1", "w-v1", "w-v501", "w-v501-1", "flash-v501", "w-toa", "pron", "pron-rl", "pron-linkb", "pron-rl-1", "pron-dh-2", "pron-fp-3", "pron-linka-1", "pron-linkb-2"], KIDV = ["today", "play", "review", "more", "log", "flash", "w-kidzoo", "s-kidice"], GAMES = ["pair", "listen", "spell", "speed", "gram", "reply", "sent", "dict"];
 (async () => {
   const b = await chromium.launch(), bad = [];
   const one = async (w, h, size, dark) => {
@@ -16,6 +16,7 @@ const VIEWS = ["today", "review", "words", "voc", "phr", "vt", "play", "exam", "
     await p.goto(URL + "more"); await p.click("[data-a=news]"); await p.waitForTimeout(60); await wide("바뀐 내용"); const nw = await p.evaluate(() => { const d = document.querySelector("#news"), r = d.getBoundingClientRect(), f = d.querySelector(".nwf .main").getBoundingClientRect(); return d.open && r.top >= 0 && f.bottom <= innerHeight; }); if (!nw) bad.push(`${n} 바뀐 내용 창이 화면 밖으로 나감`); await p.click(".nwf .main");
     for (const id of ["hello", "cafe"]) { await p.goto(URL + "s-" + id); for (const m of ["follow", "pick", "self"]) { await p.click(`[data-m=${m}]`); await p.waitForTimeout(250); await wide("회화 " + m);
       const g = await p.evaluate(() => { const m = [...document.querySelectorAll(".talk .msg")].at(-1), t = document.querySelector(".turn"); return m && t ? m.getBoundingClientRect().bottom - (getComputedStyle(t).position === "fixed" ? innerHeight : t.getBoundingClientRect().top) : 0; }); if (g > 0) bad.push(`${n} 회화 ${id} ${m}: 상대 말이 ${Math.round(g)}px 가려짐`); } }
+    await p.goto(URL + "more"); await p.click('[data-kid="1"]'); await p.waitForTimeout(60); for (const v of KIDV) { await p.goto(URL + v); await p.waitForTimeout(60); await wide("어린이 " + v); } await p.goto(URL + "exam"); await p.waitForTimeout(60); if (!await p.$(".kg")) bad.push(`${n}: 어린이 화면에서 시험이 열림`);
     await c.close();
   };
   await Promise.all([one(360, 640, 1), one(390, 844, 3), one(320, 568, 1, true), one(1180, 820, 1), one(820, 1180, 2), one(844, 390, 1)]);
