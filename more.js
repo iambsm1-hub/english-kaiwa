@@ -82,8 +82,8 @@ A *When is your *birthday?|생일이 언제예요?
 B It's in *March. It's on a *Friday this year.|3월이에요. 올해는 금요일이에요.
 A Is there a *party?|파티가 있어요?
 B *Yes, at *seven in the evening.|네, 저녁 7시예요.
-A *Great! Am I *late for a gift?|좋아요! 선물하기엔 늦었나요?
-B *No, you're *early!|아니요, 일러요!
+A *Great! Is it too *late to buy a gift?|좋아요! 선물을 사기엔 너무 늦었나요?
+B *No, it's still *early!|아니요, 아직 일러요!
 @ routine
 W wake up=잠에서 깨다=⏰;take a shower=샤워하다=🚿;brush my teeth=이를 닦다=🪥;lunch=점심 식사=🍱;go to bed=잠자리에 들다=🛌;bus=버스=🚌;watch TV=TV를 보다=📺;morning=아침=🌅;night=밤=🌙
 E I *take the *bus to work.|저는 버스를 타고 출근해요.
@@ -373,7 +373,7 @@ A *Hey! Are we still *meeting tomorrow?|안녕! 우리 내일 만나는 거 맞�
 B *Yes, but can we *meet a little *later?|응, 그런데 조금 늦게 만나도 돼?
 A *Sure. What time is *good for you?|그럼. 몇 시가 좋아?
 B How about *half past *one?|1시 반 어때?
-A *Perfect. I'm seeing my *sister in the morning *anyway.|딱 좋아. 어차피 아침에 언니를 만나거든.
+A *Perfect. I'm seeing my *sister in the morning *anyway.|딱 좋아. 어차피 아침에 동생을 만나거든.
 B *Great. I'll *text you when I get there.|좋아. 도착하면 문자할게.
 @ hobby
 W camera=카메라=📷;painting=그림 그리기=🎨;fishing=낚시=🎣;gardening=정원 가꾸기=🪴;chess=체스=♟️;game=게임=🎮;band=밴드=🎸;collect=모으다=🗃️;relaxing=마음이 편해지는=🧘
@@ -414,7 +414,7 @@ E *Thanks for *meeting with us.|만나 주셔서 감사합니다.
 G 맡은 일 말하기: in charge of|I'm in charge of + 일   /   I work in + 부서|무슨 일을 맡고 있는지 말할 때 씁니다. 회사는 work for, 부서는 work in, 담당은 be in charge of입니다.
 X I'm charge of sales.|I'm in charge of sales.
 F I'm in *charge of the *samples.|저는 샘플을 담당합니다.
-F She *works in the *quality team.|그녀는 품질 팀에서 일해요.
+F She *works in the *quality department.|그녀는 품질 부서에서 일해요.
 F *Who is in charge of this *project?|이 프로젝트 담당자는 누구예요?
 D 팀원 소개하기|회의실에 들어가 함께 온 동료를 소개합니다.
 B Let me *introduce my *team leader, Ms. *Han.|저희 팀장 한 선생님을 소개하겠습니다.
@@ -855,7 +855,7 @@ G 계속 ~하다, 그만 ~하다: keep -ing, stop -ing|keep / stop / finish + �
 X Keep to walk until the bridge.|Keep walking until the bridge.
 F *Keep *going for two more blocks.|두 블록 더 계속 가세요.
 F *Stop *walking and look around.|그만 걷고 주위를 보세요.
-F *Keep the *river on your left.|강을 왼쪽에 두고 가세요.
+F *Finish *parking, then call me.|주차를 마치고 나서 전화하세요.
 D 주차할 곳 알려 주기|차를 몰고 온 친구가 다시 전화합니다.
 A I'm *back with the *car. Where can I *park?|차 가지고 다시 왔어. 어디에 세우면 돼?
 B There's a *parking lot behind the *building. Where *are you now?|건물 뒤에 주차장이 있어. 지금 어디야?
@@ -1153,6 +1153,7 @@ B I'm *done! Can I have a *towel?|다 했어요! 수건 주세요.
 A *Here you go. *Clean hands!|여기 있어. 깨끗한 손이네!
 `;
 // 이미 있던 단어의 그림. 뜻이 떠오르는 그림을 골랐고, 그림으로 나타내기 어려운 말은 비워 둔다
+// 같은 말이 챕터마다 뜻이 다르면 "챕터:단어"로 그 챕터의 그림을 따로 적는다
 const PICW = `hello=👋;name=📛;student=🧑‍🎓;teacher=🧑‍🏫;engineer=👷;friend=👫;busy=🏃;nice=😊
 mother=👩;father=👨;brother=👦;sister=👧;parents=👨‍👩‍👧;tall=🦒;kind=🤗;happy=😊
 this=👇;that=👉;candle=🕯️;box=📦;clock=🕰️;old=🏚️;new=✨;beautiful=🌷
@@ -1193,7 +1194,7 @@ traffic=🚗;toll=🛣️;drop off=🧍;entrance=🚪;highway=🛣️;in front=�
 change (trains)=🔄;make it=🏁;just in case=☂️;last train=🌙;hurry=🏃;miss=💨;express=🚄;get lost=🧭
 beginner=🐣;mostly=🔝;get better at=📈;online=🌐;group=👥;take photos=📸;join=🙌;river=🏞️
 I'm afraid=🙇;available=✅;pass on=📨;message=✉️;call back=📞;delivery=🚚;number=🔢;in a meeting=🤐
-be tied up=🪢;agenda=📋;beforehand=⏪;schedule=🗓️;link=🔗;invite=💌;morning=🌅
+be tied up=🪢;agenda=📋;beforehand=⏪;schedule=🗓️;link=🔗;invite=💌;morning=🌅;plan:work for=🆗
 I'm good, thanks=🙅;especially=⭐;treat=💳;cheers=🥂;another=➕;seafood=🦐;early=🐓;fall=🍂
 evaluate=📝;ship=🚢;refrigerated=🧊;bake conditions=♨️;resist=🧪;bottle=🧴;target=🎯;include=📥;condition=⚙️
 viscosity=🍯;based on=🧱;certificate (of analysis)=📜;get back to=↩️;range=↔️;percent=💯;stable=🪨;process=⚙️;add=➕
@@ -1229,7 +1230,7 @@ const NOPIC = "Hi;name;How old are you?;Let's play;bag;school;bye;draw;color;fla
 {
   const P = Object.fromEntries(PICW.split(/[;\n]/).map(x => { const i = x.lastIndexOf("="); return [x.slice(0, i), x.slice(i + 1)]; }));
   const by = Object.fromEntries(LESSONS.map(l => [l.id, l])); let l, n = 0;
-  for (const x of LESSONS) { x.base = x.words.length; for (const w of x.words) w.pic = P[w.en] || ""; }
+  for (const x of LESSONS) { x.base = x.words.length; for (const w of x.words) w.pic = P[x.id + ":" + w.en] || P[w.en] || ""; }
   for (const raw of MORE.trim().split("\n")) {
     const k = raw[0], t = raw.slice(2), f = t.split("|");
     if (k === "@") l = by[t];
