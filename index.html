@@ -127,7 +127,7 @@ body{zoom:var(--z,1)}.z3 .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.z3
 {
 /* ---------- 공통 도구 ---------- */
 // 내용을 고치면 둘 다 올린다. BUILD가 커져야 설치형 앱이 새 내용으로 본다
-const VER="4.0", BUILD=12;
+const VER="4.1", BUILD=13;
 const APP=!!window.KaiwaApp; // 설치형 앱으로 열렸는지
 document.documentElement.classList.toggle("app",APP);
 const PERM=APP?"휴대전화 설정의 앱 권한에서":"아티팩트의 권한(Permissions) 메뉴에서";
@@ -353,7 +353,7 @@ const route=()=>{let m;const h=location.hash.slice(1);xStop();X=null;G.stop();fS
   else if((m=/^([wgq])-([a-z]+|v\d+)(?:-(\d))?$/.exec(h))&&by(m[2])&&!(by(m[2]).v&&m[1]!=="w")){const[,k,id,n]=m;S.topic=null;S.id=id;S.step=k;S.hide=false;S.view="learn";S.z=k==="q"?quiz(by(id)):null;
     S.n=k!=="q"&&+n>0&&+n<=units(by(id),k)?+n:0;if(S.n){const v=lvl(id,k+S.n);return begStage(v<STG(k).length?v+1:1)}}
   else if((m=/^x-([a-z]+)$/.exec(h))&&by(m[1])?.x){S.topic=null;S.id=m[1];S.view="exam";xStep(by(m[1]));return}
-  else if(/^flash(-([a-z]+|v\d+))?$/.test(h)){S.view="flash";S.F=null;S.fl=by(h.slice(6))||null;if(S.fl)st.opt.flash.src="c"}
+  else if(/^flash(-([a-z]+|v\d+))?$/.test(h)){S.view="flash";S.F=null;S.fl=by(h.slice(6))||null;if(S.fl)st.opt.flash.src=S.vsecF?"p":"c";S.vsecF=false}
   else if(h==="free"&&S.topic){S.view="talk"}
   else{S.vsec=S.D=null;S.view=["review","words","voc","vt","exam","play","more"].includes(h)?h:"today";S.show=false}
   draw();scrollTo(0,0)};
@@ -450,7 +450,8 @@ const fSrc=()=>{if(S.fl?.v){const k=S.fl.v-1,s=k/10|0,own=w=>st.words[w.id];retu
    칸 하나가 챕터처럼 움직인다. id는 v1~v500, 단어 기록은 "v칸:w번호". 진단 결과는 st.voc = {s 시작할 칸, n 짐작한 단어 수, b 구간마다 맞힌 수, t} */
 const vRange=(a,n)=>`${(a+1).toLocaleString()}~${(a+n).toLocaleString()}번`, VLV=[["초급",0,150],["중급",150,320],["고급",320,500]];
 const VAPP=new Map();for(const w of AW){const k=plain(w.en).toLowerCase();VAPP.has(k)?VAPP.get(k).push(w):VAPP.set(k,[w])}
-const VL=[...Array(VOC.length/10)].map((_,k)=>({id:"v"+(k+1),v:k+1,no:k+1,ko:vRange(k*10,10),words:VOC.slice(k*10,k*10+10).map(x=>({en:x.w,ko:x.ko,ex:x.en,ek:x.ek,pic:VAPP.get(x.w.toLowerCase())?.find(w=>w.pic)?.pic}))}));
+const VPIC={lot:"",store:"🏪",volume:"🔊",suit:"🤵",resolution:"",resist:"",developer:"🧑‍💻",development:"",process:"",formula:"🧮",uniform:"👮",capacity:"",log:"🪵",light:"💡",position:"",held:"",minutes:"🕐",remain:"",noise:"🔊",block:"🏘️",mostly:"",single:""};
+const VL=[...Array(VOC.length/10)].map((_,k)=>({id:"v"+(k+1),v:k+1,no:k+1,ko:vRange(k*10,10),words:VOC.slice(k*10,k*10+10).map(x=>({en:x.w,ko:x.ko,ex:x.en,ek:x.ek,pic:VPIC[x.w]??VAPP.get(x.w.toLowerCase())?.find(w=>w.pic)?.pic}))}));
 const VW=VL.flatMap(l=>l.words.map((w,n)=>({...w,id:l.id+":w"+n,l})));
 // 이미 아는 단어: 직접 표시했거나, 챕터에서 같은 단어를 외운 것. 문제에서 뺀다
 const vSkip=(l,n)=>{const o=st.words[l.id+":w"+n];return o?!!o.k:!!VAPP.get(l.words[n].en.toLowerCase())?.some(w=>st.words[w.id]?.r===3)};
@@ -465,7 +466,7 @@ const viewVoc=()=>{const now=vNow(),L=VL[now],s=S.vsec??(now/10|0),ls=VL.slice(s
   ${lvTabs(VLV.map(([t,a,z])=>[t,ok.slice(a,z).filter(p=>p===1).length,z-a]),lv,i=>`data-vs="${now>=VLV[i][1]&&now<VLV[i][2]?now/10|0:VLV[i][1]/10}"`)}
   <div class="vsec"><button data-vs="${s-1}" ${s?"":"disabled"} aria-label="앞 구간">←</button><select id="vsel" aria-label="구간 고르기">${[...Array((z-a)/10|0||1)].map((_,i)=>{const k=a/10+i|0;return `<option value="${k}" ${k===s?"selected":""}>${vRange(k*100,100)}</option>`}).join("")}</select><button data-vs="${s+1}" ${s<49?"":"disabled"} aria-label="다음 구간">→</button></div>
   ${road(ls.map(l=>({t:(l.words.find(w=>w.en.length<11)||l.words[0]).en+" …",n:l.no,p:ok[l.v-1],hr:vOut(l)?"건너뜀":"",a:`data-go="w-${l.id}"`})),ls.indexOf(L))}
-  <div class="end row"><button data-vg="${s}">이 구간 100개로 게임하기</button><button data-go="flash-${ls[0].id}">깜빡이</button></div></div></section>`};
+  <div class="end row"><button data-vg="${s}">이 구간 100개로 게임하기</button><button data-vf="${ls[0].id}">이 구간 깜빡이</button></div></div></section>`};
 const viewStop=l=>{const v=lvl(l.id,"w1"),k=l.words.filter((_,n)=>vSkip(l,n)).length,all=k===l.words.length,m=WST.length,nx=VL[l.v],lv=VLV.find(x=>l.v<=x[2])[0];
   return `<section class="ch"><div class="w"><a class="back" href="#voc">← 필수 단어 길</a><h2>${l.no}번째 칸<span>${lv} · ${l.ko}</span></h2></div></section><div class="w body"><p class="note">${all?"모두 아는 단어입니다. 다음 칸으로 가세요.":"아는 단어는 ‘알아요’를 눌러 빼고 시작하세요."}</p>
     <div class="row vgo">${all?`<button class="main" data-done="w">${nx?`다음 칸: ${nx.ko}`:"길로 돌아가기"}</button>`:`<button class="main" data-go="w-${l.id}-1">${l.words.length-k}개 ${v>=m?"다시 하기":v?`이어서: ${WST[v][0]}`:"외우기 시작"}</button><button data-go="flash-${l.id}">깜빡이</button>`}</div>
@@ -502,7 +503,7 @@ const fNext=()=>{const F=S.F,w=F.k[F.i];note(w.id,F.ok);if(!F.ok)F.no.push(w);hu
 const viewFlash=()=>{const F=S.F,o=st.opt.flash,out=S.fl?"w-"+S.fl.id:"words";
   const head=(t,p,sub)=>`<section class="dh"><div class="w"><div class="r"><h2>${t}</h2><button data-go="${out}">${p==null?"나가기":"그만하기"}</button></div>${p==null?"":`<div class="tb"><i id="fb" style="width:${p}%"></i></div><p class="note" id="fn">${sub}</p>`}</div></section>`;
   const seg=(l,k,h)=>`<h3>${l}</h3><div class="chips" role="group" aria-label="${l}">${h.map(([v,t,dis])=>`<button data-fo="${k}:${v}" aria-pressed="${String(o[k])===String(v)}" ${dis?"disabled":""}>${t}</button>`).join("")}</div>`;
-  if(!F){const a=fSrc(),p=a.find(x=>x[0]===o.src&&x[2].length)||a[0],n=Math.min(o.n,p[2].length);
+  if(!F){const a=fSrc(),p=a.find(x=>x[0]===o.src&&x[2].length)||a.find(x=>x[2].length)||a[0],n=Math.min(o.n,p[2].length);
     return `${head("깜빡이")}<div class="w body"><p class="note">단어와 뜻이 저절로 번갈아 나옵니다. 세 번 돌린 다음, 아는 단어와 모르는 단어를 가려냅니다.</p>
     ${seg("어떤 단어를 볼까요?","src",a.map(x=>[x[0],`${esc(x[1])}<small>${x[2].length}개</small>`,!x[2].length])).replace(`data-fo="src:${p[0]}" aria-pressed="false"`,`data-fo="src:${p[0]}" aria-pressed="true"`)}<p class="note">${esc(p[3])}</p>
     ${seg("한 번에 몇 개","n",[10,20,30].map(x=>[x,x+"개"]))}${seg("속도","sp",Object.entries(FS).map(([k,x])=>[k,x[0]]))}${seg("소리","snd",[[true,"켜기"],[false,"끄기"]])}
@@ -782,6 +783,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
   else if(d.go)go(d.go);
   else if(d.xg!=null){const k=st.opt.xk==="o"?"o":"t",n=xNow(xNodes(k)),l=by(n.id);if(kid(PARTS5[part()].list[0]))S.part=0;S.scope=(l?.x?l:XSTEP.find(l=>l.x===k&&l.lv===SLV[k](n.n))).id;go("play")}
   else if(d.vs!=null){S.vsec=+d.vs;draw();app.querySelector(`[data-vs="${d.vs}"]`)?.focus({preventScroll:true})}
+  else if(d.vf){S.vsecF=true;go("flash-"+d.vf)}
   else if(d.vg!=null){if(kid(PARTS5[part()].list[0]))S.part=0;S.scope="v"+d.vg;go("play")}
   else if(d.vk!=null){const l=by(S.id),n=+d.vk;st.words[l.id+":w"+n]=vSkip(l,n)?{r:1,t:Date.now()}:{r:3,k:1,t:Date.now()};save();draw();app.querySelector(`[data-vk="${n}"]`)?.focus({preventScroll:true})}
   else if(d.vt){if(d.vt==="go")dGo();else if(d.vt==="zero"||d.vt==="use"){if(d.vt==="zero")st.voc={...st.voc,s:0,t:Date.now()};save();go("voc")}else dAns(+d.vt)}
@@ -805,7 +807,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
   else if(d.l!=null){const it=S.z.items[S.z.i],i=+d.l;if(it.bank[i]!==it.ans[it.used.length]){it.bad++;it.no=i;draw()}else{it.no=null;it.used.push(i);if(it.used.length===it.ans.length)zDone(it.bad<2);else draw()}}
   else if(d.tz){st.opt.size=+d.tz;save();draw();app.querySelector(`[data-tz="${d.tz}"]`)?.focus({preventScroll:true})}
   else if(d.fo){const i=d.fo.indexOf(":"),k=d.fo.slice(0,i),v=d.fo.slice(i+1);st.opt.flash[k]=k==="n"?+v:k==="snd"?v==="true":v;save();draw();app.querySelector(`[data-fo="${d.fo}"]`)?.focus({preventScroll:true})}
-  else if(d.a==="fgo"){const a=fSrc(),p=a.find(x=>x[0]===st.opt.flash.src&&x[2].length)||a[0];fGo(p[2].slice(0,st.opt.flash.n))}
+  else if(d.a==="fgo"){const a=fSrc(),p=a.find(x=>x[0]===st.opt.flash.src&&x[2].length)||a.find(x=>x[2].length)||a[0];if(p[2].length)fGo(p[2].slice(0,st.opt.flash.n))}
   else if(d.a==="fpause")fPause();
   else if(d.a==="fskip")fChk();
   else if(d.fk!=null)fAns(d.fk==="1");
