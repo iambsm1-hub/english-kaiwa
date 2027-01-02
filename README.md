@@ -4,7 +4,7 @@
 
 **앱 설치:** 휴대전화에서 [english-kaiwa.apk](https://github.com/iambsm1-hub/english-kaiwa/raw/main/release/english-kaiwa.apk)를 받아 엽니다. 한 번 설치하면 새 내용은 앱을 열 때 자동으로 받습니다.
 
-- `index.html`: 학습 화면. `dialogs.js` 회화, `chapters.js` 챕터 순서와 단어·문법, `more.js` 챕터마다 더한 단어·두 번째 문법·응용 대화와 단어 그림, `plus.js` 뒤에 더한 챕터·단어·예문과 시험 학습 단계, `exam.js` 말하기 시험과 그림(`toeic.js` TOEIC Speaking 형식 6~20회 문제), `opic.js` OPIc 형식 20회 문제, `voca.js` 필수 단어 5,000개(자주 쓰는 순서, 뜻과 예문), `phrase.js` 생활 표현 300개(구동사와 관용 표현, 상황별 30칸), `pron.js` 발음 연습(짝 단어, 이어지는 소리), `drill.js` 같은 틀로 도는 다른 연습(불규칙 동사, 숫자 듣기), `game.js` 게임, `news.js` 바뀐 내용 창에 나오는 글
+- `index.html`: 학습 화면. `dialogs.js` 회화, `chapters.js` 챕터 순서와 단어·문법, `more.js` 챕터마다 더한 단어·두 번째 문법·응용 대화와 단어 그림, `plus.js` 뒤에 더한 챕터·단어·예문과 시험 학습 단계, `exam.js` 말하기 시험과 그림(`toeic.js` TOEIC Speaking 형식 6~20회 문제), `opic.js` OPIc 형식 20회 문제, `voca.js` 필수 단어 5,000개(자주 쓰는 순서, 뜻과 예문), `phrase.js` 생활 표현 300개(구동사와 관용 표현, 상황별 30칸), `pron.js` 발음 연습(짝 단어, 이어지는 소리), `drill.js` 같은 틀로 도는 다른 연습(불규칙 동사, 숫자 듣기), `story.js` 짧은 이야기(수준별로 듣고, 문제 셋을 풀고, 읽는다. 더하는 법은 파일 맨 위에 있다), `game.js` 게임, `news.js` 바뀐 내용 창에 나오는 글
 - `android/`: 앱 소스. `check.js`는 올리기 전 내용 검사, `ids.json`은 지난번에 올린 단어와 문장의 순서
 - `release/`: 앱이 내려받는 파일. `update.json`(번호와 검사값), `app.html`(학습 화면), `english-kaiwa.apk`(설치 파일)
 

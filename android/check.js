@@ -6,7 +6,7 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const f of fs.readdirSync(root).filter(f => f.endsWith(".js"))) try { new vm.Script(fs.readFileSync(path.join(root, f), "utf8"), { filename: f }); } catch (e) { console.error(`${f}: 코드가 잘못됨\n${e.stack.split("\n").slice(0, 3).join("\n").slice(0, 300)}`); process.exit(1); }
 for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) try { new vm.Script(m[1], { filename: "index.html" }); } catch (e) { console.error("index.html: 코드가 잘못됨 " + e.message); process.exit(1); }
 const js = [...html.matchAll(/<script src="([\w.]+)"><\/script>/g)].map(m => m[1]).filter(f => f !== "game.js").map(f => fs.readFileSync(path.join(root, f), "utf8")).join("\n");
-const [LS, XS, VOC, PH, NW, PR, DR] = new Function(js + ";return [LESSONS,XSTEP,VOC,PHRASE,NEWS,PRON,DRILL]")();
+const [LS, XS, VOC, PH, NW, PR, DR, SY] = new Function(js + ";return [LESSONS,XSTEP,VOC,PHRASE,NEWS,PRON,DRILL,STORY]")();
 const bad = [], plain = s => String(s ?? "").replace(/\*/g, ""), need = (ok, m) => ok || bad.push(m);
 const now = { words: {}, lines: {}, ex: {}, v: [...VOC, ...PH.w].map(x => x.w) };
 
@@ -31,13 +31,20 @@ for (const c of PR) { need(c.t && c.d && (c.l.length >= 6 || c.how.length === 2 
     if (c.g) need(c.g === "verb" ? x.vb && x.vk && x.pp && plain(x.en).toLowerCase().split(/[^a-z]+/).includes(x.pt) : x.num, `${c.id}: 문장에 답이 없거나 빠진 항목이 있음 (${x.en})`); }
   need(DR.some(g => g[0] === (c.g || "") && (!c.g || g[3].length === 3)), `${c.id}: DRILL에 없는 무리`); }
 need(new Set(PR.map(c => c.id)).size === PR.length, "발음: id가 겹침"); now.pr = PR.map(c => c.id); now.dr = Object.fromEntries(PR.map(c => [c.id, (c.l.length ? c.l.map(x => x.vb || x.en) : c.p.map(x => x[0].en)).map(plain)]));
+// 짧은 이야기: 수준마다 한 문장 평균 낱말 수가 정한 범위에 있어야 난이도가 고르게 올라간다
+const LEN = { 어린이: [2, 4.5], 초급: [4.5, 7], 중급: [7, 9.5], 고급: [9.5, 12.5] };
+for (const c of SY) { const avg = c.s.reduce((a, x) => a + plain(x.en).split(" ").length, 0) / c.s.length, R = LEN[c.lv];
+  need(/^sy[a-z]+$/.test(c.id) && c.t && c.en && c.pic && c.k.length >= 3 && c.k.every(x => x[0] && x[1]) && c.s.length >= 6 && c.s.length <= 10 && c.s.every(x => x.en && x.ko), `이야기 ${c.id}: 빠진 내용이 있거나 길이가 6~10문장이 아님`);
+  need(R && avg >= R[0] && avg <= R[1], `이야기 ${c.id}: ${c.lv}치고 문장 길이가 맞지 않음 (평균 ${avg.toFixed(1)})`);
+  need(c.q.length === 3 && c.q.every(q => q.t && c.s[q.at] && q.a.length === 3 && q.a.every(x => x) && new Set(q.a).size === 3), `이야기 ${c.id}: 문제가 셋이 아니거나 보기, 답 문장이 잘못됨`); }
+need(new Set([...PR, ...SY].map(c => c.id)).size === PR.length + SY.length, "이야기: id가 겹침"); now.sy = SY.map(c => c.id);
 const seen = new Set(); for (const x of [...VOC, ...PH.w]) { need(x.w && x.ko && x.en && x.ek, `${x.w}: 빈칸이 있음`); need(!seen.has(x.w), `${x.w}: 두 번 나옴`); seen.add(x.w); }
 need([...html.matchAll(/\{id:"\w+",name:"[^"]+",kind:"[^}\n]*?,a:(\d+),z:(\d+)/g)].at(-1)?.[2] == now.v.length / 10, "COURSE의 끝 번호와 칸 수가 다름");
 
 // 순서: 지난번 목록이 새 목록의 앞부분과 같아야 한다. 글자를 고친 것은 알려만 준다
 const old = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : null, fixed = [];
 const same = (a, b, n) => { if (!b) return bad.push(`${n}: 없어짐`); need(b.length >= a.length, `${n}: 항목이 줄어듦 ${a.length} → ${b.length}`); a.forEach((x, i) => { if (b[i] !== x) { b.includes(x) || a.includes(b[i]) ? bad.push(`${n}: 순서가 바뀜 (${x})`) : fixed.push(`${n}: ${x} → ${b[i]}`); } }); };
-if (old) { for (const k of ["words", "lines"]) for (const id in old[k]) same(old[k][id], now[k][id], id + " " + k); for (const id in old.ex) old.ex[id].forEach((a, i) => same(a, now.ex[id]?.[i], `${id} 문법 ${i + 1}`)); same(old.v, now.v, "필수 단어"); if (old.pr) same(old.pr, now.pr, "발음 묶음"); for (const id in old.dr) same(old.dr[id], now.dr[id], id + " 묶음"); }
+if (old) { for (const k of ["words", "lines"]) for (const id in old[k]) same(old[k][id], now[k][id], id + " " + k); for (const id in old.ex) old.ex[id].forEach((a, i) => same(a, now.ex[id]?.[i], `${id} 문법 ${i + 1}`)); same(old.v, now.v, "필수 단어"); if (old.pr) same(old.pr, now.pr, "발음 묶음"); for (const id of old.sy || []) need(now.sy.includes(id), `이야기 ${id}: 없어짐`); for (const id in old.dr) same(old.dr[id], now.dr[id], id + " 묶음"); }
 if (bad.length) { console.error("내용 검사에서 멈췄습니다:\n- " + bad.slice(0, 40).join("\n- ")); process.exit(1); }
 fs.writeFileSync(FILE, JSON.stringify(now));
 console.log(`내용 검사 통과: 챕터 ${LS.length}, 시험 단계 ${XS.length}, 단어 ${Object.values(now.words).flat().length}, 필수 단어 ${VOC.length}, 생활 표현 ${PH.w.length}${fixed.length ? "\n글자를 고친 항목:\n- " + fixed.slice(0, 40).join("\n- ") : ""}`);

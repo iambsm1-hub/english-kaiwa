@@ -2,7 +2,7 @@
 // 실행: node android/smoke.js  (Playwright와 Chromium 필요. 1분 안에 끝난다)
 const { chromium } = require("playwright"), path = require("path"), URL = "file://" + path.join(__dirname, "..", "index.html") + "#";
 const SND = `window.SpeechSynthesisUtterance=function(t){this.text=t};Object.defineProperty(window,"speechSynthesis",{value:{getVoices:()=>[{name:"a",lang:"en-US",localService:true}],cancel(){},speak(u){setTimeout(()=>{u.onstart?.();u.onend?.()},10)}}})`;
-const VIEWS = ["today", "review", "words", "voc", "phr", "vt", "play", "exam", "more", "log", "w-hello", "g-hello", "q-hello", "w-hello-1", "w-v1", "w-v501", "w-v501-1", "flash-v501", "w-toa", "pron", "pron-rl", "verb", "num", "pron-verba", "pron-verba-1", "pron-numa-1", "pron-numf-3", "pron-linkb", "pron-rl-1", "pron-dh-2", "pron-fp-3", "pron-linka-1", "pron-linkb-2"], KIDV = ["today", "play", "review", "more", "log", "flash", "w-kidzoo", "s-kidice"], GAMES = ["rain", "pair", "listen", "spell", "speed", "gram", "reply", "sent", "dict"];
+const VIEWS = ["today", "review", "words", "voc", "phr", "vt", "play", "exam", "more", "log", "w-hello", "g-hello", "q-hello", "w-hello-1", "w-v1", "w-v501", "w-v501-1", "flash-v501", "w-toa", "pron", "pron-rl", "verb", "num", "pron-verba", "pron-verba-1", "pron-numa-1", "pron-numf-3", "pron-linkb", "pron-rl-1", "pron-dh-2", "pron-fp-3", "pron-linka-1", "pron-linkb-2", "story", "story-sycat", "story-sycoffee-2", "story-sycoffee-3"], KIDV = ["today", "story", "story-sydog", "story-sydog-3", "play", "review", "more", "log", "flash", "w-kidzoo", "s-kidice"], GAMES = ["rain", "pair", "listen", "spell", "speed", "gram", "reply", "sent", "dict"];
 (async () => {
   const b = await chromium.launch(), bad = [];
   const one = async (w, h, size, dark) => {
