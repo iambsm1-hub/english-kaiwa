@@ -6,7 +6,7 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const f of fs.readdirSync(root).filter(f => f.endsWith(".js"))) try { new vm.Script(fs.readFileSync(path.join(root, f), "utf8"), { filename: f }); } catch (e) { console.error(`${f}: 코드가 잘못됨\n${e.stack.split("\n").slice(0, 3).join("\n").slice(0, 300)}`); process.exit(1); }
 for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) try { new vm.Script(m[1], { filename: "index.html" }); } catch (e) { console.error("index.html: 코드가 잘못됨 " + e.message); process.exit(1); }
 const js = [...html.matchAll(/<script src="([\w.]+)"><\/script>/g)].map(m => m[1]).filter(f => f !== "game.js").map(f => fs.readFileSync(path.join(root, f), "utf8")).join("\n");
-const [LS, XS, VOC, PH, NW, PR, DR, SY] = new Function(js + ";return [LESSONS,XSTEP,VOC,PHRASE,NEWS,PRON,DRILL,STORY]")();
+const [LS, XS, VOC, PH, NW, PR, DR, SY, GT, GN] = new Function(js + ";return [LESSONS,XSTEP,VOC,PHRASE,NEWS,PRON,DRILL,STORY,GTOP,GNAME]")();
 const bad = [], plain = s => String(s ?? "").replace(/\*/g, ""), need = (ok, m) => ok || bad.push(m);
 const now = { words: {}, lines: {}, ex: {}, v: [...VOC, ...PH.w].map(x => x.w) };
 
@@ -31,6 +31,9 @@ for (const c of PR) { need(c.t && c.d && (c.l.length >= 6 || c.how.length === 2 
     if (c.g) need(c.g === "verb" ? x.vb && x.vk && x.pp && plain(x.en).toLowerCase().split(/[^a-z]+/).includes(x.pt) : x.num, `${c.id}: 문장에 답이 없거나 빠진 항목이 있음 (${x.en})`); }
   need(DR.some(g => g[0] === (c.g || "") && (!c.g || g[3].length === 3)), `${c.id}: DRILL에 없는 무리`); }
 need(new Set(PR.map(c => c.id)).size === PR.length, "발음: id가 겹침"); now.pr = PR.map(c => c.id); now.dr = Object.fromEntries(PR.map(c => [c.id, (c.l.length ? c.l.map(x => x.vb || x.en) : c.p.map(x => x[0].en)).map(plain)]));
+// 문법 찾아보기: 어린이를 뺀 챕터의 문법이 한 번씩만 들어 있어야 한다
+const gk = GT.flatMap(x => x[2].split(" ")), gw = LS.filter(l => l.st !== 4).flatMap(l => [l.id + "1", l.id + "2"]);
+need(new Set(gk).size === gk.length, `gram.js: 두 번 든 문법 ${gk.filter((x, i) => gk.indexOf(x) !== i)}`); for (const k of gw) need(gk.includes(k), `gram.js: 빠진 문법 ${k}`); for (const k of [...gk, ...Object.keys(GN)]) need(gw.includes(k), `gram.js: 없는 문법 ${k}`);
 // 짧은 이야기: 수준마다 한 문장 평균 낱말 수가 정한 범위에 있어야 난이도가 고르게 올라간다
 const LEN = { 어린이: [2, 4.5], 초급: [4.5, 7], 중급: [7, 9.5], 고급: [9.5, 12.5] };
 for (const c of SY) { const avg = c.s.reduce((a, x) => a + plain(x.en).split(" ").length, 0) / c.s.length, R = LEN[c.lv];
